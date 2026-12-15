@@ -34,7 +34,7 @@ public partial class UpdateWindow : Window
         var progress = new Progress<double>(pct =>
         {
             DownloadProgress.Value = pct;
-            ProgressText.Text = $"กำลังดาวน์โหลด DailyVocab-Setup.exe... {pct:0}%";
+            ProgressText.Text = $"กำลังดาวน์โหลดอัปเดต v{_info.Version}... {pct:0}%";
         });
 
         try

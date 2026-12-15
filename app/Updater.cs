@@ -7,7 +7,7 @@ using System.Windows;
 
 namespace DailyVocab;
 
-public sealed record ReleaseUpdateInfo(string Version, string ReleaseNotes, string DownloadUrl);
+public sealed record ReleaseUpdateInfo(string Version, string ReleaseNotes, string DownloadUrl, string AssetName);
 
 public static class Updater
 {
@@ -71,6 +71,7 @@ public static class Updater
             }
 
             string? downloadUrl = null;
+            string assetName = "";
             if (root.TryGetProperty("assets", out var assets) && assets.ValueKind == JsonValueKind.Array)
             {
                 foreach (var asset in assets.EnumerateArray())
@@ -78,13 +79,22 @@ public static class Updater
                     var name = asset.TryGetProperty("name", out var nEl) ? (nEl.GetString() ?? "") : "";
                     var dl = asset.TryGetProperty("browser_download_url", out var dEl) ? dEl.GetString() : null;
                     if (string.IsNullOrWhiteSpace(dl)) continue;
+                    if (name.Equals("DailyVocab.exe", StringComparison.OrdinalIgnoreCase))
+                    {
+                        downloadUrl = dl;
+                        assetName = name;
+                        break;
+                    }
                     if (name.Equals("DailyVocab-Setup.exe", StringComparison.OrdinalIgnoreCase))
                     {
                         downloadUrl = dl;
-                        break;
+                        assetName = name;
                     }
-                    if (downloadUrl is null && name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+                    else if (downloadUrl is null && name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+                    {
                         downloadUrl = dl;
+                        assetName = name;
+                    }
                 }
             }
 
@@ -99,7 +109,7 @@ public static class Updater
             if (string.IsNullOrWhiteSpace(body))
                 body = "• อัปเดตเวอร์ชันใหม่ล่าสุด ปรับปรุงประสิทธิภาพและความเสถียร";
 
-            var info = new ReleaseUpdateInfo(latestVer.ToString(), body, downloadUrl);
+            var info = new ReleaseUpdateInfo(latestVer.ToString(), body, downloadUrl, assetName);
             AvailableUpdate = info;
             UpdateAvailableChanged?.Invoke();
             return info;
@@ -114,13 +124,17 @@ public static class Updater
 
     public static async Task DownloadAndInstallAsync(ReleaseUpdateInfo info, IProgress<double>? progress = null)
     {
-        var tempInstaller = Path.Combine(Path.GetTempPath(), "DailyVocab-Setup.exe");
+        bool isDirectExe = info.AssetName.Equals("DailyVocab.exe", StringComparison.OrdinalIgnoreCase);
+        var downloadPath = isDirectExe
+            ? Path.Combine(Path.GetTempPath(), $"DailyVocab-v{info.Version}.exe")
+            : Path.Combine(Path.GetTempPath(), "DailyVocab-Setup.exe");
+
         using var resp = await Http.GetAsync(info.DownloadUrl, HttpCompletionOption.ResponseHeadersRead);
         resp.EnsureSuccessStatusCode();
 
         long totalBytes = resp.Content.Headers.ContentLength ?? -1;
         await using var src = await resp.Content.ReadAsStreamAsync();
-        await using (var dst = File.Create(tempInstaller))
+        await using (var dst = File.Create(downloadPath))
         {
             var buf = new byte[81920];
             long readTotal = 0;
@@ -134,7 +148,39 @@ public static class Updater
             }
         }
 
-        Process.Start(new ProcessStartInfo(tempInstaller) { UseShellExecute = true });
+        var currentExe = Environment.ProcessPath;
+        if (isDirectExe && !string.IsNullOrWhiteSpace(currentExe))
+        {
+            LaunchSelfSwapper(Environment.ProcessId, downloadPath, currentExe);
+        }
+        else
+        {
+            Process.Start(new ProcessStartInfo(downloadPath) { UseShellExecute = true });
+        }
+
         System.Windows.Application.Current.Shutdown();
+    }
+
+    private static void LaunchSelfSwapper(int pid, string stagedExe, string targetExe)
+    {
+        var script = $@"
+$ErrorActionPreference = 'SilentlyContinue'
+Wait-Process -Id {pid} -Timeout 15
+for ($i = 0; $i -lt 15; $i++) {{
+    try {{
+        Move-Item -LiteralPath '{stagedExe.Replace("'", "''")}' -Destination '{targetExe.Replace("'", "''")}' -Force -ErrorAction Stop
+        break
+    }} catch {{
+        Start-Sleep -Milliseconds 300
+    }}
+}}
+Start-Process -FilePath '{targetExe.Replace("'", "''")}'
+";
+        var encoded = Convert.ToBase64String(System.Text.Encoding.Unicode.GetBytes(script));
+        Process.Start(new ProcessStartInfo("powershell.exe", $"-NoProfile -WindowStyle Hidden -EncodedCommand {encoded}")
+        {
+            CreateNoWindow = true,
+            UseShellExecute = false
+        });
     }
 }
