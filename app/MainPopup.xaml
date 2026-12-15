@@ -25,7 +25,7 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <Grid Grid.Row="0" Margin="0,0,0,14">
+            <Grid Grid.Row="0" Margin="0,0,0,18">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
@@ -76,7 +76,7 @@
                         FontSize="14" FontWeight="Bold" Cursor="Hand" Click="CloseBtn_Click"/>
             </Grid>
 
-            <Border Grid.Row="1" Background="#0F172A" CornerRadius="10" Padding="4" Margin="0,0,0,16">
+            <Border Grid.Row="1" Background="#0F172A" CornerRadius="10" Padding="4" Margin="0,0,0,10">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
