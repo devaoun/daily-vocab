@@ -1,0 +1,23 @@
+# Build outputs
+bin/
+obj/
+dist/
+**/bin/
+**/obj/
+*.exe
+*.dll
+*.pdb
+*.deps.json
+*.runtimeconfig.json
+
+# User runtime state / caches
+state.json
+settings.json
+word_cache.json
+translations_cache.json
+
+# IDE / OS
+.vs/
+*.user
+Thumbs.db
+.DS_Store

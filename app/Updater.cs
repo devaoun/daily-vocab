@@ -1,0 +1,140 @@
+using System.Diagnostics;
+using System.IO;
+using System.Net.Http;
+using System.Reflection;
+using System.Text.Json;
+using System.Windows;
+
+namespace DailyVocab;
+
+public sealed record ReleaseUpdateInfo(string Version, string ReleaseNotes, string DownloadUrl);
+
+public static class Updater
+{
+    public const string GitHubRepo = "devaoun/daily-vocab";
+
+    private static readonly HttpClient Http = CreateHttpClient();
+
+    public static ReleaseUpdateInfo? AvailableUpdate { get; private set; }
+    public static event Action? UpdateAvailableChanged;
+
+    private static HttpClient CreateHttpClient()
+    {
+        var client = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("DailyVocab-Updater/1.0");
+        client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
+        return client;
+    }
+
+    public static string CurrentVersionString
+    {
+        get
+        {
+            var v = Assembly.GetExecutingAssembly().GetName().Version;
+            return v is null ? "0.1.0" : $"{v.Major}.{v.Minor}.{Math.Max(0, v.Build)}";
+        }
+    }
+
+    public static async Task<ReleaseUpdateInfo?> CheckForUpdateAsync(bool silent)
+    {
+        if (string.IsNullOrWhiteSpace(GitHubRepo))
+        {
+            if (!silent)
+                AppModal.ShowInfo(null, "ตรวจสอบอัปเดต", "ยังไม่ได้ตั้งค่า GitHub Repository สำหรับเช็กอัปเดตครับ");
+            return null;
+        }
+
+        try
+        {
+            var url = $"https://api.github.com/repos/{GitHubRepo.Trim()}/releases/latest";
+            var json = await Http.GetStringAsync(url);
+            using var doc = JsonDocument.Parse(json);
+            var root = doc.RootElement;
+
+            var tag = root.TryGetProperty("tag_name", out var tagEl) ? (tagEl.GetString() ?? "").Trim() : "";
+            var cleanTag = tag.TrimStart('v', 'V').Split('-')[0];
+            if (!Version.TryParse(cleanTag, out var latestVer))
+            {
+                if (!silent)
+                    AppModal.ShowInfo(null, "ตรวจสอบอัปเดต", "ไม่พบข้อมูลเวอร์ชันล่าสุดบน GitHub Releases");
+                return null;
+            }
+
+            var currentVer = Version.Parse(CurrentVersionString);
+            if (latestVer <= currentVer)
+            {
+                AvailableUpdate = null;
+                UpdateAvailableChanged?.Invoke();
+                if (!silent)
+                    AppModal.ShowInfo(null, "ตรวจสอบอัปเดต", $"คุณใช้เวอร์ชันล่าสุดอยู่แล้วครับ (v{CurrentVersionString})");
+                return null;
+            }
+
+            string? downloadUrl = null;
+            if (root.TryGetProperty("assets", out var assets) && assets.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var asset in assets.EnumerateArray())
+                {
+                    var name = asset.TryGetProperty("name", out var nEl) ? (nEl.GetString() ?? "") : "";
+                    var dl = asset.TryGetProperty("browser_download_url", out var dEl) ? dEl.GetString() : null;
+                    if (string.IsNullOrWhiteSpace(dl)) continue;
+                    if (name.Equals("DailyVocab-Setup.exe", StringComparison.OrdinalIgnoreCase))
+                    {
+                        downloadUrl = dl;
+                        break;
+                    }
+                    if (downloadUrl is null && name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+                        downloadUrl = dl;
+                }
+            }
+
+            if (string.IsNullOrWhiteSpace(downloadUrl))
+            {
+                if (!silent)
+                    AppModal.ShowInfo(null, "ตรวจสอบอัปเดต", $"พบเวอร์ชันใหม่ v{latestVer} แต่ยังไม่มีไฟล์ Setup (.exe) แนบไว้ใน Release");
+                return null;
+            }
+
+            var body = root.TryGetProperty("body", out var bodyEl) ? (bodyEl.GetString() ?? "").Trim() : "";
+            if (string.IsNullOrWhiteSpace(body))
+                body = "• อัปเดตเวอร์ชันใหม่ล่าสุด ปรับปรุงประสิทธิภาพและความเสถียร";
+
+            var info = new ReleaseUpdateInfo(latestVer.ToString(), body, downloadUrl);
+            AvailableUpdate = info;
+            UpdateAvailableChanged?.Invoke();
+            return info;
+        }
+        catch (Exception ex)
+        {
+            if (silent) return null;
+            AppModal.ShowInfo(null, "ตรวจสอบอัปเดต", $"ไม่สามารถเชื่อมต่อเพื่อตรวจสอบอัปเดตได้:\n{ex.Message}", AppModal.ModalKind.Warning);
+            return null;
+        }
+    }
+
+    public static async Task DownloadAndInstallAsync(ReleaseUpdateInfo info, IProgress<double>? progress = null)
+    {
+        var tempInstaller = Path.Combine(Path.GetTempPath(), "DailyVocab-Setup.exe");
+        using var resp = await Http.GetAsync(info.DownloadUrl, HttpCompletionOption.ResponseHeadersRead);
+        resp.EnsureSuccessStatusCode();
+
+        long totalBytes = resp.Content.Headers.ContentLength ?? -1;
+        await using var src = await resp.Content.ReadAsStreamAsync();
+        await using (var dst = File.Create(tempInstaller))
+        {
+            var buf = new byte[81920];
+            long readTotal = 0;
+            int read;
+            while ((read = await src.ReadAsync(buf)) > 0)
+            {
+                await dst.WriteAsync(buf.AsMemory(0, read));
+                readTotal += read;
+                if (totalBytes > 0)
+                    progress?.Report((double)readTotal / totalBytes * 100.0);
+            }
+        }
+
+        Process.Start(new ProcessStartInfo(tempInstaller) { UseShellExecute = true });
+        System.Windows.Application.Current.Shutdown();
+    }
+}

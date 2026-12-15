@@ -1,0 +1,535 @@
+using System.IO;
+using System.Net.Http;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace DailyVocab;
+
+public sealed class VocabItem
+{
+    [JsonPropertyName("id")] public int Id { get; set; }
+    [JsonPropertyName("word")] public string Word { get; set; } = "";
+    [JsonPropertyName("reading_th")] public string ReadingTh { get; set; } = "";
+    [JsonPropertyName("phonetic")] public string Phonetic { get; set; } = "";
+    [JsonPropertyName("pos")] public string Pos { get; set; } = "";
+    [JsonPropertyName("meaning_th")] public string MeaningTh { get; set; } = "";
+    [JsonPropertyName("example")] public string Example { get; set; } = "";
+    [JsonPropertyName("example_th")] public string ExampleTh { get; set; } = "";
+}
+
+public sealed class AppSettings
+{
+    [JsonPropertyName("interval_minutes")] public int IntervalMinutes { get; set; } = 60;
+    [JsonPropertyName("words_per_day")] public int WordsPerDay { get; set; } = 1;
+    [JsonPropertyName("auto_speak")] public bool AutoSpeak { get; set; } = false;
+    [JsonPropertyName("speech_rate")] public int SpeechRate { get; set; } = 0;
+    [JsonPropertyName("window_position")] public string WindowPosition { get; set; } = "CenterScreen";
+    [JsonPropertyName("font_scale")] public string FontScale { get; set; } = "Large";
+    [JsonPropertyName("topmost")] public bool Topmost { get; set; } = true;
+}
+
+public sealed class AppState
+{
+    [JsonPropertyName("current_word_id")] public int CurrentWordId { get; set; }
+    [JsonPropertyName("current_date")] public string CurrentDate { get; set; } = "";
+    [JsonPropertyName("is_read")] public bool IsRead { get; set; }
+    [JsonPropertyName("read_ids")] public List<int> ReadIds { get; set; } = [];
+    [JsonPropertyName("today_read_ids")] public List<int> TodayReadIds { get; set; } = [];
+    [JsonPropertyName("today_word_ids")] public List<int> TodayWordIds { get; set; } = [];
+    [JsonPropertyName("review_queue_ids")] public List<int> ReviewQueueIds { get; set; } = [];
+    [JsonPropertyName("quiz_passed_ids")] public List<int> QuizPassedIds { get; set; } = [];
+    [JsonPropertyName("quiz_done_date")] public string QuizDoneDate { get; set; } = "";
+    [JsonPropertyName("ignored_ids")] public List<int> IgnoredIds { get; set; } = [];
+    [JsonPropertyName("pending_ignore_ids")] public List<int> PendingIgnoreIds { get; set; } = [];
+}
+
+public sealed class DataStore
+{
+    private static readonly JsonSerializerOptions JsonOpts = new() { WriteIndented = true };
+    private static readonly UTF8Encoding Utf8NoBom = new(false);
+    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(4) };
+
+    public string BaseDir { get; }
+    public string VocabPath { get; }
+    public string StatePath { get; }
+    public string SettingsPath { get; }
+    public string CachePath { get; }
+    public string WordCachePath { get; }
+    public string StartupShortcutPath { get; }
+    public string ExePath { get; }
+
+    public List<VocabItem> VocabList { get; }
+    public Dictionary<int, VocabItem> VocabById { get; }
+    public Dictionary<string, VocabItem> VocabByWord { get; }
+    private readonly Dictionary<int, string> _transCache;
+    private readonly Dictionary<string, string> _wordCache;
+    private readonly Random _rng = new();
+
+    private AppSettings? _cachedSettings;
+    private AppState? _cachedState;
+
+    public DataStore(string baseDir)
+    {
+        BaseDir = baseDir;
+        VocabPath = Path.Combine(baseDir, "vocab.json");
+        StatePath = Path.Combine(baseDir, "state.json");
+        SettingsPath = Path.Combine(baseDir, "settings.json");
+        CachePath = Path.Combine(baseDir, "translations_cache.json");
+        WordCachePath = Path.Combine(baseDir, "word_cache.json");
+        StartupShortcutPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "DailyVocab.lnk");
+        ExePath = Environment.ProcessPath ?? Path.Combine(baseDir, "DailyVocab.exe");
+
+        var rawVocab = File.ReadAllText(VocabPath, Utf8NoBom);
+        VocabList = JsonSerializer.Deserialize<List<VocabItem>>(rawVocab) ?? [];
+        VocabById = new Dictionary<int, VocabItem>(VocabList.Count);
+        VocabByWord = new Dictionary<string, VocabItem>(VocabList.Count, StringComparer.OrdinalIgnoreCase);
+        foreach (var item in VocabList)
+        {
+            VocabById[item.Id] = item;
+            var key = item.Word.Trim();
+            if (!VocabByWord.ContainsKey(key)) VocabByWord[key] = item;
+        }
+
+        _wordCache = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        if (File.Exists(WordCachePath))
+        {
+            try
+            {
+                var loadedWc = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(WordCachePath, Utf8NoBom));
+                if (loadedWc is not null)
+                {
+                    foreach (var kv in loadedWc) _wordCache[kv.Key] = kv.Value;
+                }
+            }
+            catch { }
+        }
+
+        _transCache = [];
+        if (File.Exists(CachePath))
+        {
+            try
+            {
+                var rawCache = File.ReadAllText(CachePath, Utf8NoBom);
+                var loaded = JsonSerializer.Deserialize<Dictionary<int, string>>(rawCache);
+                if (loaded is not null)
+                {
+                    foreach (var kv in loaded)
+                    {
+                        _transCache[kv.Key] = kv.Value;
+                        if (VocabById.TryGetValue(kv.Key, out var v))
+                        {
+                            v.ExampleTh = kv.Value;
+                        }
+                    }
+                }
+            }
+            catch { }
+        }
+    }
+
+    public AppSettings GetSettings()
+    {
+        if (_cachedSettings is not null) return _cachedSettings;
+        var s = new AppSettings();
+        if (File.Exists(SettingsPath))
+        {
+            try
+            {
+                var loaded = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(SettingsPath, Utf8NoBom));
+                if (loaded is not null)
+                {
+                    if (loaded.IntervalMinutes >= 1) s.IntervalMinutes = loaded.IntervalMinutes;
+                    if (loaded.WordsPerDay >= 1) s.WordsPerDay = loaded.WordsPerDay;
+                    s.AutoSpeak = loaded.AutoSpeak;
+                    s.SpeechRate = loaded.SpeechRate;
+                    if (loaded.WindowPosition is "CenterScreen" or "BottomRight" or "TopRight") s.WindowPosition = loaded.WindowPosition;
+                    if (loaded.FontScale is "Normal" or "Large" or "ExtraLarge") s.FontScale = loaded.FontScale;
+                    s.Topmost = loaded.Topmost;
+                }
+            }
+            catch { }
+        }
+        else
+        {
+            SaveSettings(s);
+        }
+        _cachedSettings = s;
+        return s;
+    }
+
+    public void SaveSettings(AppSettings s)
+    {
+        _cachedSettings = s;
+        File.WriteAllText(SettingsPath, JsonSerializer.Serialize(s, JsonOpts), Utf8NoBom);
+    }
+
+    public bool IsStartupEnabled() => File.Exists(StartupShortcutPath);
+
+    public void SetStartupShortcut(bool enabled)
+    {
+        if (enabled)
+        {
+            var shellType = Type.GetTypeFromProgID("WScript.Shell");
+            if (shellType is null) return;
+            dynamic shell = Activator.CreateInstance(shellType)!;
+            dynamic sc = shell.CreateShortcut(StartupShortcutPath);
+            sc.TargetPath = ExePath;
+            sc.WorkingDirectory = BaseDir;
+            sc.Description = "Daily Vocab - English Word Every Hour Until Read";
+            sc.Save();
+        }
+        else if (File.Exists(StartupShortcutPath))
+        {
+            try { File.Delete(StartupShortcutPath); } catch { }
+        }
+    }
+
+    public void SaveState(AppState st)
+    {
+        _cachedState = st;
+        File.WriteAllText(StatePath, JsonSerializer.Serialize(st, JsonOpts), Utf8NoBom);
+    }
+
+    public List<int> GetNextWordIds(int count, IEnumerable<int> excludeIds, IEnumerable<int> readIds, IEnumerable<int>? ignoredIds = null)
+    {
+        var exSet = new HashSet<int>(excludeIds);
+        var rdSet = new HashSet<int>(readIds);
+        var igSet = ignoredIds is not null ? new HashSet<int>(ignoredIds) : [];
+        var pool = new List<int>(VocabList.Count);
+
+        foreach (var v in VocabList)
+        {
+            if (!exSet.Contains(v.Id) && !rdSet.Contains(v.Id) && !igSet.Contains(v.Id))
+                pool.Add(v.Id);
+        }
+        if (pool.Count < count)
+        {
+            foreach (var v in VocabList)
+            {
+                if (!exSet.Contains(v.Id) && rdSet.Contains(v.Id) && !igSet.Contains(v.Id))
+                    pool.Add(v.Id);
+            }
+        }
+
+        var result = new List<int>(count);
+        var limit = Math.Min(count, pool.Count);
+        for (int i = 0; i < limit; i++)
+        {
+            int idx = _rng.Next(i, pool.Count);
+            (pool[i], pool[idx]) = (pool[idx], pool[i]);
+            result.Add(pool[i]);
+        }
+        return result;
+    }
+
+    public AppState GetActiveState()
+    {
+        var today = DateTime.Now.ToString("yyyy-MM-dd");
+        if (_cachedState is not null && _cachedState.CurrentDate == today)
+            return _cachedState;
+
+        var settings = GetSettings();
+        int targetCount = Math.Max(1, settings.WordsPerDay);
+        AppState? state = _cachedState;
+
+        if (state is null && File.Exists(StatePath))
+        {
+            try
+            {
+                var raw = File.ReadAllText(StatePath, Utf8NoBom);
+                if (!string.IsNullOrWhiteSpace(raw))
+                    state = JsonSerializer.Deserialize<AppState>(raw);
+            }
+            catch { state = null; }
+        }
+
+        if (state is null || state.CurrentWordId == 0)
+        {
+            var batch = GetNextWordIds(targetCount, [], []);
+            state = new AppState
+            {
+                CurrentWordId = batch[0],
+                CurrentDate = today,
+                TodayWordIds = batch
+            };
+            SaveState(state);
+            return state;
+        }
+
+        bool dirty = false;
+
+        if (state.CurrentDate != today)
+        {
+            if (state.IsRead)
+            {
+                var fromReview = state.ReviewQueueIds.Where(id => !state.IgnoredIds.Contains(id)).Take(targetCount).ToList();
+                int needed = targetCount - fromReview.Count;
+                int unreadCount = VocabList.Count(v => !state.ReadIds.Contains(v.Id) && !state.IgnoredIds.Contains(v.Id) && !fromReview.Contains(v.Id));
+                if (unreadCount < needed) state.ReadIds.Clear();
+                var fresh = needed > 0 ? GetNextWordIds(needed, fromReview, state.ReadIds, state.IgnoredIds) : [];
+                state.TodayWordIds = [.. fromReview, .. fresh];
+            }
+            else
+            {
+                var carry = state.TodayWordIds.Where(id => !state.TodayReadIds.Contains(id) && !state.IgnoredIds.Contains(id)).ToList();
+                if (carry.Count == 0 && state.CurrentWordId > 0 && !state.IgnoredIds.Contains(state.CurrentWordId)) carry.Add(state.CurrentWordId);
+                if (carry.Count > targetCount)
+                    state.TodayWordIds = carry.Take(targetCount).ToList();
+                else if (carry.Count < targetCount)
+                    state.TodayWordIds = [.. carry, .. GetNextWordIds(targetCount - carry.Count, carry, state.ReadIds, state.IgnoredIds)];
+                else
+                    state.TodayWordIds = carry;
+            }
+            state.TodayReadIds = [];
+            state.QuizPassedIds = [];
+            state.PendingIgnoreIds = [];
+            state.QuizDoneDate = "";
+            state.CurrentDate = today;
+            state.CurrentWordId = state.TodayWordIds[0];
+            state.IsRead = false;
+            dirty = true;
+        }
+
+        if (state.TodayWordIds.Count == 0)
+        {
+            var seed = new List<int> { state.CurrentWordId };
+            state.TodayWordIds = targetCount > 1
+                ? [.. seed, .. GetNextWordIds(targetCount - 1, seed, state.ReadIds, state.IgnoredIds)]
+                : seed;
+            dirty = true;
+        }
+        else if (state.TodayWordIds.Count < targetCount)
+        {
+            var more = GetNextWordIds(targetCount - state.TodayWordIds.Count, state.TodayWordIds, state.ReadIds, state.IgnoredIds);
+            state.TodayWordIds.AddRange(more);
+            dirty = true;
+        }
+        else if (state.TodayWordIds.Count > targetCount)
+        {
+            var kept = state.TodayWordIds.Where(id => state.TodayReadIds.Contains(id));
+            var rest = state.TodayWordIds.Where(id => !state.TodayReadIds.Contains(id));
+            state.TodayWordIds = kept.Concat(rest).Take(targetCount).ToList();
+            dirty = true;
+        }
+
+        // Keep TodayReadIds & QuizPassedIds scoped to TodayWordIds
+        int removedRead = state.TodayReadIds.RemoveAll(id => !state.TodayWordIds.Contains(id));
+        int removedPass = state.QuizPassedIds.RemoveAll(id => !state.TodayWordIds.Contains(id));
+        if (removedRead > 0 || removedPass > 0) dirty = true;
+
+        bool goalMet = state.TodayReadIds.Count >= state.TodayWordIds.Count;
+        if (state.IsRead != goalMet)
+        {
+            state.IsRead = goalMet;
+            dirty = true;
+        }
+
+        _cachedState = state;
+        if (dirty) SaveState(state);
+        return state;
+    }
+
+    public AppState SetWordReadStatus(int wordId, bool isRead)
+    {
+        var st = GetActiveState();
+        if (isRead)
+        {
+            if (!st.ReadIds.Contains(wordId)) st.ReadIds.Add(wordId);
+            if (!st.TodayReadIds.Contains(wordId)) st.TodayReadIds.Add(wordId);
+        }
+        else
+        {
+            st.ReadIds.Remove(wordId);
+            st.TodayReadIds.Remove(wordId);
+        }
+        st.IsRead = st.TodayReadIds.Count >= st.TodayWordIds.Count;
+        SaveState(st);
+        return st;
+    }
+
+    public void UpdateQuizWordResult(int wordId, bool correct)
+    {
+        var st = GetActiveState();
+        if (correct)
+        {
+            if (!st.QuizPassedIds.Contains(wordId)) st.QuizPassedIds.Add(wordId);
+            st.ReviewQueueIds.Remove(wordId);
+        }
+        else
+        {
+            if (!st.ReviewQueueIds.Contains(wordId)) st.ReviewQueueIds.Add(wordId);
+            st.QuizPassedIds.Remove(wordId);
+        }
+        SaveState(st);
+    }
+
+    public static bool TestBatchCompleted(AppState st)
+    {
+        if (st.TodayWordIds.Count == 0) return false;
+        bool allRead = st.TodayWordIds.All(id => st.TodayReadIds.Contains(id));
+        bool allPassed = st.TodayWordIds.All(id => st.QuizPassedIds.Contains(id));
+        return allRead && allPassed;
+    }
+
+    public AppState SetWordPendingIgnore(int wordId, bool pending)
+    {
+        var st = GetActiveState();
+        if (pending)
+        {
+            if (!st.PendingIgnoreIds.Contains(wordId) && !st.IgnoredIds.Contains(wordId))
+                st.PendingIgnoreIds.Add(wordId);
+        }
+        else
+        {
+            st.PendingIgnoreIds.Remove(wordId);
+            st.IgnoredIds.Remove(wordId);
+        }
+        SaveState(st);
+        return st;
+    }
+
+    public int CommitPendingIgnores(IEnumerable<int> quizzedWordIds)
+    {
+        var st = GetActiveState();
+        var quizzedSet = new HashSet<int>(quizzedWordIds);
+        int count = 0;
+        foreach (int id in st.PendingIgnoreIds.ToList())
+        {
+            if (!quizzedSet.Contains(id)) continue;
+            if (!st.IgnoredIds.Contains(id))
+            {
+                st.IgnoredIds.Add(id);
+                count++;
+            }
+            st.PendingIgnoreIds.Remove(id);
+            st.ReviewQueueIds.Remove(id);
+        }
+        if (count > 0) SaveState(st);
+        return count;
+    }
+
+    public AppState StartNewDailyBatch()
+    {
+        var today = DateTime.Now.ToString("yyyy-MM-dd");
+        var settings = GetSettings();
+        int targetCount = Math.Max(1, settings.WordsPerDay);
+        var st = GetActiveState();
+
+        var fromReview = st.ReviewQueueIds.Where(id => !st.IgnoredIds.Contains(id)).Take(targetCount).ToList();
+        int needed = targetCount - fromReview.Count;
+        int unreadCount = VocabList.Count(v => !st.ReadIds.Contains(v.Id) && !st.IgnoredIds.Contains(v.Id) && !fromReview.Contains(v.Id));
+        if (unreadCount < needed) st.ReadIds.Clear();
+        var fresh = needed > 0 ? GetNextWordIds(needed, fromReview, st.ReadIds, st.IgnoredIds) : [];
+        var newBatch = new List<int>([.. fromReview, .. fresh]);
+
+        st.CurrentDate = today;
+        st.TodayWordIds = newBatch;
+        st.TodayReadIds = [];
+        st.QuizPassedIds = [];
+        st.PendingIgnoreIds = [];
+        st.QuizDoneDate = "";
+        st.CurrentWordId = newBatch[0];
+        st.IsRead = false;
+        SaveState(st);
+        return st;
+    }
+
+    public async Task<string?> TranslateExampleAsync(VocabItem w)
+    {
+        if (string.IsNullOrWhiteSpace(w.Example)) return null;
+        if (!string.IsNullOrWhiteSpace(w.ExampleTh) && !w.ExampleTh.StartsWith("ความหมายอังกฤษ:"))
+            return w.ExampleTh;
+
+        try
+        {
+            var url = $"https://api.mymemory.translated.net/get?q={Uri.EscapeDataString(w.Example)}&langpair=en|th";
+            var json = await Http.GetStringAsync(url);
+            using var doc = JsonDocument.Parse(json);
+            if (doc.RootElement.TryGetProperty("responseData", out var rd) &&
+                rd.TryGetProperty("translatedText", out var tt))
+            {
+                var th = (tt.GetString() ?? "").Trim();
+                if (!string.IsNullOrWhiteSpace(th) && !th.Contains("MYMEMORY WARNING"))
+                {
+                    w.ExampleTh = th;
+                    _transCache[w.Id] = th;
+                    await File.WriteAllTextAsync(CachePath, JsonSerializer.Serialize(_transCache, JsonOpts), Utf8NoBom);
+                    return th;
+                }
+            }
+        }
+        catch { }
+        return null;
+    }
+
+    public VocabItem? LookupWordLocal(string rawWord)
+    {
+        var w = rawWord.Trim().Trim('\'', '"', '.', ',', '!', '?', ';', ':', '(', ')').ToLowerInvariant();
+        if (string.IsNullOrEmpty(w)) return null;
+        if (VocabByWord.TryGetValue(w, out var exact)) return exact;
+
+        // Try common English inflection stripping
+        string[] candidates =
+        [
+            w.EndsWith("ies") && w.Length > 4 ? w[..^3] + "y" : "",
+            w.EndsWith("ied") && w.Length > 4 ? w[..^3] + "y" : "",
+            w.EndsWith("es") && w.Length > 3 ? w[..^2] : "",
+            w.EndsWith("s") && w.Length > 2 ? w[..^1] : "",
+            w.EndsWith("ed") && w.Length > 3 ? w[..^2] : "",
+            w.EndsWith("ed") && w.Length > 3 ? w[..^1] : "",
+            w.EndsWith("ing") && w.Length > 4 ? w[..^3] : "",
+            w.EndsWith("ing") && w.Length > 4 ? w[..^3] + "e" : "",
+            w.EndsWith("'s") && w.Length > 2 ? w[..^2] : ""
+        ];
+
+        foreach (var cand in candidates)
+        {
+            if (!string.IsNullOrEmpty(cand) && VocabByWord.TryGetValue(cand, out var hit))
+                return hit;
+        }
+        return null;
+    }
+
+    public async Task<string?> TranslateSingleWordAsync(string rawWord)
+    {
+        var w = rawWord.Trim().Trim('\'', '"', '.', ',', '!', '?', ';', ':', '(', ')').ToLowerInvariant();
+        if (string.IsNullOrEmpty(w)) return null;
+        if (_wordCache.TryGetValue(w, out var cached)) return cached;
+
+        try
+        {
+            var url = $"https://api.mymemory.translated.net/get?q={Uri.EscapeDataString(w)}&langpair=en|th";
+            var json = await Http.GetStringAsync(url);
+            using var doc = JsonDocument.Parse(json);
+            if (doc.RootElement.TryGetProperty("responseData", out var rd) &&
+                rd.TryGetProperty("translatedText", out var tt))
+            {
+                var th = (tt.GetString() ?? "").Trim();
+                if (!string.IsNullOrWhiteSpace(th) && !th.Contains("MYMEMORY WARNING"))
+                {
+                    _wordCache[w] = th;
+                    await File.WriteAllTextAsync(WordCachePath, JsonSerializer.Serialize(_wordCache, JsonOpts), Utf8NoBom);
+                    return th;
+                }
+            }
+        }
+        catch { }
+        return null;
+    }
+
+    public List<VocabItem> GetDistractors(VocabItem correct, int count)
+    {
+        var list = new List<VocabItem>(count);
+        var used = new HashSet<string> { correct.MeaningTh };
+        int attempts = 0;
+        while (list.Count < count && attempts < 120)
+        {
+            attempts++;
+            var cand = VocabList[_rng.Next(VocabList.Count)];
+            if (cand.Id != correct.Id && used.Add(cand.MeaningTh))
+                list.Add(cand);
+        }
+        return list;
+    }
+}

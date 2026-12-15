@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>DailyVocab-Setup</AssemblyName>
+    <RootNamespace>DailyVocabSetup</RootNamespace>
+    <ApplicationIcon>..\DailyVocab.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="payload\DailyVocab.exe" LogicalName="DailyVocab.exe" />
+    <EmbeddedResource Include="..\vocab.json" LogicalName="vocab.json" />
+    <EmbeddedResource Include="..\DailyVocab.ico" LogicalName="DailyVocab.ico" />
+  </ItemGroup>
+</Project>
