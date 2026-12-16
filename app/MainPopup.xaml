@@ -36,10 +36,7 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Image Source="pack://application:,,,/DailyVocabIcon.png" Width="28" Height="28"
                            RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
-                    <Border x:Name="StatusBadge" Background="#78350F" CornerRadius="8" Padding="10,5" Margin="10,0,0,0">
-                        <TextBlock x:Name="StatusText" Text="ยังไม่อ่าน" Foreground="#FDE68A" FontSize="12" FontWeight="SemiBold" FontFamily="Segoe UI"/>
-                    </Border>
-                    <TextBlock x:Name="IndexText" Text="1 / 10" Foreground="#94A3B8" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                    <TextBlock x:Name="IndexText" Text="1 / 10" Foreground="#94A3B8" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" VerticalAlignment="Center" Margin="10,0,0,0"/>
                 </StackPanel>
                 <Button x:Name="UpdatePillBtn" Grid.Column="1" Visibility="Collapsed" Margin="0,0,8,0"
                         Background="#93C5FD" Foreground="#0F172A" BorderThickness="0"
@@ -135,7 +132,16 @@
                 </Border>
 
                 <StackPanel x:Name="WordHeaderPanel" Grid.Row="1">
-                    <TextBlock x:Name="WordText" Text="word" Foreground="#F8FAFC" FontSize="42" FontWeight="Bold" FontFamily="Segoe UI" TextWrapping="Wrap"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="WordText" Grid.Column="0" Text="word" Foreground="#F8FAFC" FontSize="42" FontWeight="Bold" FontFamily="Segoe UI" TextWrapping="Wrap"/>
+                        <Border x:Name="StatusBadge" Grid.Column="1" Background="#78350F" CornerRadius="8" Padding="10,5" Margin="12,0,0,8" VerticalAlignment="Bottom" HorizontalAlignment="Right">
+                            <TextBlock x:Name="StatusText" Text="ยังไม่อ่าน" Foreground="#FDE68A" FontSize="12" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                        </Border>
+                    </Grid>
                     <StackPanel Orientation="Horizontal" Margin="0,6,0,14">
                         <TextBlock x:Name="ReadingThText" Text="คำอ่าน" Foreground="#FDE68A" FontSize="18" FontWeight="SemiBold" FontFamily="Segoe UI" Padding="0,3,0,4" VerticalAlignment="Center"/>
                         <TextBlock x:Name="PhoneticText" Text="  (/phonetic/)" Foreground="#94A3B8" FontSize="16" FontFamily="Segoe UI" VerticalAlignment="Center"/>
@@ -250,6 +256,18 @@
                                 </Canvas>
                             </Viewbox>
                             <TextBlock Text="ทำแบบทดสอบ" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="VocabNewBatchBtn" Grid.Column="3" Padding="16,9" Margin="0,0,10,0" Visibility="Collapsed"
+                            Background="#059669" Foreground="#FFFFFF" BorderThickness="0"
+                            FontSize="16" FontFamily="Segoe UI" FontWeight="Bold" Cursor="Hand" Click="NewBatchBtn_Click">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Viewbox Width="16" Height="16" Margin="0,0,7,0">
+                                <Canvas Width="24" Height="24">
+                                    <Path Fill="#FFFFFF" Data="M4,18L12.5,12L4,6V18M13,6V18L21.5,12L13,6Z"/>
+                                </Canvas>
+                            </Viewbox>
+                            <TextBlock Text="เริ่มชุดใหม่" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                     <Button x:Name="CloseBtn" Grid.Column="4" Content="ปิด" Padding="24,9"

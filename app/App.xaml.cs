@@ -182,7 +182,13 @@ public partial class App : System.Windows.Application
     {
         if (_store is null) return;
         var st = _store.GetActiveState();
-        if (onlyIfUnread && st.IsRead) return;
+        var settings = _store.GetSettings();
+        bool shouldSkip = settings.RemindUntilQuizDone
+            ? DataStore.TestBatchCompleted(st)
+            : st.IsRead;
+        if (onlyIfUnread && shouldSkip) return;
+
+        bool shouldPromptQuiz = onlyIfUnread && settings.RemindUntilQuizDone && st.IsRead && !st.BatchQuizDone;
 
         if (_settingsWindow is not null)
         {
@@ -200,12 +206,14 @@ public partial class App : System.Windows.Application
         {
             if (_mainPopup.WindowState == WindowState.Minimized) _mainPopup.WindowState = WindowState.Normal;
             _mainPopup.Activate();
+            if (shouldPromptQuiz) _mainPopup.Dispatcher.BeginInvoke(() => _mainPopup.PromptQuizNow());
             return;
         }
 
         _mainPopup = new MainPopup(_store, this);
         _mainPopup.Closed += (_, _) => _mainPopup = null;
         _mainPopup.Show();
+        if (shouldPromptQuiz) _mainPopup.Dispatcher.BeginInvoke(() => _mainPopup.PromptQuizNow());
     }
 
     public void ShowSettings()

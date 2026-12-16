@@ -100,9 +100,29 @@
                 <TextBlock Text="แสดงหน้าต่างอยู่บนสุดเสมอ (Always on Top)" Foreground="#F1F5F9" FontSize="14" FontFamily="Segoe UI" Margin="4,0,0,0"/>
             </CheckBox>
 
-            <CheckBox x:Name="StartupCheck" Margin="0,0,0,20" Cursor="Hand">
+            <CheckBox x:Name="RemindQuizCheck" Margin="0,0,0,10" Cursor="Hand">
+                <TextBlock Text="แจ้งเตือนซ้ำเมื่ออ่านครบแล้วแต่ยังไม่ทำแบบทดสอบ" Foreground="#F1F5F9" FontSize="14" FontFamily="Segoe UI" Margin="4,0,0,0"/>
+            </CheckBox>
+
+            <CheckBox x:Name="StartupCheck" Margin="0,0,0,16" Cursor="Hand">
                 <TextBlock Text="เปิดโปรแกรมอัตโนมัติเมื่อเปิดเครื่อง Windows" Foreground="#F1F5F9" FontSize="14" FontFamily="Segoe UI" Margin="4,0,0,0"/>
             </CheckBox>
+
+            <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,0,0,18">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                        <TextBlock Text="รีเซ็ตความคืบหน้าคำศัพท์" Foreground="#F1F5F9" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                        <TextBlock Text="ล้างสถานะคำศัพท์ทั้งหมดกลับเป็นยังไม่อ่าน" Foreground="#94A3B8" FontSize="11.5" FontFamily="Segoe UI"/>
+                    </StackPanel>
+                    <Button x:Name="ResetAllBtn" Grid.Column="1" Content="รีเซ็ตทั้งหมด" Padding="12,7"
+                            Background="#7F1D1D" Foreground="#FECACA" BorderThickness="0"
+                            FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="ResetAllBtn_Click"/>
+                </Grid>
+            </Border>
 
             <Grid>
                 <Grid.ColumnDefinitions>

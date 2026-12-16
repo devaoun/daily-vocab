@@ -21,6 +21,7 @@ public partial class MainPopup : Window
     private string _popoverWord = "";
     private string _lastPosition = "";
     private string _filterMode = "all";
+    private bool _isPromptingQuiz;
 
     private static MediaBrush Hex(string hex) => new SolidBrush((MediaColor)System.Windows.Media.ColorConverter.ConvertFromString(hex));
 
@@ -467,25 +468,37 @@ public partial class MainPopup : Window
         int doneTotal = readOnlyCount + ignoredCount;
         double pct = totalVocab > 0 ? (double)doneTotal / totalVocab * 100.0 : 0;
         TotalProgressText.Text = $"สะสม {doneTotal:N0} / {totalVocab:N0} คำ ({pct:0.0}%)";
-        TotalProgressText.ToolTip = $"อ่านแล้ว {readOnlyCount:N0} คำ • ซ่อนถาวร {ignoredCount:N0} คำ (รวม {doneTotal:N0} คำ)";
+        TotalProgressText.ToolTip = $"ผ่านแล้ว {readOnlyCount:N0} คำ • ซ่อนถาวร {ignoredCount:N0} คำ (รวม {doneTotal:N0} คำ)";
 
         if (DataStore.TestBatchCompleted(st))
         {
             QuizStatusBanner.Background = Hex("#064E3B");
             QuizStatusText.Foreground = Hex("#6EE7B7");
             QuizStatusText.Text = $"อ่านครบ {totalBatch}/{totalBatch} และทำแบบทดสอบครบแล้ว — กด 'เริ่มชุดใหม่' ได้เลย";
+            StartQuizBtn.Visibility = Visibility.Visible;
+            StartQuizBtn.Background = Hex("#334155");
+            StartQuizBtn.Foreground = Hex("#F8FAFC");
+            NewBatchBtn.Visibility = Visibility.Visible;
             NewBatchBtn.Background = Hex("#059669");
             NewBatchBtn.Foreground = Hex("#FFFFFF");
+        }
+        else if (st.TodayReadIds.Count >= totalBatch && totalBatch > 0)
+        {
+            QuizStatusBanner.Background = Hex("#0F172A");
+            QuizStatusText.Foreground = Hex("#FDE68A");
+            QuizStatusText.Text = $"อ่านครบ {totalBatch}/{totalBatch} คำแล้ว — กด 'ทำแบบทดสอบ' เพื่อจบชุดนี้";
+            StartQuizBtn.Visibility = Visibility.Visible;
+            StartQuizBtn.Background = Hex("#059669");
+            StartQuizBtn.Foreground = Hex("#FFFFFF");
+            NewBatchBtn.Visibility = Visibility.Collapsed;
         }
         else
         {
             QuizStatusBanner.Background = Hex("#0F172A");
             QuizStatusText.Foreground = Hex("#FDE68A");
-            QuizStatusText.Text = st.TodayReadIds.Count >= totalBatch && totalBatch > 0
-                ? $"อ่านครบ {totalBatch}/{totalBatch} คำแล้ว — กด 'ทำแบบทดสอบ' เพื่อจบชุดนี้"
-                : $"อ่านแล้ว {st.TodayReadIds.Count}/{totalBatch} คำ  •  อ่านครบทุกคำแล้วกดทำแบบทดสอบ";
-            NewBatchBtn.Background = Hex("#334155");
-            NewBatchBtn.Foreground = Hex("#94A3B8");
+            QuizStatusText.Text = $"อ่านแล้ว {st.TodayReadIds.Count}/{totalBatch} คำ  •  อ่านครบทุกคำแล้วกดทำแบบทดสอบ";
+            StartQuizBtn.Visibility = Visibility.Collapsed;
+            NewBatchBtn.Visibility = Visibility.Collapsed;
         }
 
         if (st.TodayReadIds.Count == 0)
@@ -504,10 +517,16 @@ public partial class MainPopup : Window
         foreach (int rid in st.TodayReadIds)
         {
             if (!_store.VocabById.TryGetValue(rid, out var rw)) continue;
+            bool isMissed = st.QuizMissedIds.Contains(rw.Id);
+            string baseBg = isMissed ? "#2D1116" : "#0F172A";
+            string baseBorder = isMissed ? "#7F1D1D" : "#1E293B";
+            string hoverBg = isMissed ? "#3F161D" : "#273549";
+            string hoverBorder = isMissed ? "#EF4444" : "#38BDF8";
+
             var card = new Border
             {
-                Background = Hex("#0F172A"),
-                BorderBrush = Hex("#1E293B"),
+                Background = Hex(baseBg),
+                BorderBrush = Hex(baseBorder),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(10),
                 Padding = new Thickness(14, 10, 14, 10),
@@ -515,8 +534,8 @@ public partial class MainPopup : Window
                 Cursor = System.Windows.Input.Cursors.Hand,
                 Tag = rw.Id
             };
-            card.MouseEnter += (_, _) => { card.Background = Hex("#273549"); card.BorderBrush = Hex("#38BDF8"); };
-            card.MouseLeave += (_, _) => { card.Background = Hex("#0F172A"); card.BorderBrush = Hex("#1E293B"); };
+            card.MouseEnter += (_, _) => { card.Background = Hex(hoverBg); card.BorderBrush = Hex(hoverBorder); };
+            card.MouseLeave += (_, _) => { card.Background = Hex(baseBg); card.BorderBrush = Hex(baseBorder); };
             card.MouseLeftButtonUp += (_, e) =>
             {
                 for (int i = 0; i < _todayWords.Count; i++)
@@ -561,10 +580,36 @@ public partial class MainPopup : Window
         UpdateFilterBar(st);
     }
 
+    public void PromptQuizNow()
+    {
+        if (_isPromptingQuiz) return;
+        var st = _store.GetActiveState();
+        if (!st.IsRead || st.BatchQuizDone || st.TodayWordIds.Count == 0) return;
+
+        _isPromptingQuiz = true;
+        try
+        {
+            bool startNow = AppModal.Confirm(
+                this,
+                "อ่านครบทุกคำแล้ว",
+                $"คุณอ่านคำศัพท์ครบทั้ง {st.TodayWordIds.Count} คำแล้ว พร้อมทำแบบทดสอบเลยไหม?\n(คำศัพท์จะถูกบันทึกสะสมเมื่อทำแบบทดสอบเสร็จ)",
+                "ทำแบบทดสอบ",
+                "ไว้ทีหลัง");
+            if (startNow)
+                LaunchTodayQuiz();
+        }
+        finally
+        {
+            _isPromptingQuiz = false;
+        }
+    }
+
     private void UpdateVocabQuizButton(AppState st)
     {
         bool allRead = st.TodayWordIds.Count > 0 && st.TodayWordIds.All(id => st.TodayReadIds.Contains(id));
-        VocabStartQuizBtn.Visibility = allRead ? Visibility.Visible : Visibility.Collapsed;
+        bool done = DataStore.TestBatchCompleted(st);
+        VocabStartQuizBtn.Visibility = (allRead && !done) ? Visibility.Visible : Visibility.Collapsed;
+        VocabNewBatchBtn.Visibility = done ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void StepFiltered(int delta)
@@ -578,6 +623,11 @@ public partial class MainPopup : Window
         }
         int curId = _todayWords[_currentIndex].Id;
         int pos = filtered.FindIndex(w => w.Id == curId);
+        if (delta > 0 && pos == filtered.Count - 1 && st.IsRead && !st.BatchQuizDone && st.TodayWordIds.Count > 0)
+        {
+            PromptQuizNow();
+            return;
+        }
         int nextPos = pos >= 0
             ? (pos + delta + filtered.Count) % filtered.Count
             : (delta > 0 ? 0 : filtered.Count - 1);
@@ -653,6 +703,10 @@ public partial class MainPopup : Window
             .Select(id => _store.VocabById[id])
             .ToList();
         _app.ShowQuiz(words);
+        var updated = _store.GetActiveState();
+        UpdateVocabQuizButton(updated);
+        if (SummaryPanel.Visibility == Visibility.Visible)
+            PopulateSummary();
     }
 
     private void CloseBtn_Click(object sender, RoutedEventArgs e)

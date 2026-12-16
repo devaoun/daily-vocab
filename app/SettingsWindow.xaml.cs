@@ -21,6 +21,7 @@ public partial class SettingsWindow : Window
         WordsPerDayBox.Text = s.WordsPerDay.ToString();
         AutoSpeakCheck.IsChecked = s.AutoSpeak;
         TopmostCheck.IsChecked = s.Topmost;
+        RemindQuizCheck.IsChecked = s.RemindUntilQuizDone;
         StartupCheck.IsChecked = _store.IsStartupEnabled();
 
         SelectByTag(FontScaleCombo, s.FontScale);
@@ -94,6 +95,21 @@ public partial class SettingsWindow : Window
     private void WordsUp_Click(object sender, RoutedEventArgs e) => AdjustNumericBox(WordsPerDayBox, 1, 1, 4000);
     private void WordsDown_Click(object sender, RoutedEventArgs e) => AdjustNumericBox(WordsPerDayBox, -1, 1, 4000);
 
+    private void ResetAllBtn_Click(object sender, RoutedEventArgs e)
+    {
+        bool confirmed = AppModal.Confirm(
+            this,
+            "รีเซ็ตคำศัพท์ทั้งหมด",
+            "ต้องการรีเซ็ตคำศัพท์ทั้งหมดให้กลับเป็นยังไม่อ่านใช่หรือไม่?\n(ยอดสะสม คำที่ผ่านแล้ว และคำที่ซ่อนถาวรจะถูกล้างทั้งหมด)",
+            "รีเซ็ตทั้งหมด",
+            "ยกเลิก");
+        if (!confirmed) return;
+
+        _store.ResetAllProgress();
+        Close();
+        _app.RefreshMainPopup(selectFirstUnread: true, applySettings: false);
+    }
+
     private void CancelBtn_Click(object sender, RoutedEventArgs e) => Close();
 
     private void SaveBtn_Click(object sender, RoutedEventArgs e)
@@ -133,7 +149,8 @@ public partial class SettingsWindow : Window
             SpeechRate = int.TryParse((SpeechRateCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString(), out int r) ? r : -2,
             WindowPosition = (PositionCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "CenterScreen",
             FontScale = (FontScaleCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "Large",
-            Topmost = TopmostCheck.IsChecked == true
+            Topmost = TopmostCheck.IsChecked == true,
+            RemindUntilQuizDone = RemindQuizCheck.IsChecked == true
         };
 
         _store.SaveSettings(next);

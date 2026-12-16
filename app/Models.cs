@@ -27,6 +27,7 @@ public sealed class AppSettings
     [JsonPropertyName("window_position")] public string WindowPosition { get; set; } = "CenterScreen";
     [JsonPropertyName("font_scale")] public string FontScale { get; set; } = "Large";
     [JsonPropertyName("topmost")] public bool Topmost { get; set; } = true;
+    [JsonPropertyName("remind_until_quiz_done")] public bool RemindUntilQuizDone { get; set; } = true;
 }
 
 public sealed class AppState
@@ -39,6 +40,7 @@ public sealed class AppState
     [JsonPropertyName("today_word_ids")] public List<int> TodayWordIds { get; set; } = [];
     [JsonPropertyName("review_queue_ids")] public List<int> ReviewQueueIds { get; set; } = [];
     [JsonPropertyName("quiz_passed_ids")] public List<int> QuizPassedIds { get; set; } = [];
+    [JsonPropertyName("quiz_missed_ids")] public List<int> QuizMissedIds { get; set; } = [];
     [JsonPropertyName("quiz_done_date")] public string QuizDoneDate { get; set; } = "";
     [JsonPropertyName("batch_quiz_done")] public bool BatchQuizDone { get; set; }
     [JsonPropertyName("ignored_ids")] public List<int> IgnoredIds { get; set; } = [];
@@ -147,6 +149,7 @@ public sealed class DataStore
                     if (loaded.WindowPosition is "CenterScreen" or "BottomRight" or "TopRight") s.WindowPosition = loaded.WindowPosition;
                     if (loaded.FontScale is "Normal" or "Large" or "ExtraLarge") s.FontScale = loaded.FontScale;
                     s.Topmost = loaded.Topmost;
+                    s.RemindUntilQuizDone = loaded.RemindUntilQuizDone;
                 }
             }
             catch { }
@@ -284,6 +287,7 @@ public sealed class DataStore
             }
             state.TodayReadIds = [];
             state.QuizPassedIds = [];
+            state.QuizMissedIds = [];
             state.PendingIgnoreIds = [];
             state.QuizDoneDate = "";
             state.BatchQuizDone = false;
@@ -318,7 +322,8 @@ public sealed class DataStore
         // Keep TodayReadIds & QuizPassedIds scoped to TodayWordIds
         int removedRead = state.TodayReadIds.RemoveAll(id => !state.TodayWordIds.Contains(id));
         int removedPass = state.QuizPassedIds.RemoveAll(id => !state.TodayWordIds.Contains(id));
-        if (removedRead > 0 || removedPass > 0) dirty = true;
+        int removedMiss = state.QuizMissedIds.RemoveAll(id => !state.TodayWordIds.Contains(id));
+        if (removedRead > 0 || removedPass > 0 || removedMiss > 0) dirty = true;
 
         bool goalMet = state.TodayReadIds.Count >= state.TodayWordIds.Count;
         if (state.IsRead != goalMet)
@@ -337,12 +342,10 @@ public sealed class DataStore
         var st = GetActiveState();
         if (isRead)
         {
-            if (!st.ReadIds.Contains(wordId)) st.ReadIds.Add(wordId);
             if (!st.TodayReadIds.Contains(wordId)) st.TodayReadIds.Add(wordId);
         }
         else
         {
-            st.ReadIds.Remove(wordId);
             st.TodayReadIds.Remove(wordId);
         }
         st.IsRead = st.TodayReadIds.Count >= st.TodayWordIds.Count;
@@ -357,11 +360,13 @@ public sealed class DataStore
         {
             if (!st.QuizPassedIds.Contains(wordId)) st.QuizPassedIds.Add(wordId);
             if (!st.ReadIds.Contains(wordId)) st.ReadIds.Add(wordId);
+            st.QuizMissedIds.Remove(wordId);
             st.ReviewQueueIds.Remove(wordId);
         }
         else
         {
             st.QuizPassedIds.Remove(wordId);
+            if (!st.QuizMissedIds.Contains(wordId)) st.QuizMissedIds.Add(wordId);
             st.ReviewQueueIds.Remove(wordId);
             st.ReadIds.Remove(wordId);
         }
@@ -442,11 +447,27 @@ public sealed class DataStore
         st.TodayWordIds = newBatch;
         st.TodayReadIds = [];
         st.QuizPassedIds = [];
+        st.QuizMissedIds = [];
         st.PendingIgnoreIds = [];
         st.QuizDoneDate = "";
         st.BatchQuizDone = false;
         st.CurrentWordId = newBatch[0];
         st.IsRead = false;
+        SaveState(st);
+        return st;
+    }
+
+    public AppState ResetAllProgress()
+    {
+        var today = DateTime.Now.ToString("yyyy-MM-dd");
+        int targetCount = Math.Max(1, GetSettings().WordsPerDay);
+        var freshBatch = GetNextWordIds(targetCount, [], []);
+        var st = new AppState
+        {
+            CurrentDate = today,
+            TodayWordIds = freshBatch,
+            CurrentWordId = freshBatch.Count > 0 ? freshBatch[0] : 0
+        };
         SaveState(st);
         return st;
     }
