@@ -9,7 +9,8 @@
         Background="Transparent"
         Topmost="True"
         WindowStartupLocation="CenterScreen"
-        ShowInTaskbar="True">
+        ShowInTaskbar="True"
+        Icon="pack://application:,,,/DailyVocabIcon.png">
     <Border Background="#1E293B"
             BorderBrush="#334155"
             BorderThickness="1.5"
@@ -32,12 +33,11 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Background="#0F172A" CornerRadius="8" Padding="10,5">
-                        <TextBlock Text="DAILY QUIZ" Foreground="#38BDF8" FontSize="12" FontWeight="Bold" FontFamily="Segoe UI"/>
-                    </Border>
+                    <Image Source="pack://application:,,,/DailyVocabIcon.png" Width="28" Height="28"
+                           RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
                     <TextBlock x:Name="QuizProgressText" Text="ข้อ 1 / 1" Foreground="#CBD5E1" FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI" VerticalAlignment="Center" Margin="12,0,0,0"/>
                 </StackPanel>
-                <Border Grid.Column="1" Background="#0F172A" CornerRadius="8" Padding="10,5" Margin="0,0,10,0" VerticalAlignment="Center">
+                <Border x:Name="QuizScoreBadge" Grid.Column="1" Background="#0F172A" CornerRadius="8" Padding="10,5" Margin="0,0,10,0" VerticalAlignment="Center" Visibility="Collapsed">
                     <TextBlock x:Name="QuizScoreText" Text="ถูก: 0  |  ผิด: 0" Foreground="#CBD5E1" FontSize="13" FontWeight="Bold" FontFamily="Segoe UI"/>
                 </Border>
                 <Button Grid.Column="2" Content="✕" Width="32" Height="32"
@@ -111,7 +111,7 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <TextBlock x:Name="QuizFeedbackText" Text="" Foreground="#94A3B8" FontSize="16" FontWeight="SemiBold" FontFamily="Segoe UI" VerticalAlignment="Center"/>
-                    <Button x:Name="QuizActionBtn" Grid.Column="1" Content="ยืนยันคำตอบ" Padding="20,10"
+                    <Button x:Name="QuizActionBtn" Grid.Column="1" Content="ส่งคำตอบ" Padding="20,10"
                             Background="#334155" Foreground="#94A3B8" BorderThickness="0" FontSize="16" FontWeight="Bold" FontFamily="Segoe UI" Cursor="Hand" Click="ActionBtn_Click"/>
                 </Grid>
             </Grid>
@@ -137,19 +137,7 @@
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <Button x:Name="QuizRetestMissedBtn" Grid.Column="0" Padding="16,10" Visibility="Collapsed"
-                            Background="#B91C1C" Foreground="#FFFFFF" BorderThickness="0" FontSize="16" FontWeight="Bold" FontFamily="Segoe UI" Cursor="Hand" Click="RetestMissed_Click">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Viewbox Width="16" Height="16" Margin="0,0,7,0">
-                                <Canvas Width="24" Height="24">
-                                    <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z"/>
-                                </Canvas>
-                            </Viewbox>
-                            <TextBlock x:Name="QuizRetestText" Text="สอบซ้ำคำที่ผิด" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
                     <Button x:Name="QuizNewBatchBtn" Grid.Column="0" Padding="18,10" Visibility="Collapsed"
                             Background="#059669" Foreground="#FFFFFF" BorderThickness="0" FontSize="16" FontWeight="Bold" FontFamily="Segoe UI" Cursor="Hand" Click="NewBatch_Click">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -161,18 +149,7 @@
                             <TextBlock Text="เริ่มชุดใหม่" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
-                    <Button Grid.Column="2" Padding="16,10" Margin="0,0,10,0"
-                            Background="#334155" Foreground="#F8FAFC" BorderThickness="0" FontSize="16" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="RetryAll_Click">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Viewbox Width="16" Height="16" Margin="0,0,7,0">
-                                <Canvas Width="24" Height="24">
-                                    <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="M12,5V1L7,6L12,11V7A6,6 0 0,1 18,13A6,6 0 0,1 12,19A6,6 0 0,1 6,13H4A8,8 0 0,0 12,21A8,8 0 0,0 20,13A8,8 0 0,0 12,5Z"/>
-                                </Canvas>
-                            </Viewbox>
-                            <TextBlock Text="ทำใหม่ทั้งหมด" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
-                    <Button Grid.Column="3" Content="ปิด" Padding="22,10"
+                    <Button Grid.Column="2" Content="ปิด" Padding="22,10"
                             Background="#0284C7" Foreground="#FFFFFF" BorderThickness="0" FontSize="16" FontWeight="Bold" FontFamily="Segoe UI" Cursor="Hand" Click="CloseQuiz_Click"/>
                 </Grid>
             </Grid>

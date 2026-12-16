@@ -23,7 +23,7 @@ public sealed class AppSettings
     [JsonPropertyName("interval_minutes")] public int IntervalMinutes { get; set; } = 60;
     [JsonPropertyName("words_per_day")] public int WordsPerDay { get; set; } = 1;
     [JsonPropertyName("auto_speak")] public bool AutoSpeak { get; set; } = false;
-    [JsonPropertyName("speech_rate")] public int SpeechRate { get; set; } = 0;
+    [JsonPropertyName("speech_rate")] public int SpeechRate { get; set; } = -2;
     [JsonPropertyName("window_position")] public string WindowPosition { get; set; } = "CenterScreen";
     [JsonPropertyName("font_scale")] public string FontScale { get; set; } = "Large";
     [JsonPropertyName("topmost")] public bool Topmost { get; set; } = true;
@@ -40,6 +40,7 @@ public sealed class AppState
     [JsonPropertyName("review_queue_ids")] public List<int> ReviewQueueIds { get; set; } = [];
     [JsonPropertyName("quiz_passed_ids")] public List<int> QuizPassedIds { get; set; } = [];
     [JsonPropertyName("quiz_done_date")] public string QuizDoneDate { get; set; } = "";
+    [JsonPropertyName("batch_quiz_done")] public bool BatchQuizDone { get; set; }
     [JsonPropertyName("ignored_ids")] public List<int> IgnoredIds { get; set; } = [];
     [JsonPropertyName("pending_ignore_ids")] public List<int> PendingIgnoreIds { get; set; } = [];
 }
@@ -285,6 +286,7 @@ public sealed class DataStore
             state.QuizPassedIds = [];
             state.PendingIgnoreIds = [];
             state.QuizDoneDate = "";
+            state.BatchQuizDone = false;
             state.CurrentDate = today;
             state.CurrentWordId = state.TodayWordIds[0];
             state.IsRead = false;
@@ -354,22 +356,35 @@ public sealed class DataStore
         if (correct)
         {
             if (!st.QuizPassedIds.Contains(wordId)) st.QuizPassedIds.Add(wordId);
+            if (!st.ReadIds.Contains(wordId)) st.ReadIds.Add(wordId);
             st.ReviewQueueIds.Remove(wordId);
         }
         else
         {
-            if (!st.ReviewQueueIds.Contains(wordId)) st.ReviewQueueIds.Add(wordId);
             st.QuizPassedIds.Remove(wordId);
+            st.ReviewQueueIds.Remove(wordId);
+            st.ReadIds.Remove(wordId);
         }
         SaveState(st);
+    }
+
+    public void MarkBatchQuizDone(IEnumerable<int> quizzedWordIds)
+    {
+        var st = GetActiveState();
+        var quizzedSet = new HashSet<int>(quizzedWordIds);
+        if (st.TodayWordIds.Count > 0 && st.TodayWordIds.All(id => quizzedSet.Contains(id)))
+        {
+            st.BatchQuizDone = true;
+            st.QuizDoneDate = st.CurrentDate;
+            SaveState(st);
+        }
     }
 
     public static bool TestBatchCompleted(AppState st)
     {
         if (st.TodayWordIds.Count == 0) return false;
         bool allRead = st.TodayWordIds.All(id => st.TodayReadIds.Contains(id));
-        bool allPassed = st.TodayWordIds.All(id => st.QuizPassedIds.Contains(id));
-        return allRead && allPassed;
+        return allRead && st.BatchQuizDone;
     }
 
     public AppState SetWordPendingIgnore(int wordId, bool pending)
@@ -429,6 +444,7 @@ public sealed class DataStore
         st.QuizPassedIds = [];
         st.PendingIgnoreIds = [];
         st.QuizDoneDate = "";
+        st.BatchQuizDone = false;
         st.CurrentWordId = newBatch[0];
         st.IsRead = false;
         SaveState(st);

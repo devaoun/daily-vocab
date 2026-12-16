@@ -9,7 +9,8 @@
         Background="Transparent"
         Topmost="True"
         WindowStartupLocation="CenterScreen"
-        ShowInTaskbar="True">
+        ShowInTaskbar="True"
+        Icon="pack://application:,,,/DailyVocabIcon.png">
     <Border Background="#1E293B"
             BorderBrush="#334155"
             BorderThickness="1.5"
@@ -22,9 +23,8 @@
         <StackPanel>
             <Grid Margin="0,0,0,18">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Background="#0F172A" CornerRadius="8" Padding="10,5" Margin="0,0,10,0">
-                        <TextBlock Text="SETTINGS" Foreground="#38BDF8" FontSize="12" FontWeight="Bold" FontFamily="Segoe UI"/>
-                    </Border>
+                    <Image Source="pack://application:,,,/DailyVocabIcon.png" Width="28" Height="28" Margin="0,0,10,0"
+                           RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
                     <TextBlock Text="ตั้งค่าโปรแกรม" Foreground="#F8FAFC" FontSize="18" FontWeight="Bold" FontFamily="Segoe UI" VerticalAlignment="Center"/>
                 </StackPanel>
                 <Button x:Name="CloseSettingsBtn" Content="✕" Width="32" Height="32" HorizontalAlignment="Right"
@@ -87,9 +87,9 @@
 
             <TextBlock Text="ความเร็วเสียงอ่านภาษาอังกฤษ" Foreground="#CBD5E1" FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI" Margin="0,0,0,6"/>
             <ComboBox x:Name="SpeechRateCombo" Height="36" FontSize="14" FontFamily="Segoe UI" Margin="0,0,0,14">
-                <ComboBoxItem Tag="-2" Content="ช้า (Slow)"/>
-                <ComboBoxItem Tag="0" Content="ปกติ (Normal)"/>
-                <ComboBoxItem Tag="2" Content="เร็ว (Fast)"/>
+                <ComboBoxItem Tag="-4" Content="ช้า (Slow)"/>
+                <ComboBoxItem Tag="-2" Content="ปกติ (Normal)"/>
+                <ComboBoxItem Tag="0" Content="เร็ว (Fast)"/>
             </ComboBox>
 
             <CheckBox x:Name="AutoSpeakCheck" Margin="0,4,0,10" Cursor="Hand">

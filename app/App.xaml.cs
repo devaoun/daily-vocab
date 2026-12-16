@@ -1,5 +1,7 @@
 using System.Diagnostics;
 using System.IO;
+using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Threading;
 using Forms = System.Windows.Forms;
@@ -85,6 +87,7 @@ public partial class App : System.Windows.Application
             }
             catch { }
 
+            SyncAppIcon();
             SetupTray();
 
             var settings = _store.GetSettings();
@@ -105,6 +108,30 @@ public partial class App : System.Windows.Application
             System.Windows.MessageBox.Show(ex.ToString(), "Daily Vocab Startup Error");
             Shutdown();
         }
+    }
+
+    [DllImport("shell32.dll")]
+    private static extern void SHChangeNotify(int wEventId, int uFlags, IntPtr dwItem1, IntPtr dwItem2);
+
+    private void SyncAppIcon()
+    {
+        if (_store is null) return;
+        try
+        {
+            using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("DailyVocab.ico");
+            if (stream is null) return;
+            using var ms = new MemoryStream();
+            stream.CopyTo(ms);
+            var bytes = ms.ToArray();
+
+            var icoPath = Path.Combine(_store.BaseDir, "DailyVocab.ico");
+            if (!File.Exists(icoPath) || !File.ReadAllBytes(icoPath).AsSpan().SequenceEqual(bytes))
+            {
+                File.WriteAllBytes(icoPath, bytes);
+                SHChangeNotify(0x08000000, 0x0000, IntPtr.Zero, IntPtr.Zero);
+            }
+        }
+        catch { }
     }
 
     private void SetupTray()
@@ -157,8 +184,18 @@ public partial class App : System.Windows.Application
         var st = _store.GetActiveState();
         if (onlyIfUnread && st.IsRead) return;
 
-        if (_settingsWindow is not null) { _settingsWindow.Activate(); return; }
-        if (_quizWindow is not null) { _quizWindow.Activate(); return; }
+        if (_settingsWindow is not null)
+        {
+            if (_settingsWindow.WindowState == WindowState.Minimized) _settingsWindow.WindowState = WindowState.Normal;
+            _settingsWindow.Activate();
+            return;
+        }
+        if (_quizWindow is not null)
+        {
+            if (_quizWindow.WindowState == WindowState.Minimized) _quizWindow.WindowState = WindowState.Normal;
+            _quizWindow.Activate();
+            return;
+        }
         if (_mainPopup is not null)
         {
             if (_mainPopup.WindowState == WindowState.Minimized) _mainPopup.WindowState = WindowState.Normal;
@@ -197,6 +234,11 @@ public partial class App : System.Windows.Application
         if (_quizWindow is not null) { _quizWindow.Activate(); return; }
 
         _quizWindow = new QuizWindow(_store, this, words);
+        if (_mainPopup is not null)
+        {
+            _quizWindow.Owner = _mainPopup;
+            _quizWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        }
         _quizWindow.Closed += (_, _) => _quizWindow = null;
         _quizWindow.ShowDialog();
     }

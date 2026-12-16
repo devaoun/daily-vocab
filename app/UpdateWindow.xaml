@@ -8,7 +8,8 @@
         AllowsTransparency="True"
         Background="Transparent"
         WindowStartupLocation="CenterOwner"
-        Topmost="True">
+        Topmost="True"
+        Icon="pack://application:,,,/DailyVocabIcon.png">
     <Border Background="#1E293B"
             BorderBrush="#38BDF8"
             BorderThickness="1.5"
@@ -29,14 +30,17 @@
 
             <Grid Grid.Row="0" Margin="0,0,0,14">
                 <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <StackPanel>
+                <Image Grid.Column="0" Source="pack://application:,,,/DailyVocabIcon.png" Width="32" Height="32" Margin="0,0,12,0"
+                       RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
                     <TextBlock x:Name="TitleText" Text="มีอัปเดตใหม่ v0.1.0" Foreground="#F8FAFC" FontSize="22" FontWeight="Bold" FontFamily="Segoe UI"/>
                     <TextBlock x:Name="SubText" Text="เวอร์ชันปัจจุบัน: v0.0.9" Foreground="#94A3B8" FontSize="13" FontFamily="Segoe UI" Margin="0,4,0,0"/>
                 </StackPanel>
-                <Button x:Name="CloseBtn" Grid.Column="1" Content="✕" Width="32" Height="32" VerticalAlignment="Top"
+                <Button x:Name="CloseBtn" Grid.Column="2" Content="✕" Width="32" Height="32" VerticalAlignment="Top"
                         Background="#0F172A" Foreground="#94A3B8" BorderThickness="0"
                         FontSize="14" FontWeight="Bold" Cursor="Hand" Click="LaterBtn_Click"/>
             </Grid>

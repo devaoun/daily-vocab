@@ -20,6 +20,7 @@ public partial class MainPopup : Window
     private double _exThFontSize = 16;
     private string _popoverWord = "";
     private string _lastPosition = "";
+    private string _filterMode = "all";
 
     private static MediaBrush Hex(string hex) => new SolidBrush((MediaColor)System.Windows.Media.ColorConverter.ConvertFromString(hex));
 
@@ -128,6 +129,7 @@ public partial class MainPopup : Window
             }
         }
 
+        if (selectFirstUnread) _filterMode = "all";
         LoadTodayWords(selectFirstUnread);
         WordPopoverOverlay.Visibility = Visibility.Collapsed;
         RenderCurrentWord();
@@ -287,10 +289,92 @@ public partial class MainPopup : Window
     private void CloseWordPopover_Click(object sender, RoutedEventArgs e) => WordPopoverOverlay.Visibility = Visibility.Collapsed;
     private void PopoverSpeak_Click(object sender, RoutedEventArgs e) => _app.Speak(_popoverWord);
 
+    private bool WordMatchesFilter(AppState st, int wordId) => _filterMode switch
+    {
+        "unread" => !st.TodayReadIds.Contains(wordId),
+        "read" => st.TodayReadIds.Contains(wordId),
+        _ => true
+    };
+
+    private List<VocabItem> GetFilteredWords(AppState st) =>
+        _todayWords.Where(w => WordMatchesFilter(st, w.Id)).ToList();
+
+    private void UpdateFilterBar(AppState st)
+    {
+        int total = _todayWords.Count;
+        int readCount = _todayWords.Count(w => st.TodayReadIds.Contains(w.Id));
+        int unreadCount = total - readCount;
+
+        FilterAllBtn.Content = $"ทั้งหมด ({total})";
+        FilterUnreadBtn.Content = $"ยังไม่อ่าน ({unreadCount})";
+        FilterReadBtn.Content = $"อ่านแล้ว ({readCount})";
+
+        SetFilterBtnStyle(FilterAllBtn, _filterMode == "all");
+        SetFilterBtnStyle(FilterUnreadBtn, _filterMode == "unread");
+        SetFilterBtnStyle(FilterReadBtn, _filterMode == "read");
+    }
+
+    private void SetFilterBtnStyle(System.Windows.Controls.Button btn, bool active)
+    {
+        btn.Background = Hex(active ? "#0284C7" : "#0F172A");
+        btn.Foreground = Hex(active ? "#FFFFFF" : "#94A3B8");
+    }
+
+    private void ApplyFilter(string mode)
+    {
+        _filterMode = mode;
+        var st = _store.GetActiveState();
+        var filtered = GetFilteredWords(st);
+        if (filtered.Count > 0 && !WordMatchesFilter(st, _todayWords[_currentIndex].Id))
+        {
+            int firstIdx = _todayWords.FindIndex(w => w.Id == filtered[0].Id);
+            if (firstIdx >= 0) _currentIndex = firstIdx;
+        }
+        RenderCurrentWord();
+    }
+
+    private void FilterAll_Click(object sender, RoutedEventArgs e) => ApplyFilter("all");
+    private void FilterUnread_Click(object sender, RoutedEventArgs e) => ApplyFilter("unread");
+    private void FilterRead_Click(object sender, RoutedEventArgs e) => ApplyFilter("read");
+
     private void RenderCurrentWord()
     {
-        var w = _todayWords[_currentIndex];
         var st = _store.GetActiveState();
+        UpdateFilterBar(st);
+        var filtered = GetFilteredWords(st);
+
+        if (filtered.Count == 0 && !WordMatchesFilter(st, _todayWords[_currentIndex].Id))
+        {
+            WordHeaderPanel.Visibility = Visibility.Collapsed;
+            MeaningCard.Visibility = Visibility.Collapsed;
+            ExampleCard.Visibility = Visibility.Collapsed;
+            WordControlsRow.Visibility = Visibility.Collapsed;
+            EmptyFilterPanel.Visibility = Visibility.Visible;
+            EmptyFilterText.Text = _filterMode == "unread"
+                ? "อ่านครบทุกคำในชุดนี้แล้วครับ"
+                : "ยังไม่มีคำศัพท์ที่อ่านแล้วในชุดนี้";
+            IndexText.Text = "0 / 0";
+            PrevBtn.IsEnabled = false;
+            NextBtn.IsEnabled = false;
+            PrevBtn.Opacity = 0.45;
+            NextBtn.Opacity = 0.45;
+            UpdateSummaryTabTitle();
+            UpdateVocabQuizButton(st);
+            return;
+        }
+
+        EmptyFilterPanel.Visibility = Visibility.Collapsed;
+        WordHeaderPanel.Visibility = Visibility.Visible;
+        MeaningCard.Visibility = Visibility.Visible;
+        ExampleCard.Visibility = Visibility.Visible;
+        WordControlsRow.Visibility = Visibility.Visible;
+        bool canNav = filtered.Count > 1 || (filtered.Count == 1 && !WordMatchesFilter(st, _todayWords[_currentIndex].Id));
+        PrevBtn.IsEnabled = canNav;
+        NextBtn.IsEnabled = canNav;
+        PrevBtn.Opacity = canNav ? 1.0 : 0.45;
+        NextBtn.Opacity = canNav ? 1.0 : 0.45;
+
+        var w = _todayWords[_currentIndex];
         bool isWordRead = st.TodayReadIds.Contains(w.Id);
 
         _isUpdatingUi = true;
@@ -314,11 +398,15 @@ public partial class MainPopup : Window
             ExampleThText.Text = w.ExampleTh;
         }
 
-        IndexText.Text = $"{_currentIndex + 1} / {_todayWords.Count}";
+        int filteredPos = filtered.FindIndex(item => item.Id == w.Id);
+        IndexText.Text = filteredPos >= 0
+            ? $"{filteredPos + 1} / {filtered.Count}"
+            : $"{_currentIndex + 1} / {_todayWords.Count}";
         ReadCheckBox.IsChecked = isWordRead;
         IgnoreCheckBox.IsChecked = st.PendingIgnoreIds.Contains(w.Id) || st.IgnoredIds.Contains(w.Id);
         UpdateBadge(isWordRead);
         UpdateSummaryTabTitle();
+        UpdateVocabQuizButton(st);
         _isUpdatingUi = false;
 
         // Non-blocking background translation if this word hasn't been translated yet
@@ -374,25 +462,28 @@ public partial class MainPopup : Window
         int totalBatch = st.TodayWordIds.Count;
         SummaryHeaderText.Text = $"คำศัพท์ที่อ่านแล้ววันนี้ ({st.TodayReadIds.Count} / {totalBatch} คำ)";
         int totalVocab = _store.VocabList.Count;
-        int doneTotal = st.ReadIds.Union(st.IgnoredIds).Count();
+        int ignoredCount = st.IgnoredIds.Count;
+        int readOnlyCount = st.ReadIds.Count(id => !st.IgnoredIds.Contains(id));
+        int doneTotal = readOnlyCount + ignoredCount;
         double pct = totalVocab > 0 ? (double)doneTotal / totalVocab * 100.0 : 0;
         TotalProgressText.Text = $"สะสม {doneTotal:N0} / {totalVocab:N0} คำ ({pct:0.0}%)";
-        TotalProgressText.ToolTip = $"อ่านแล้ว {st.ReadIds.Count:N0} คำ • ซ่อนถาวร {st.IgnoredIds.Count:N0} คำ";
+        TotalProgressText.ToolTip = $"อ่านแล้ว {readOnlyCount:N0} คำ • ซ่อนถาวร {ignoredCount:N0} คำ (รวม {doneTotal:N0} คำ)";
 
         if (DataStore.TestBatchCompleted(st))
         {
             QuizStatusBanner.Background = Hex("#064E3B");
             QuizStatusText.Foreground = Hex("#6EE7B7");
-            QuizStatusText.Text = $"อ่านครบ {totalBatch}/{totalBatch} และสอบผ่านครบทุกคำแล้ว — กด 'เริ่มชุดใหม่' ได้เลย";
+            QuizStatusText.Text = $"อ่านครบ {totalBatch}/{totalBatch} และทำแบบทดสอบครบแล้ว — กด 'เริ่มชุดใหม่' ได้เลย";
             NewBatchBtn.Background = Hex("#059669");
             NewBatchBtn.Foreground = Hex("#FFFFFF");
         }
         else
         {
-            int passedToday = st.TodayWordIds.Count(id => st.QuizPassedIds.Contains(id));
             QuizStatusBanner.Background = Hex("#0F172A");
             QuizStatusText.Foreground = Hex("#FDE68A");
-            QuizStatusText.Text = $"อ่านแล้ว {st.TodayReadIds.Count}/{totalBatch} คำ  •  สอบผ่าน {passedToday}/{totalBatch} คำ";
+            QuizStatusText.Text = st.TodayReadIds.Count >= totalBatch && totalBatch > 0
+                ? $"อ่านครบ {totalBatch}/{totalBatch} คำแล้ว — กด 'ทำแบบทดสอบ' เพื่อจบชุดนี้"
+                : $"อ่านแล้ว {st.TodayReadIds.Count}/{totalBatch} คำ  •  อ่านครบทุกคำแล้วกดทำแบบทดสอบ";
             NewBatchBtn.Background = Hex("#334155");
             NewBatchBtn.Foreground = Hex("#94A3B8");
         }
@@ -463,22 +554,40 @@ public partial class MainPopup : Window
     {
         if (_isUpdatingUi) return;
         bool isRead = ReadCheckBox.IsChecked == true;
-        _store.SetWordReadStatus(_todayWords[_currentIndex].Id, isRead);
+        var st = _store.SetWordReadStatus(_todayWords[_currentIndex].Id, isRead);
         UpdateBadge(isRead);
         UpdateSummaryTabTitle();
+        UpdateVocabQuizButton(st);
+        UpdateFilterBar(st);
     }
 
-    private void PrevBtn_Click(object sender, RoutedEventArgs e)
+    private void UpdateVocabQuizButton(AppState st)
     {
-        _currentIndex = (_currentIndex - 1 + _todayWords.Count) % _todayWords.Count;
+        bool allRead = st.TodayWordIds.Count > 0 && st.TodayWordIds.All(id => st.TodayReadIds.Contains(id));
+        VocabStartQuizBtn.Visibility = allRead ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void StepFiltered(int delta)
+    {
+        var st = _store.GetActiveState();
+        var filtered = GetFilteredWords(st);
+        if (filtered.Count == 0)
+        {
+            RenderCurrentWord();
+            return;
+        }
+        int curId = _todayWords[_currentIndex].Id;
+        int pos = filtered.FindIndex(w => w.Id == curId);
+        int nextPos = pos >= 0
+            ? (pos + delta + filtered.Count) % filtered.Count
+            : (delta > 0 ? 0 : filtered.Count - 1);
+        int nextIdx = _todayWords.FindIndex(w => w.Id == filtered[nextPos].Id);
+        if (nextIdx >= 0) _currentIndex = nextIdx;
         RenderCurrentWord();
     }
 
-    private void NextBtn_Click(object sender, RoutedEventArgs e)
-    {
-        _currentIndex = (_currentIndex + 1) % _todayWords.Count;
-        RenderCurrentWord();
-    }
+    private void PrevBtn_Click(object sender, RoutedEventArgs e) => StepFiltered(-1);
+    private void NextBtn_Click(object sender, RoutedEventArgs e) => StepFiltered(1);
 
     private void IgnoreCheckBox_Changed(object sender, RoutedEventArgs e)
     {
@@ -529,7 +638,7 @@ public partial class MainPopup : Window
         {
             AppModal.ShowInfo(this,
                 "ยังไม่สามารถเริ่มชุดใหม่ได้",
-                "ต้องอ่านคำศัพท์ให้ครบทุกคำในชุดนี้ และทำแบบทดสอบให้ผ่านครบทุกคำก่อน จึงจะเริ่มชุดใหม่ได้ครับ");
+                "ต้องอ่านคำศัพท์ให้ครบทุกคำในชุดนี้ และทำแบบทดสอบให้เสร็จก่อน จึงจะเริ่มชุดใหม่ได้ครับ");
             return;
         }
         _store.StartNewDailyBatch();

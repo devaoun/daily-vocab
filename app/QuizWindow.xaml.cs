@@ -17,12 +17,11 @@ public partial class QuizWindow : Window
     private readonly TextBlock[] _choiceTxts;
 
     private List<VocabItem> _questions = [];
-    private List<VocabItem> _missed = [];
+    private List<(VocabItem Word, string SelectedMeaning)> _missed = [];
     private int _index;
     private int _score;
     private int _wrongCount;
     private int _selectedIndex = -1;
-    private bool _answered;
     private int _correctIndex;
 
     private static MediaBrush Hex(string hex) => new SolidBrush((MediaColor)System.Windows.Media.ColorConverter.ConvertFromString(hex));
@@ -58,6 +57,7 @@ public partial class QuizWindow : Window
         _score = 0;
         _wrongCount = 0;
         _missed = [];
+        QuizScoreBadge.Visibility = Visibility.Collapsed;
         QuizResultPanel.Visibility = Visibility.Collapsed;
         QuizQuestionPanel.Visibility = Visibility.Visible;
         LoadQuestion();
@@ -66,14 +66,12 @@ public partial class QuizWindow : Window
     private void LoadQuestion()
     {
         var q = _questions[_index];
-        _answered = false;
         _selectedIndex = -1;
         QuizProgressText.Text = $"ข้อ {_index + 1} / {_questions.Count}";
-        QuizScoreText.Text = $"ถูก: {_score}  |  ผิด: {_wrongCount}";
         QuizWordText.Text = q.Word;
-        QuizFeedbackText.Text = "คลิกเลือกคำตอบ แล้วกดยืนยัน";
+        QuizFeedbackText.Text = "คลิกเลือกคำตอบ แล้วกดส่งคำตอบ";
         QuizFeedbackText.Foreground = Hex("#94A3B8");
-        QuizActionBtn.Content = "ยืนยันคำตอบ";
+        QuizActionBtn.Content = "ส่งคำตอบ";
         QuizActionBtn.Background = Hex("#334155");
         QuizActionBtn.Foreground = Hex("#94A3B8");
 
@@ -93,7 +91,7 @@ public partial class QuizWindow : Window
 
     private void ChoiceBtn_Click(object sender, RoutedEventArgs e)
     {
-        if (_answered || sender is not System.Windows.Controls.Button btn) return;
+        if (sender is not System.Windows.Controls.Button btn) return;
         if (!int.TryParse(btn.Tag?.ToString(), out int picked)) return;
 
         _selectedIndex = picked;
@@ -102,7 +100,7 @@ public partial class QuizWindow : Window
             _choiceBtns[k].Background = Hex(k == picked ? "#1E3A8A" : "#0F172A");
             _choiceBtns[k].BorderBrush = Hex(k == picked ? "#38BDF8" : "#334155");
         }
-        QuizFeedbackText.Text = $"เลือกข้อ {picked + 1} แล้ว — กดยืนยันคำตอบ";
+        QuizFeedbackText.Text = $"เลือกข้อ {picked + 1} แล้ว — กดส่งคำตอบ";
         QuizFeedbackText.Foreground = Hex("#38BDF8");
         QuizActionBtn.Background = Hex("#0284C7");
         QuizActionBtn.Foreground = Hex("#FFFFFF");
@@ -110,51 +108,30 @@ public partial class QuizWindow : Window
 
     private void ActionBtn_Click(object sender, RoutedEventArgs e)
     {
-        if (!_answered)
+        if (_selectedIndex < 0)
         {
-            if (_selectedIndex < 0)
-            {
-                QuizFeedbackText.Text = "กรุณาเลือกคำตอบก่อนกดยืนยันครับ";
-                QuizFeedbackText.Foreground = Hex("#FDE68A");
-                return;
-            }
+            QuizFeedbackText.Text = "กรุณาเลือกคำตอบก่อนกดส่งคำตอบครับ";
+            QuizFeedbackText.Foreground = Hex("#FDE68A");
+            return;
+        }
 
-            _answered = true;
-            var cur = _questions[_index];
-            foreach (var b in _choiceBtns) b.Cursor = System.Windows.Input.Cursors.Arrow;
-
-            _choiceBtns[_correctIndex].Background = Hex("#065F46");
-            _choiceBtns[_correctIndex].BorderBrush = Hex("#10B981");
-
-            if (_selectedIndex == _correctIndex)
-            {
-                _score++;
-                _store.UpdateQuizWordResult(cur.Id, true);
-                QuizFeedbackText.Text = "ถูกต้อง!";
-                QuizFeedbackText.Foreground = Hex("#6EE7B7");
-            }
-            else
-            {
-                _wrongCount++;
-                _choiceBtns[_selectedIndex].Background = Hex("#7F1D1D");
-                _choiceBtns[_selectedIndex].BorderBrush = Hex("#EF4444");
-                _missed.Add(cur);
-                _store.UpdateQuizWordResult(cur.Id, false);
-                QuizFeedbackText.Text = "ยังไม่ถูก — คำนี้จะถูกเก็บไว้ทบทวน";
-                QuizFeedbackText.Foreground = Hex("#FCA5A5");
-            }
-
-            QuizScoreText.Text = $"ถูก: {_score}  |  ผิด: {_wrongCount}";
-            QuizActionBtn.Content = _index == _questions.Count - 1 ? "ดูผลคะแนน" : "ข้อถัดไป ▶";
-            QuizActionBtn.Background = Hex("#0284C7");
-            QuizActionBtn.Foreground = Hex("#FFFFFF");
+        var cur = _questions[_index];
+        bool isCorrect = _selectedIndex == _correctIndex;
+        if (isCorrect)
+        {
+            _score++;
+            _store.UpdateQuizWordResult(cur.Id, true);
         }
         else
         {
-            _index++;
-            if (_index >= _questions.Count) ShowResults();
-            else LoadQuestion();
+            _wrongCount++;
+            _missed.Add((cur, _choiceTxts[_selectedIndex].Text));
+            _store.UpdateQuizWordResult(cur.Id, false);
         }
+
+        _index++;
+        if (_index >= _questions.Count) ShowResults();
+        else LoadQuestion();
     }
 
     private void ShowResults()
@@ -162,75 +139,113 @@ public partial class QuizWindow : Window
         QuizQuestionPanel.Visibility = Visibility.Collapsed;
         QuizResultPanel.Visibility = Visibility.Visible;
         int total = _questions.Count;
-        int committedIgnores = _store.CommitPendingIgnores(_questions.Select(q => q.Id));
+        var quizzedIds = _questions.Select(q => q.Id).ToList();
+        _store.MarkBatchQuizDone(quizzedIds);
+        int committedIgnores = _store.CommitPendingIgnores(quizzedIds);
+
+        QuizScoreText.Text = $"ถูก: {_score}  |  ผิด: {_wrongCount}";
+        QuizScoreBadge.Visibility = Visibility.Visible;
         QuizFinalScoreText.Text = $"คุณได้ {_score} / {total} คะแนน";
 
         QuizMissedPanel.Children.Clear();
-        QuizRetestMissedBtn.Visibility = Visibility.Collapsed;
-        QuizNewBatchBtn.Visibility = Visibility.Collapsed;
+        var stNow = _store.GetActiveState();
+        bool batchCompleted = DataStore.TestBatchCompleted(stNow);
+        QuizNewBatchBtn.Visibility = batchCompleted ? Visibility.Visible : Visibility.Collapsed;
 
         if (_missed.Count > 0)
         {
-            QuizFinalSubText.Text = $"ยังมีคำที่ตอบผิด {_missed.Count} คำ — ทบทวนความหมายที่ถูกต้องแล้วกดสอบซ้ำได้ครับ";
-            QuizFinalSubText.Foreground = Hex("#FCA5A5");
-            QuizRetestText.Text = $"สอบซ้ำคำที่ผิด ({_missed.Count})";
-            QuizRetestMissedBtn.Visibility = Visibility.Visible;
+            var suffix = committedIgnores > 0 ? $" (ซ่อนคำที่เลือก {committedIgnores} คำถาวรแล้ว)" : "";
+            QuizFinalSubText.Text = $"ตอบผิด {_missed.Count} คำ{suffix}";
+            QuizFinalSubText.Foreground = Hex("#94A3B8");
 
-            foreach (var mw in _missed)
+            foreach (var (mw, selectedMeaning) in _missed)
             {
                 var card = new Border
                 {
-                    Background = Hex("#450A0A"),
-                    BorderBrush = Hex("#EF4444"),
-                    BorderThickness = new Thickness(1.5),
-                    CornerRadius = new CornerRadius(10),
-                    Padding = new Thickness(14, 10, 14, 10),
-                    Margin = new Thickness(0, 0, 0, 8)
+                    Background = Hex("#0F172A"),
+                    BorderBrush = Hex("#334155"),
+                    BorderThickness = new Thickness(1),
+                    CornerRadius = new CornerRadius(12),
+                    Padding = new Thickness(18, 14, 18, 14),
+                    Margin = new Thickness(0, 0, 0, 10)
                 };
                 var sp = new StackPanel();
+                var font = new System.Windows.Media.FontFamily("Segoe UI");
+
                 sp.Children.Add(new TextBlock
                 {
-                    Text = $"{mw.Word}  ({mw.ReadingTh})",
-                    Foreground = Hex("#FECACA"),
-                    FontSize = 16,
-                    FontWeight = FontWeights.Bold,
-                    FontFamily = new System.Windows.Media.FontFamily("Segoe UI")
-                });
-                sp.Children.Add(new TextBlock
-                {
-                    Text = $"ความหมายที่ถูกต้อง: {mw.MeaningTh}",
+                    Text = mw.Word,
                     Foreground = Hex("#F8FAFC"),
-                    FontSize = 14,
-                    FontFamily = new System.Windows.Media.FontFamily("Segoe UI"),
-                    TextWrapping = TextWrapping.Wrap,
-                    Margin = new Thickness(0, 3, 0, 0)
+                    FontSize = 22,
+                    FontWeight = FontWeights.Bold,
+                    FontFamily = font,
+                    TextWrapping = TextWrapping.Wrap
                 });
+
+                var meta = new StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal, Margin = new Thickness(0, 2, 0, 12) };
+                if (!string.IsNullOrWhiteSpace(mw.ReadingTh))
+                    meta.Children.Add(new TextBlock { Text = mw.ReadingTh, Foreground = Hex("#FDE68A"), FontSize = 15, FontWeight = FontWeights.SemiBold, FontFamily = font });
+                if (!string.IsNullOrWhiteSpace(mw.Phonetic))
+                    meta.Children.Add(new TextBlock { Text = $"  ({mw.Phonetic})", Foreground = Hex("#94A3B8"), FontSize = 14, FontFamily = font });
+                if (!string.IsNullOrWhiteSpace(mw.Pos))
+                {
+                    meta.Children.Add(new TextBlock { Text = "  •  ", Foreground = Hex("#475569"), FontSize = 14, FontFamily = font });
+                    meta.Children.Add(new TextBlock { Text = mw.Pos, Foreground = Hex("#38BDF8"), FontSize = 14, FontStyle = FontStyles.Italic, FontFamily = font });
+                }
+                sp.Children.Add(meta);
+
+                sp.Children.Add(new Border
+                {
+                    Height = 1,
+                    Background = Hex("#1E293B"),
+                    Margin = new Thickness(0, 0, 0, 10)
+                });
+
+                sp.Children.Add(new TextBlock
+                {
+                    Text = "ความหมายที่ถูกต้อง",
+                    Foreground = Hex("#6EE7B7"),
+                    FontSize = 12,
+                    FontWeight = FontWeights.SemiBold,
+                    FontFamily = font
+                });
+                sp.Children.Add(new TextBlock
+                {
+                    Text = mw.MeaningTh,
+                    Foreground = Hex("#F1F5F9"),
+                    FontSize = 17,
+                    FontWeight = FontWeights.SemiBold,
+                    FontFamily = font,
+                    TextWrapping = TextWrapping.Wrap,
+                    Margin = new Thickness(0, 2, 0, 8)
+                });
+
+                var wrongRow = new TextBlock
+                {
+                    FontSize = 13,
+                    FontFamily = font,
+                    TextWrapping = TextWrapping.Wrap
+                };
+                wrongRow.Inlines.Add(new System.Windows.Documents.Run("ที่คุณตอบ: ") { Foreground = Hex("#64748B") });
+                wrongRow.Inlines.Add(new System.Windows.Documents.Run(selectedMeaning) { Foreground = Hex("#FCA5A5") });
+                sp.Children.Add(wrongRow);
+
                 card.Child = sp;
                 QuizMissedPanel.Children.Add(card);
             }
         }
         else
         {
-            var stNow = _store.GetActiveState();
-            if (DataStore.TestBatchCompleted(stNow))
-            {
-                QuizFinalSubText.Text = committedIgnores > 0
+            QuizFinalSubText.Text = batchCompleted
+                ? (committedIgnores > 0
                     ? $"สอบผ่านครบทุกคำแล้ว! (บันทึกซ่อนคำที่เลือกไว้ {committedIgnores} คำถาวรในชุดถัดไป)"
-                    : "สอบผ่านครบทุกคำแล้ว! สามารถกดเริ่มชุดใหม่ได้เลย";
-                QuizFinalSubText.Foreground = Hex("#6EE7B7");
-                QuizNewBatchBtn.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                QuizFinalSubText.Text = "ตอบถูกครบทุกข้อในรอบนี้! (กลับไปอ่านคำที่เหลือให้ครบเพื่อเริ่มชุดใหม่)";
-                QuizFinalSubText.Foreground = Hex("#6EE7B7");
-            }
+                    : "สอบผ่านครบทุกคำแล้ว! สามารถกดเริ่มชุดใหม่ได้เลย")
+                : "ตอบถูกครบทุกข้อในรอบนี้! (กลับไปอ่านคำที่เหลือให้ครบเพื่อเริ่มชุดใหม่)";
+            QuizFinalSubText.Foreground = Hex("#6EE7B7");
         }
     }
 
     private void SpeakBtn_Click(object sender, RoutedEventArgs e) => _app.Speak(_questions[_index].Word);
-    private void RetestMissed_Click(object sender, RoutedEventArgs e) => StartRound([.. _missed]);
-    private void RetryAll_Click(object sender, RoutedEventArgs e) => StartRound(_originalWords);
 
     private void NewBatch_Click(object sender, RoutedEventArgs e)
     {

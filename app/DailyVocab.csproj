@@ -8,7 +8,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>DailyVocab</AssemblyName>
     <RootNamespace>DailyVocab</RootNamespace>
-    <Version>0.1.3</Version>
+    <Version>0.1.4</Version>
     <ApplicationIcon>..\DailyVocab.ico</ApplicationIcon>
   </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="DailyVocabIcon.png" />
+    <EmbeddedResource Include="..\DailyVocab.ico" LogicalName="DailyVocab.ico" />
+  </ItemGroup>
 </Project>

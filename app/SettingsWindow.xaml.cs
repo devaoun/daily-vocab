@@ -16,6 +16,7 @@ public partial class SettingsWindow : Window
         _app = app;
 
         var s = _store.GetSettings();
+        Topmost = s.Topmost;
         IntervalBox.Text = s.IntervalMinutes.ToString();
         WordsPerDayBox.Text = s.WordsPerDay.ToString();
         AutoSpeakCheck.IsChecked = s.AutoSpeak;
@@ -129,7 +130,7 @@ public partial class SettingsWindow : Window
             IntervalMinutes = mins,
             WordsPerDay = wordsPerDay,
             AutoSpeak = AutoSpeakCheck.IsChecked == true,
-            SpeechRate = int.TryParse((SpeechRateCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString(), out int r) ? r : 0,
+            SpeechRate = int.TryParse((SpeechRateCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString(), out int r) ? r : -2,
             WindowPosition = (PositionCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "CenterScreen",
             FontScale = (FontScaleCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "Large",
             Topmost = TopmostCheck.IsChecked == true

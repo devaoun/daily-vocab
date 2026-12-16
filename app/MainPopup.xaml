@@ -8,7 +8,8 @@
         AllowsTransparency="True"
         Background="Transparent"
         Topmost="True"
-        ShowInTaskbar="True">
+        ShowInTaskbar="True"
+        Icon="pack://application:,,,/DailyVocabIcon.png">
     <Border Background="#1E293B"
             BorderBrush="#334155"
             BorderThickness="1.5"
@@ -33,9 +34,8 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Background="#0F172A" CornerRadius="8" Padding="10,5">
-                        <TextBlock Text="DAILY VOCAB" Foreground="#38BDF8" FontSize="12" FontWeight="Bold" FontFamily="Segoe UI"/>
-                    </Border>
+                    <Image Source="pack://application:,,,/DailyVocabIcon.png" Width="28" Height="28"
+                           RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
                     <Border x:Name="StatusBadge" Background="#78350F" CornerRadius="8" Padding="10,5" Margin="10,0,0,0">
                         <TextBlock x:Name="StatusText" Text="ยังไม่อ่าน" Foreground="#FDE68A" FontSize="12" FontWeight="SemiBold" FontFamily="Segoe UI"/>
                     </Border>
@@ -113,13 +113,28 @@
             <Grid x:Name="VocabPanel" Grid.Row="2" Visibility="Visible">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                     <RowDefinition x:Name="MeaningRow" Height="124"/>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <StackPanel Grid.Row="0">
+                <Border Grid.Row="0" Background="#0F172A" CornerRadius="8" Padding="3" Margin="0,0,0,8" HorizontalAlignment="Left">
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="FilterAllBtn" Content="ทั้งหมด" Padding="10,4" Margin="0,0,3,0"
+                                Background="#0284C7" Foreground="#FFFFFF" BorderThickness="0"
+                                FontSize="12" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="FilterAll_Click"/>
+                        <Button x:Name="FilterUnreadBtn" Content="ยังไม่อ่าน" Padding="10,4" Margin="0,0,3,0"
+                                Background="#0F172A" Foreground="#94A3B8" BorderThickness="0"
+                                FontSize="12" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="FilterUnread_Click"/>
+                        <Button x:Name="FilterReadBtn" Content="อ่านแล้ว" Padding="10,4"
+                                Background="#0F172A" Foreground="#94A3B8" BorderThickness="0"
+                                FontSize="12" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="FilterRead_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel x:Name="WordHeaderPanel" Grid.Row="1">
                     <TextBlock x:Name="WordText" Text="word" Foreground="#F8FAFC" FontSize="42" FontWeight="Bold" FontFamily="Segoe UI" TextWrapping="Wrap"/>
                     <StackPanel Orientation="Horizontal" Margin="0,6,0,14">
                         <TextBlock x:Name="ReadingThText" Text="คำอ่าน" Foreground="#FDE68A" FontSize="18" FontWeight="SemiBold" FontFamily="Segoe UI" Padding="0,3,0,4" VerticalAlignment="Center"/>
@@ -129,7 +144,7 @@
                     </StackPanel>
                 </StackPanel>
 
-                <Border Grid.Row="1" Background="#0F172A" CornerRadius="12" Padding="18,10" Margin="0,0,0,12">
+                <Border x:Name="MeaningCard" Grid.Row="2" Background="#0F172A" CornerRadius="12" Padding="18,10" Margin="0,0,0,12">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -142,7 +157,7 @@
                     </Grid>
                 </Border>
 
-                <Border Grid.Row="2" Background="#0F172A" CornerRadius="12" Padding="18,10" Margin="0,0,0,12">
+                <Border x:Name="ExampleCard" Grid.Row="3" Background="#0F172A" CornerRadius="12" Padding="18,10" Margin="0,0,0,12">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -171,7 +186,18 @@
                     </Grid>
                 </Border>
 
-                <Grid Grid.Row="3" Margin="0,0,0,12">
+                <Border x:Name="EmptyFilterPanel" Grid.Row="1" Grid.RowSpan="3" Visibility="Collapsed"
+                        Background="#0F172A" CornerRadius="12" Padding="24" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock x:Name="EmptyFilterText" Text="ไม่มีคำศัพท์ในตัวกรองนี้" Foreground="#94A3B8"
+                                   FontSize="16" FontFamily="Segoe UI" HorizontalAlignment="Center" Margin="0,0,0,14"/>
+                        <Button Content="แสดงทั้งหมด" Padding="16,8" HorizontalAlignment="Center"
+                                Background="#0284C7" Foreground="#FFFFFF" BorderThickness="0"
+                                FontSize="14" FontWeight="Bold" FontFamily="Segoe UI" Cursor="Hand" Click="FilterAll_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <Grid x:Name="WordControlsRow" Grid.Row="4" Margin="0,0,0,12">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
@@ -200,11 +226,12 @@
                     </Button>
                 </Grid>
 
-                <Grid Grid.Row="4">
+                <Grid Grid.Row="5">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <Button x:Name="PrevBtn" Grid.Column="0" Content="◀ ก่อนหน้า" Padding="14,9" Margin="0,0,8,0"
@@ -213,7 +240,19 @@
                     <Button x:Name="NextBtn" Grid.Column="1" Content="ถัดไป ▶" Padding="14,9"
                             Background="#334155" Foreground="#E2E8F0" BorderThickness="0"
                             FontSize="16" FontFamily="Segoe UI" FontWeight="SemiBold" Cursor="Hand" Click="NextBtn_Click"/>
-                    <Button x:Name="CloseBtn" Grid.Column="3" Content="ปิด" Padding="24,9"
+                    <Button x:Name="VocabStartQuizBtn" Grid.Column="3" Padding="16,9" Margin="0,0,10,0" Visibility="Collapsed"
+                            Background="#059669" Foreground="#FFFFFF" BorderThickness="0"
+                            FontSize="16" FontFamily="Segoe UI" FontWeight="Bold" Cursor="Hand" Click="StartQuizBtn_Click">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Viewbox Width="16" Height="16" Margin="0,0,7,0">
+                                <Canvas Width="24" Height="24">
+                                    <Path Fill="#FFFFFF" Data="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M10.95,18L7.4,14.45L8.81,13.04L10.94,15.16L15.18,10.92L16.59,12.34L10.95,18Z"/>
+                                </Canvas>
+                            </Viewbox>
+                            <TextBlock Text="ทำแบบทดสอบ" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="CloseBtn" Grid.Column="4" Content="ปิด" Padding="24,9"
                             Background="#0284C7" Foreground="#FFFFFF" BorderThickness="0"
                             FontSize="16" FontFamily="Segoe UI" FontWeight="Bold" Cursor="Hand" Click="CloseBtn_Click"/>
                 </Grid>
