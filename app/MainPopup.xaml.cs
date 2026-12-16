@@ -589,12 +589,20 @@ public partial class MainPopup : Window
         _isPromptingQuiz = true;
         try
         {
-            bool startNow = AppModal.Confirm(
+            var settings = _store.GetSettings();
+            var (startNow, remindQuiz) = AppModal.ConfirmWithOption(
                 this,
                 "อ่านครบทุกคำแล้ว",
                 $"คุณอ่านคำศัพท์ครบทั้ง {st.TodayWordIds.Count} คำแล้ว พร้อมทำแบบทดสอบเลยไหม?\n(คำศัพท์จะถูกบันทึกสะสมเมื่อทำแบบทดสอบเสร็จ)",
+                "แจ้งเตือนซ้ำเมื่ออ่านครบแล้วแต่ยังไม่ทำแบบทดสอบ",
+                settings.RemindUntilQuizDone,
                 "ทำแบบทดสอบ",
                 "ไว้ทีหลัง");
+            if (remindQuiz != settings.RemindUntilQuizDone)
+            {
+                settings.RemindUntilQuizDone = remindQuiz;
+                _store.SaveSettings(settings);
+            }
             if (startNow)
                 LaunchTodayQuiz();
         }

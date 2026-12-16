@@ -44,6 +44,11 @@
                 </ScrollViewer>
             </Border>
 
+            <CheckBox x:Name="OptionCheck" Visibility="Collapsed" Margin="0,-2,0,14" Cursor="Hand">
+                <TextBlock x:Name="OptionCheckText" Foreground="#CBD5E1" FontSize="13.5" FontFamily="Segoe UI"
+                           TextWrapping="Wrap" Margin="4,0,0,0"/>
+            </CheckBox>
+
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>

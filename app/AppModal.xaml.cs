@@ -81,4 +81,16 @@ public partial class AppModal : Window
         modal.ShowDialog();
         return modal._confirmed;
     }
+
+    public static (bool Confirmed, bool OptionChecked) ConfirmWithOption(
+        Window? owner, string title, string message, string optionText, bool initialChecked,
+        string okText = "ยืนยัน", string cancelText = "ยกเลิก")
+    {
+        var modal = new AppModal(owner, title, message, ModalKind.Confirm, okText, cancelText);
+        modal.OptionCheckText.Text = optionText;
+        modal.OptionCheck.IsChecked = initialChecked;
+        modal.OptionCheck.Visibility = Visibility.Visible;
+        modal.ShowDialog();
+        return (modal._confirmed, modal.OptionCheck.IsChecked == true);
+    }
 }
