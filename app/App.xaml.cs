@@ -70,6 +70,21 @@ public partial class App : System.Windows.Application
                 if (parent is not null && File.Exists(Path.Combine(parent, "vocab.json")))
                     baseDir = parent;
             }
+            if (!File.Exists(Path.Combine(baseDir, "vocab.json")))
+            {
+                var installedDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DailyVocab");
+                if (File.Exists(Path.Combine(installedDir, "vocab.json")))
+                    baseDir = installedDir;
+            }
+            if (!File.Exists(Path.Combine(baseDir, "vocab.json")))
+            {
+                using var stream = typeof(App).Assembly.GetManifestResourceStream("vocab.json");
+                if (stream is not null)
+                {
+                    using var fs = File.Create(Path.Combine(baseDir, "vocab.json"));
+                    stream.CopyTo(fs);
+                }
+            }
 
             if (!File.Exists(Path.Combine(baseDir, "vocab.json")))
             {

@@ -22,6 +22,7 @@ public partial class MainPopup : Window
     private string _lastPosition = "";
     private string _filterMode = "all";
     private bool _isPromptingQuiz;
+    private bool _isUseDialog;
 
     private static MediaBrush Hex(string hex) => new SolidBrush((MediaColor)System.Windows.Media.ColorConverter.ConvertFromString(hex));
 
@@ -45,6 +46,14 @@ public partial class MainPopup : Window
                 _app.Speak(_todayWords[_currentIndex].Word);
         };
         Closed += (_, _) => Updater.UpdateAvailableChanged -= OnUpdateAvailableChanged;
+        StateChanged += (_, _) =>
+        {
+            if (WindowState == WindowState.Minimized)
+            {
+                var st = _store.GetActiveState();
+                _isUseDialog = st.IsRead && !st.BatchQuizDone;
+            }
+        };
 
         MouseLeftButtonDown += (_, e) =>
         {
@@ -91,6 +100,7 @@ public partial class MainPopup : Window
     private void LoadTodayWords(bool selectFirstUnread)
     {
         var st = _store.GetActiveState();
+        _isUseDialog = st.IsRead && !st.BatchQuizDone;
         _todayWords.Clear();
         foreach (int id in st.TodayWordIds)
         {
@@ -586,6 +596,7 @@ public partial class MainPopup : Window
         if (SyncWordsIfStale(curSt)) return;
         bool isRead = ReadCheckBox.IsChecked == true;
         var st = _store.SetWordReadStatus(_todayWords[_currentIndex].Id, isRead);
+        _isUseDialog = st.IsRead && !st.BatchQuizDone;
         UpdateBadge(isRead);
         UpdateSummaryTabTitle();
         UpdateVocabQuizButton(st);
@@ -616,7 +627,14 @@ public partial class MainPopup : Window
                 _store.SaveSettings(settings);
             }
             if (startNow)
+            {
+                _isUseDialog = false;
                 LaunchTodayQuiz();
+            }
+            else
+            {
+                _isUseDialog = false;
+            }
         }
         finally
         {
@@ -643,7 +661,7 @@ public partial class MainPopup : Window
         }
         int curId = _todayWords[_currentIndex].Id;
         int pos = filtered.FindIndex(w => w.Id == curId);
-        if (delta > 0 && pos == filtered.Count - 1 && st.IsRead && !st.BatchQuizDone && st.TodayWordIds.Count > 0)
+        if (delta > 0 && _isUseDialog && st.IsRead && !st.BatchQuizDone && st.TodayWordIds.Count > 0)
         {
             PromptQuizNow();
             return;
