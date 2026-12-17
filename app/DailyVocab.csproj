@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>DailyVocab</AssemblyName>
     <RootNamespace>DailyVocab</RootNamespace>
-    <Version>0.1.7</Version>
+    <Version>0.1.8</Version>
     <ApplicationIcon>..\DailyVocab.ico</ApplicationIcon>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>

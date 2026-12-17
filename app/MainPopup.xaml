@@ -169,7 +169,26 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
-                        <TextBlock x:Name="ExampleLabel" Grid.Row="0" Text="ตัวอย่างประโยค" Foreground="#64748B" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" Margin="0,0,0,4"/>
+                        <Grid Grid.Row="0" Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="ExampleLabel" Text="ตัวอย่างประโยค" Foreground="#64748B" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" VerticalAlignment="Center"/>
+                            <Button x:Name="SpeakExampleBtn" Grid.Column="1" Padding="10,4"
+                                    Background="#1E293B" Foreground="#CBD5E1" BorderThickness="0"
+                                    FontSize="12" FontFamily="Segoe UI" FontWeight="SemiBold" Cursor="Hand"
+                                    ToolTip="ฟังเสียงตัวอย่างประโยค" Click="SpeakExampleBtn_Click">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Viewbox Width="13" Height="13" Margin="0,0,5,0">
+                                        <Canvas Width="24" Height="24">
+                                            <Path Fill="#CBD5E1" Data="M3,9V15H7L12,20V4L7,9H3M16.5,12C16.5,10.23 15.48,8.71 14,7.97V16.02C15.48,15.29 16.5,13.77 16.5,12M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18.01,19.86 21,16.28 21,12C21,7.72 18.01,4.14 14,3.23Z"/>
+                                        </Canvas>
+                                    </Viewbox>
+                                    <TextBlock Text="ฟังประโยค" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </Grid>
                         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                             <StackPanel>
                                 <TextBlock x:Name="ExampleEnText" Foreground="#E2E8F0" FontSize="18" FontFamily="Segoe UI" TextWrapping="Wrap"/>

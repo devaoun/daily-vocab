@@ -385,6 +385,7 @@ public partial class MainPopup : Window
         PhoneticText.Text = string.IsNullOrWhiteSpace(w.Phonetic) ? "" : $"  ({w.Phonetic})";
         PosText.Text = w.Pos;
         MeaningText.Text = w.MeaningTh;
+        SpeakExampleBtn.Visibility = string.IsNullOrWhiteSpace(w.Example) ? Visibility.Collapsed : Visibility.Visible;
         BuildInteractiveExample(ExampleEnText, w.Example, w.Word);
         bool needsTranslate = string.IsNullOrWhiteSpace(w.ExampleTh) || w.ExampleTh.StartsWith("ความหมายอังกฤษ:");
         if (needsTranslate)
@@ -666,6 +667,11 @@ public partial class MainPopup : Window
     }
 
     private void SpeakBtn_Click(object sender, RoutedEventArgs e) => _app.Speak(_todayWords[_currentIndex].Word);
+    private void SpeakExampleBtn_Click(object sender, RoutedEventArgs e)
+    {
+        if (_todayWords.Count > 0 && !string.IsNullOrWhiteSpace(_todayWords[_currentIndex].Example))
+            _app.Speak(_todayWords[_currentIndex].Example);
+    }
     private void OnUpdateAvailableChanged() => Dispatcher.BeginInvoke(SyncUpdatePill);
 
     private void SyncUpdatePill()
