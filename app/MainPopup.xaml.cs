@@ -569,9 +569,20 @@ public partial class MainPopup : Window
         }
     }
 
+    private bool SyncWordsIfStale(AppState st)
+    {
+        if (_todayWords.Count == st.TodayWordIds.Count &&
+            _todayWords.Select(w => w.Id).SequenceEqual(st.TodayWordIds))
+            return false;
+        LoadTodayWords(selectFirstUnread: true);
+        return true;
+    }
+
     private void ReadCheckBox_Changed(object sender, RoutedEventArgs e)
     {
         if (_isUpdatingUi) return;
+        var curSt = _store.GetActiveState();
+        if (SyncWordsIfStale(curSt)) return;
         bool isRead = ReadCheckBox.IsChecked == true;
         var st = _store.SetWordReadStatus(_todayWords[_currentIndex].Id, isRead);
         UpdateBadge(isRead);
@@ -706,6 +717,7 @@ public partial class MainPopup : Window
     private void LaunchTodayQuiz()
     {
         var st = _store.GetActiveState();
+        if (SyncWordsIfStale(st)) return;
         var words = st.TodayReadIds
             .Where(id => _store.VocabById.ContainsKey(id))
             .Select(id => _store.VocabById[id])

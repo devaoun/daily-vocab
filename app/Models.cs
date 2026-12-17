@@ -267,7 +267,7 @@ public sealed class DataStore
         {
             if (state.IsRead)
             {
-                var fromReview = state.ReviewQueueIds.Where(id => !state.IgnoredIds.Contains(id)).Take(targetCount).ToList();
+                var fromReview = state.ReviewQueueIds.Where(id => !state.ReadIds.Contains(id) && !state.IgnoredIds.Contains(id)).Distinct().Take(targetCount).ToList();
                 int needed = targetCount - fromReview.Count;
                 int unreadCount = VocabList.Count(v => !state.ReadIds.Contains(v.Id) && !state.IgnoredIds.Contains(v.Id) && !fromReview.Contains(v.Id));
                 if (unreadCount < needed) state.ReadIds.Clear();
@@ -276,8 +276,8 @@ public sealed class DataStore
             }
             else
             {
-                var carry = state.TodayWordIds.Where(id => !state.TodayReadIds.Contains(id) && !state.IgnoredIds.Contains(id)).ToList();
-                if (carry.Count == 0 && state.CurrentWordId > 0 && !state.IgnoredIds.Contains(state.CurrentWordId)) carry.Add(state.CurrentWordId);
+                var carry = state.TodayWordIds.Where(id => !state.TodayReadIds.Contains(id) && !state.ReadIds.Contains(id) && !state.IgnoredIds.Contains(id)).Distinct().ToList();
+                if (carry.Count == 0 && state.CurrentWordId > 0 && !state.ReadIds.Contains(state.CurrentWordId) && !state.IgnoredIds.Contains(state.CurrentWordId)) carry.Add(state.CurrentWordId);
                 if (carry.Count > targetCount)
                     state.TodayWordIds = carry.Take(targetCount).ToList();
                 else if (carry.Count < targetCount)
@@ -319,13 +319,15 @@ public sealed class DataStore
             dirty = true;
         }
 
-        // Keep TodayReadIds & QuizPassedIds scoped to TodayWordIds
+        // Deduplicate TodayWordIds and keep TodayReadIds & QuizPassedIds scoped to TodayWordIds
+        var deduped = state.TodayWordIds.Distinct().ToList();
+        if (deduped.Count != state.TodayWordIds.Count) { state.TodayWordIds = deduped; dirty = true; }
         int removedRead = state.TodayReadIds.RemoveAll(id => !state.TodayWordIds.Contains(id));
         int removedPass = state.QuizPassedIds.RemoveAll(id => !state.TodayWordIds.Contains(id));
         int removedMiss = state.QuizMissedIds.RemoveAll(id => !state.TodayWordIds.Contains(id));
         if (removedRead > 0 || removedPass > 0 || removedMiss > 0) dirty = true;
 
-        bool goalMet = state.TodayReadIds.Count >= state.TodayWordIds.Count;
+        bool goalMet = state.TodayWordIds.Count > 0 && state.TodayWordIds.All(id => state.TodayReadIds.Contains(id));
         if (state.IsRead != goalMet)
         {
             state.IsRead = goalMet;
@@ -348,7 +350,7 @@ public sealed class DataStore
         {
             st.TodayReadIds.Remove(wordId);
         }
-        st.IsRead = st.TodayReadIds.Count >= st.TodayWordIds.Count;
+        st.IsRead = st.TodayWordIds.Count > 0 && st.TodayWordIds.All(id => st.TodayReadIds.Contains(id));
         SaveState(st);
         return st;
     }
@@ -436,12 +438,12 @@ public sealed class DataStore
         int targetCount = Math.Max(1, settings.WordsPerDay);
         var st = GetActiveState();
 
-        var fromReview = st.ReviewQueueIds.Where(id => !st.IgnoredIds.Contains(id)).Take(targetCount).ToList();
+        var fromReview = st.ReviewQueueIds.Where(id => !st.ReadIds.Contains(id) && !st.IgnoredIds.Contains(id)).Distinct().Take(targetCount).ToList();
         int needed = targetCount - fromReview.Count;
         int unreadCount = VocabList.Count(v => !st.ReadIds.Contains(v.Id) && !st.IgnoredIds.Contains(v.Id) && !fromReview.Contains(v.Id));
         if (unreadCount < needed) st.ReadIds.Clear();
         var fresh = needed > 0 ? GetNextWordIds(needed, fromReview, st.ReadIds, st.IgnoredIds) : [];
-        var newBatch = new List<int>([.. fromReview, .. fresh]);
+        var newBatch = new List<int>([.. fromReview, .. fresh]).Distinct().ToList();
 
         st.CurrentDate = today;
         st.TodayWordIds = newBatch;

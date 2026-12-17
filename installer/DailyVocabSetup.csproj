@@ -9,6 +9,8 @@
     <AssemblyName>DailyVocab-Setup</AssemblyName>
     <RootNamespace>DailyVocabSetup</RootNamespace>
     <ApplicationIcon>..\DailyVocab.ico</ApplicationIcon>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="payload\DailyVocab.exe" LogicalName="DailyVocab.exe" />
