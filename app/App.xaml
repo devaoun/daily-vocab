@@ -3,6 +3,24 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
+        <SolidColorBrush x:Key="ThemeBgBrush" Color="#1E293B"/>
+        <SolidColorBrush x:Key="ThemeCardBrush" Color="#0F172A"/>
+        <SolidColorBrush x:Key="ThemeBorderBrush" Color="#334155"/>
+        <SolidColorBrush x:Key="ThemeBtnBgBrush" Color="#334155"/>
+        <SolidColorBrush x:Key="ThemeBtnFgBrush" Color="#F8FAFC"/>
+        <SolidColorBrush x:Key="ThemeAccentBrush" Color="#0284C7"/>
+        <SolidColorBrush x:Key="ThemeAccentFgBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="ThemeTextBrush" Color="#F8FAFC"/>
+        <SolidColorBrush x:Key="ThemeMutedBrush" Color="#94A3B8"/>
+        <SolidColorBrush x:Key="ThemeHighlightBrush" Color="#FDE68A"/>
+        <SolidColorBrush x:Key="ThemeSuccessBgBrush" Color="#064E3B"/>
+        <SolidColorBrush x:Key="ThemeSuccessFgBrush" Color="#6EE7B7"/>
+        <SolidColorBrush x:Key="ThemeWarnBgBrush" Color="#78350F"/>
+        <SolidColorBrush x:Key="ThemeWarnFgBrush" Color="#FDE68A"/>
+        <SolidColorBrush x:Key="ThemeDangerBgBrush" Color="#2D1116"/>
+        <SolidColorBrush x:Key="ThemeDangerFgBrush" Color="#FCA5A5"/>
+        <SolidColorBrush x:Key="ThemeHoverBgBrush" Color="#1E3A8A"/>
+        <SolidColorBrush x:Key="ThemePrimaryBtnFgBrush" Color="#FFFFFF"/>
         <Style TargetType="Button">
             <Setter Property="Template">
                 <Setter.Value>
@@ -43,8 +61,8 @@
                             <Border x:Name="Box"
                                     Width="20" Height="20"
                                     CornerRadius="5"
-                                    Background="#0F172A"
-                                    BorderBrush="#475569"
+                                    Background="{DynamicResource ThemeCardBrush}"
+                                    BorderBrush="{DynamicResource ThemeBorderBrush}"
                                     BorderThickness="1.5"
                                     VerticalAlignment="Center"
                                     Margin="0,0,8,0">
@@ -69,7 +87,7 @@
                                 <Setter TargetName="CheckMark" Property="Visibility" Value="Visible"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Box" Property="BorderBrush" Value="#38BDF8"/>
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -83,16 +101,16 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ScrollBar">
-                        <Border Background="#0F172A" CornerRadius="4" Margin="4,0,0,0">
+                        <Border Background="{DynamicResource ThemeCardBrush}" CornerRadius="4" Margin="4,0,0,0">
                             <Track x:Name="PART_Track" IsDirectionReversed="True">
                                 <Track.Thumb>
                                     <Thumb>
                                         <Thumb.Template>
                                             <ControlTemplate TargetType="Thumb">
-                                                <Border x:Name="ThumbBorder" Background="#475569" CornerRadius="4"/>
+                                                <Border x:Name="ThumbBorder" Background="{DynamicResource ThemeBorderBrush}" CornerRadius="4"/>
                                                 <ControlTemplate.Triggers>
                                                     <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter TargetName="ThumbBorder" Property="Background" Value="#64748B"/>
+                                                        <Setter TargetName="ThumbBorder" Property="Background" Value="{DynamicResource ThemeMutedBrush}"/>
                                                     </Trigger>
                                                 </ControlTemplate.Triggers>
                                             </ControlTemplate>
@@ -107,7 +125,7 @@
         </Style>
 
         <Style TargetType="ComboBoxItem">
-            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}"/>
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Padding" Value="10,8"/>
             <Setter Property="Cursor" Value="Hand"/>
@@ -123,12 +141,12 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsHighlighted" Value="True">
-                                <Setter TargetName="ItemBorder" Property="Background" Value="#1E293B"/>
-                                <Setter Property="Foreground" Value="#F8FAFC"/>
+                                <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource ThemeBgBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="ItemBorder" Property="Background" Value="#0284C7"/>
-                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                                <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource ThemeAccentBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource ThemeAccentFgBrush}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -137,9 +155,9 @@
         </Style>
 
         <Style TargetType="ComboBox">
-            <Setter Property="Background" Value="#0F172A"/>
-            <Setter Property="Foreground" Value="#F8FAFC"/>
-            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeCardBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="SnapsToDevicePixels" Value="True"/>
@@ -195,8 +213,8 @@
                                    AllowsTransparency="True"
                                    Focusable="False"
                                    PopupAnimation="Slide">
-                                <Border Background="#0F172A"
-                                        BorderBrush="#334155"
+                                <Border Background="{DynamicResource ThemeCardBrush}"
+                                        BorderBrush="{DynamicResource ThemeBorderBrush}"
                                         BorderThickness="1"
                                         CornerRadius="8"
                                         Margin="0,4,0,0"

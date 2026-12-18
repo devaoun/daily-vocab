@@ -16,6 +16,77 @@ public sealed class VocabItem
     [JsonPropertyName("meaning_th")] public string MeaningTh { get; set; } = "";
     [JsonPropertyName("example")] public string Example { get; set; } = "";
     [JsonPropertyName("example_th")] public string ExampleTh { get; set; } = "";
+    [JsonPropertyName("extra_examples")] public List<ExtraExample> ExtraExamples { get; set; } = [];
+}
+
+public sealed record ExtraExample(
+    [property: JsonPropertyName("en")] string En,
+    [property: JsonPropertyName("th")] string Th);
+
+public sealed record ThemeSpec(
+    string Id, string Name, string Desc,
+    string Bg, string Card, string Border,
+    string BtnBg, string BtnFg,
+    string Accent, string AccentFg,
+    string Text, string Muted, string Highlight,
+    string SuccessBg, string SuccessFg,
+    string WarnBg, string WarnFg,
+    string DangerBg, string DangerFg,
+    string HoverBg);
+
+public static class ThemePresets
+{
+    public static readonly ThemeSpec[] All =
+    [
+        new("ocean", "Ocean Slate", "โทนน้ำเงินเข้มคลาสสิก (ค่าเริ่มต้น)",
+            "#1E293B", "#0F172A", "#334155",
+            "#334155", "#F8FAFC",
+            "#0284C7", "#FFFFFF",
+            "#F8FAFC", "#94A3B8", "#FDE68A",
+            "#064E3B", "#6EE7B7",
+            "#78350F", "#FDE68A",
+            "#2D1116", "#FCA5A5",
+            "#1E3A8A"),
+        new("midnight", "Midnight Dark", "โทนมืดสนิท คมชัด สบายตา",
+            "#111827", "#030712", "#1F2937",
+            "#1F2937", "#F9FAFB",
+            "#2563EB", "#FFFFFF",
+            "#F9FAFB", "#9CA3AF", "#FCD34D",
+            "#064E3B", "#6EE7B7",
+            "#78350F", "#FDE68A",
+            "#2D1116", "#FCA5A5",
+            "#1E3A8A"),
+        new("emerald", "Forest Emerald", "โทนเขียวมรกต สดชื่น มีสมาธิ",
+            "#13221D", "#0A1511", "#1E3A2F",
+            "#1E3A2F", "#ECFDF5",
+            "#059669", "#FFFFFF",
+            "#ECFDF5", "#86EFAC", "#FDE68A",
+            "#065F46", "#A7F3D0",
+            "#78350F", "#FDE68A",
+            "#2D1116", "#FCA5A5",
+            "#064E3B"),
+        new("indigo", "Royal Indigo", "โทนม่วงคราม นุ่มนวล ดูพรีเมียม",
+            "#1B192B", "#11101C", "#312E4A",
+            "#312E4A", "#F5F3FF",
+            "#7C3AED", "#FFFFFF",
+            "#F5F3FF", "#A1A1AA", "#FDE68A",
+            "#064E3B", "#6EE7B7",
+            "#78350F", "#FDE68A",
+            "#2D1116", "#FCA5A5",
+            "#4C1D95"),
+        new("light", "Clean Light", "โทนสว่างสะอาดตา อ่านง่ายตอนกลางวัน",
+            "#F1F5F9", "#FFFFFF", "#CBD5E1",
+            "#E2E8F0", "#1E293B",
+            "#0284C7", "#FFFFFF",
+            "#0F172A", "#64748B", "#B45309",
+            "#DCFCE7", "#166534",
+            "#FEF3C7", "#92400E",
+            "#FEE2E2", "#991B1B",
+            "#DBEAFE")
+    ];
+
+    public static ThemeSpec Get(string? id) =>
+        All.FirstOrDefault(t => t.Id.Equals(id, StringComparison.OrdinalIgnoreCase)) ?? All[0];
 }
 
 public sealed class AppSettings
@@ -28,6 +99,7 @@ public sealed class AppSettings
     [JsonPropertyName("font_scale")] public string FontScale { get; set; } = "Large";
     [JsonPropertyName("topmost")] public bool Topmost { get; set; } = true;
     [JsonPropertyName("remind_until_quiz_done")] public bool RemindUntilQuizDone { get; set; } = true;
+    [JsonPropertyName("theme_id")] public string ThemeId { get; set; } = "ocean";
 }
 
 public sealed class AppState
@@ -45,19 +117,29 @@ public sealed class AppState
     [JsonPropertyName("batch_quiz_done")] public bool BatchQuizDone { get; set; }
     [JsonPropertyName("ignored_ids")] public List<int> IgnoredIds { get; set; } = [];
     [JsonPropertyName("pending_ignore_ids")] public List<int> PendingIgnoreIds { get; set; } = [];
+    [JsonPropertyName("total_wrong_answers")] public int TotalWrongAnswers { get; set; }
+    [JsonPropertyName("ever_missed_ids")] public List<int> EverMissedIds { get; set; } = [];
 }
 
 public sealed class DataStore
 {
     private static readonly JsonSerializerOptions JsonOpts = new() { WriteIndented = true };
     private static readonly UTF8Encoding Utf8NoBom = new(false);
-    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(4) };
+    private static readonly HttpClient Http = CreateHttpClient();
+
+    private static HttpClient CreateHttpClient()
+    {
+        var c = new HttpClient { Timeout = TimeSpan.FromSeconds(12) };
+        c.DefaultRequestHeaders.UserAgent.ParseAdd("DailyVocab/1.0");
+        return c;
+    }
 
     public string BaseDir { get; }
     public string VocabPath { get; }
     public string StatePath { get; }
     public string SettingsPath { get; }
     public string CachePath { get; }
+    public string ExtraCachePath { get; }
     public string WordCachePath { get; }
     public string StartupShortcutPath { get; }
     public string ExePath { get; }
@@ -66,6 +148,7 @@ public sealed class DataStore
     public Dictionary<int, VocabItem> VocabById { get; }
     public Dictionary<string, VocabItem> VocabByWord { get; }
     private readonly Dictionary<int, string> _transCache;
+    private readonly Dictionary<int, List<ExtraExample>> _extraCache;
     private readonly Dictionary<string, string> _wordCache;
     private readonly Random _rng = new();
 
@@ -79,6 +162,7 @@ public sealed class DataStore
         StatePath = Path.Combine(baseDir, "state.json");
         SettingsPath = Path.Combine(baseDir, "settings.json");
         CachePath = Path.Combine(baseDir, "translations_cache.json");
+        ExtraCachePath = Path.Combine(baseDir, "extra_examples_cache.json");
         WordCachePath = Path.Combine(baseDir, "word_cache.json");
         StartupShortcutPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "DailyVocab.lnk");
         ExePath = Environment.ProcessPath ?? Path.Combine(baseDir, "DailyVocab.exe");
@@ -129,6 +213,20 @@ public sealed class DataStore
             }
             catch { }
         }
+
+        _extraCache = [];
+        if (File.Exists(ExtraCachePath))
+        {
+            try
+            {
+                var loadedEx = JsonSerializer.Deserialize<Dictionary<int, List<ExtraExample>>>(File.ReadAllText(ExtraCachePath, Utf8NoBom));
+                if (loadedEx is not null)
+                {
+                    foreach (var kv in loadedEx) _extraCache[kv.Key] = kv.Value;
+                }
+            }
+            catch { }
+        }
     }
 
     public AppSettings GetSettings()
@@ -150,6 +248,8 @@ public sealed class DataStore
                     if (loaded.FontScale is "Normal" or "Large" or "ExtraLarge") s.FontScale = loaded.FontScale;
                     s.Topmost = loaded.Topmost;
                     s.RemindUntilQuizDone = loaded.RemindUntilQuizDone;
+                    if (!string.IsNullOrWhiteSpace(loaded.ThemeId))
+                        s.ThemeId = ThemePresets.Get(loaded.ThemeId).Id;
                 }
             }
             catch { }
@@ -159,13 +259,70 @@ public sealed class DataStore
             SaveSettings(s);
         }
         _cachedSettings = s;
+        CurrentFontScale = s.FontScale;
         return s;
+    }
+
+    public static ThemeSpec CurrentTheme { get; private set; } = ThemePresets.All[0];
+    public static string CurrentFontScale { get; private set; } = "Large";
+
+    public static double GetFontScaleFactor(string? fontScale) =>
+        fontScale switch { "Normal" => 0.85, "ExtraLarge" => 1.2, _ => 1.0 };
+
+    public static void ApplyDialogScale(System.Windows.Window win)
+    {
+        double scale = GetFontScaleFactor(CurrentFontScale);
+        if (Math.Abs(scale - 1.0) < 0.001) return;
+
+        if (win.Content is System.Windows.FrameworkElement root &&
+            root.LayoutTransform is not System.Windows.Media.ScaleTransform)
+        {
+            root.LayoutTransform = new System.Windows.Media.ScaleTransform(scale, scale);
+            var work = System.Windows.SystemParameters.WorkArea;
+            if (!double.IsNaN(win.Width))
+                win.Width = Math.Min(Math.Round(win.Width * scale), work.Width * 0.94);
+            if (win.SizeToContent != System.Windows.SizeToContent.Height &&
+                win.SizeToContent != System.Windows.SizeToContent.WidthAndHeight &&
+                !double.IsNaN(win.Height))
+                win.Height = Math.Min(Math.Round(win.Height * scale), work.Height * 0.94);
+        }
     }
 
     public void SaveSettings(AppSettings s)
     {
         _cachedSettings = s;
+        CurrentFontScale = s.FontScale;
         File.WriteAllText(SettingsPath, JsonSerializer.Serialize(s, JsonOpts), Utf8NoBom);
+        ApplyThemeToResources(s.ThemeId);
+    }
+
+    public static System.Windows.Media.SolidColorBrush MakeBrush(string hex) =>
+        new((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(hex));
+
+    public static void ApplyThemeToResources(string? themeId)
+    {
+        var t = ThemePresets.Get(themeId);
+        CurrentTheme = t;
+        var app = System.Windows.Application.Current;
+        if (app is null) return;
+        app.Resources["ThemeBgBrush"] = MakeBrush(t.Bg);
+        app.Resources["ThemeCardBrush"] = MakeBrush(t.Card);
+        app.Resources["ThemeBorderBrush"] = MakeBrush(t.Border);
+        app.Resources["ThemeBtnBgBrush"] = MakeBrush(t.BtnBg);
+        app.Resources["ThemeBtnFgBrush"] = MakeBrush(t.BtnFg);
+        app.Resources["ThemeAccentBrush"] = MakeBrush(t.Accent);
+        app.Resources["ThemeAccentFgBrush"] = MakeBrush(t.AccentFg);
+        app.Resources["ThemeTextBrush"] = MakeBrush(t.Text);
+        app.Resources["ThemeMutedBrush"] = MakeBrush(t.Muted);
+        app.Resources["ThemeHighlightBrush"] = MakeBrush(t.Highlight);
+        app.Resources["ThemeSuccessBgBrush"] = MakeBrush(t.SuccessBg);
+        app.Resources["ThemeSuccessFgBrush"] = MakeBrush(t.SuccessFg);
+        app.Resources["ThemeWarnBgBrush"] = MakeBrush(t.WarnBg);
+        app.Resources["ThemeWarnFgBrush"] = MakeBrush(t.WarnFg);
+        app.Resources["ThemeDangerBgBrush"] = MakeBrush(t.DangerBg);
+        app.Resources["ThemeDangerFgBrush"] = MakeBrush(t.DangerFg);
+        app.Resources["ThemeHoverBgBrush"] = MakeBrush(t.HoverBg);
+        app.Resources["ThemePrimaryBtnFgBrush"] = MakeBrush(t.AccentFg);
     }
 
     public bool IsStartupEnabled() => File.Exists(StartupShortcutPath);
@@ -270,7 +427,7 @@ public sealed class DataStore
                 var fromReview = state.ReviewQueueIds.Where(id => !state.ReadIds.Contains(id) && !state.IgnoredIds.Contains(id)).Distinct().Take(targetCount).ToList();
                 int needed = targetCount - fromReview.Count;
                 int unreadCount = VocabList.Count(v => !state.ReadIds.Contains(v.Id) && !state.IgnoredIds.Contains(v.Id) && !fromReview.Contains(v.Id));
-                if (unreadCount < needed) state.ReadIds.Clear();
+                if (unreadCount < needed) { state.ReadIds.Clear(); state.EverMissedIds.Clear(); state.TotalWrongAnswers = 0; }
                 var fresh = needed > 0 ? GetNextWordIds(needed, fromReview, state.ReadIds, state.IgnoredIds) : [];
                 state.TodayWordIds = [.. fromReview, .. fresh];
             }
@@ -369,6 +526,8 @@ public sealed class DataStore
         {
             st.QuizPassedIds.Remove(wordId);
             if (!st.QuizMissedIds.Contains(wordId)) st.QuizMissedIds.Add(wordId);
+            if (!st.EverMissedIds.Contains(wordId)) st.EverMissedIds.Add(wordId);
+            st.TotalWrongAnswers++;
             st.ReviewQueueIds.Remove(wordId);
             st.ReadIds.Remove(wordId);
         }
@@ -441,7 +600,7 @@ public sealed class DataStore
         var fromReview = st.ReviewQueueIds.Where(id => !st.ReadIds.Contains(id) && !st.IgnoredIds.Contains(id)).Distinct().Take(targetCount).ToList();
         int needed = targetCount - fromReview.Count;
         int unreadCount = VocabList.Count(v => !st.ReadIds.Contains(v.Id) && !st.IgnoredIds.Contains(v.Id) && !fromReview.Contains(v.Id));
-        if (unreadCount < needed) st.ReadIds.Clear();
+        if (unreadCount < needed) { st.ReadIds.Clear(); st.EverMissedIds.Clear(); st.TotalWrongAnswers = 0; }
         var fresh = needed > 0 ? GetNextWordIds(needed, fromReview, st.ReadIds, st.IgnoredIds) : [];
         var newBatch = new List<int>([.. fromReview, .. fresh]).Distinct().ToList();
 
@@ -500,6 +659,106 @@ public sealed class DataStore
         }
         catch { }
         return null;
+    }
+
+    public async Task<List<ExtraExample>> FetchExtraExamplesAsync(VocabItem w)
+    {
+        if (w.ExtraExamples.Count > 0)
+            return w.ExtraExamples;
+        if (_extraCache.TryGetValue(w.Id, out var cached) && cached.Count > 0)
+            return cached;
+
+        var candidates = new List<(string En, string Th)>(2);
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (!string.IsNullOrWhiteSpace(w.Example)) seen.Add(w.Example.Trim());
+
+        static bool IsGoodSentence(string s)
+        {
+            if (s.Length is < 12 or > 115) return false;
+            if (!char.IsUpper(s[0])) return false;
+            char last = s[^1];
+            return last is '.' or '!' or '?';
+        }
+
+        async Task QueryTatoebaAsync(string queryParam)
+        {
+            if (candidates.Count >= 2) return;
+            var url = $"https://tatoeba.org/en/api_v0/search?from=eng&query={queryParam}&sort=relevance";
+            var json = await Http.GetStringAsync(url);
+            using var doc = JsonDocument.Parse(json);
+            if (!doc.RootElement.TryGetProperty("results", out var arr) || arr.ValueKind != JsonValueKind.Array)
+                return;
+
+            foreach (var item in arr.EnumerateArray())
+            {
+                if (candidates.Count >= 2) break;
+                var en = item.TryGetProperty("text", out var tEl) ? (tEl.GetString() ?? "").Trim() : "";
+                if (string.IsNullOrWhiteSpace(en) || seen.Contains(en) || !IsGoodSentence(en)) continue;
+
+                string th = "";
+                if (item.TryGetProperty("translations", out var trArr) && trArr.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (var group in trArr.EnumerateArray())
+                    {
+                        if (group.ValueKind != JsonValueKind.Array) continue;
+                        foreach (var tr in group.EnumerateArray())
+                        {
+                            var lang = tr.TryGetProperty("lang", out var lEl) ? lEl.GetString() : null;
+                            if (lang == "tha" && tr.TryGetProperty("text", out var ttEl))
+                            {
+                                th = (ttEl.GetString() ?? "").Trim();
+                                if (!string.IsNullOrWhiteSpace(th)) break;
+                            }
+                        }
+                        if (!string.IsNullOrWhiteSpace(th)) break;
+                    }
+                }
+
+                seen.Add(en);
+                candidates.Add((en, th));
+            }
+        }
+
+        try
+        {
+            var word = w.Word.Trim();
+            if (!word.Contains(' '))
+                await QueryTatoebaAsync("%3D" + Uri.EscapeDataString(word));
+            if (candidates.Count < 2)
+                await QueryTatoebaAsync(Uri.EscapeDataString(word));
+
+            var results = await Task.WhenAll(candidates.Select(async c =>
+            {
+                if (!string.IsNullOrWhiteSpace(c.Th))
+                    return new ExtraExample(c.En, c.Th);
+                try
+                {
+                    var mmUrl = $"https://api.mymemory.translated.net/get?q={Uri.EscapeDataString(c.En)}&langpair=en|th";
+                    var mmJson = await Http.GetStringAsync(mmUrl);
+                    using var mmDoc = JsonDocument.Parse(mmJson);
+                    if (mmDoc.RootElement.TryGetProperty("responseData", out var rd) &&
+                        rd.TryGetProperty("translatedText", out var mtt))
+                    {
+                        var th = (mtt.GetString() ?? "").Trim();
+                        if (!string.IsNullOrWhiteSpace(th) && !th.Contains("MYMEMORY WARNING"))
+                            return new ExtraExample(c.En, th);
+                    }
+                }
+                catch { }
+                return new ExtraExample(c.En, "");
+            }));
+
+            var list = results.ToList();
+            if (list.Count > 0)
+            {
+                _extraCache[w.Id] = list;
+                await File.WriteAllTextAsync(ExtraCachePath, JsonSerializer.Serialize(_extraCache, JsonOpts), Utf8NoBom);
+            }
+            return list;
+        }
+        catch { }
+
+        return [];
     }
 
     public VocabItem? LookupWordLocal(string rawWord)

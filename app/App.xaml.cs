@@ -76,12 +76,12 @@ public partial class App : System.Windows.Application
                 if (File.Exists(Path.Combine(installedDir, "vocab.json")))
                     baseDir = installedDir;
             }
-            if (!File.Exists(Path.Combine(baseDir, "vocab.json")))
+            var vocabFile = Path.Combine(baseDir, "vocab.json");
+            using (var stream = typeof(App).Assembly.GetManifestResourceStream("vocab.json"))
             {
-                using var stream = typeof(App).Assembly.GetManifestResourceStream("vocab.json");
-                if (stream is not null)
+                if (stream is not null && (!File.Exists(vocabFile) || new FileInfo(vocabFile).Length != stream.Length))
                 {
-                    using var fs = File.Create(Path.Combine(baseDir, "vocab.json"));
+                    using var fs = File.Create(vocabFile);
                     stream.CopyTo(fs);
                 }
             }
@@ -106,6 +106,7 @@ public partial class App : System.Windows.Application
             SetupTray();
 
             var settings = _store.GetSettings();
+            DataStore.ApplyThemeToResources(settings.ThemeId);
             _timer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromMinutes(Math.Max(1, settings.IntervalMinutes))
@@ -243,7 +244,7 @@ public partial class App : System.Windows.Application
             _settingsWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
         }
         _settingsWindow.Closed += (_, _) => _settingsWindow = null;
-        _settingsWindow.ShowDialog();
+        AppModal.ShowWithBlur(_settingsWindow, _mainPopup);
     }
 
     public void ShowQuiz(List<VocabItem> words)
@@ -263,7 +264,7 @@ public partial class App : System.Windows.Application
             _quizWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
         }
         _quizWindow.Closed += (_, _) => _quizWindow = null;
-        _quizWindow.ShowDialog();
+        AppModal.ShowWithBlur(_quizWindow, _mainPopup);
     }
 
     public void RefreshMainPopup(bool selectFirstUnread = false, bool applySettings = true)

@@ -2,8 +2,8 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Daily Vocab - Settings"
-        Width="460"
-        SizeToContent="Height"
+        Width="790"
+        Height="585"
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
@@ -11,141 +11,351 @@
         WindowStartupLocation="CenterScreen"
         ShowInTaskbar="True"
         Icon="pack://application:,,,/DailyVocabIcon.png">
-    <Border Background="#1E293B"
-            BorderBrush="#334155"
+    <Border Background="{DynamicResource ThemeBgBrush}"
+            BorderBrush="{DynamicResource ThemeBorderBrush}"
             BorderThickness="1.5"
             CornerRadius="16"
-            Padding="24"
             Margin="12">
         <Border.Effect>
             <DropShadowEffect Color="#000000" BlurRadius="20" ShadowDepth="4" Opacity="0.5"/>
         </Border.Effect>
-        <StackPanel>
-            <Grid Margin="0,0,0,18">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Image Source="pack://application:,,,/DailyVocabIcon.png" Width="28" Height="28" Margin="0,0,10,0"
-                           RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
-                    <TextBlock Text="ตั้งค่าโปรแกรม" Foreground="#F8FAFC" FontSize="18" FontWeight="Bold" FontFamily="Segoe UI" VerticalAlignment="Center"/>
-                </StackPanel>
-                <Button x:Name="CloseSettingsBtn" Content="✕" Width="32" Height="32" HorizontalAlignment="Right"
-                        Background="#0F172A" Foreground="#94A3B8" BorderThickness="0" FontSize="14" FontWeight="Bold" Cursor="Hand" Click="CancelBtn_Click"/>
-            </Grid>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="178"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-            <TextBlock Text="ระยะเวลาเด้งแจ้งเตือน (นาที)" Foreground="#CBD5E1" FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI" Margin="0,0,0,6"/>
-            <Grid Margin="0,0,0,14">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <TextBox x:Name="IntervalBox" Height="36" Padding="10,6" FontSize="15" FontFamily="Segoe UI"
-                         Background="#0F172A" Foreground="#F8FAFC" BorderBrush="#334155" BorderThickness="1" VerticalContentAlignment="Center"
-                         InputMethod.IsInputMethodEnabled="False"
-                         PreviewTextInput="NumericOnly_PreviewTextInput" PreviewKeyDown="NumericBox_PreviewKeyDown"/>
-                <StackPanel Grid.Column="1" Margin="4,0,0,0" VerticalAlignment="Center">
-                    <Button Content="▲" Width="26" Height="17" Margin="0,0,0,2" Padding="0" FontSize="9"
-                            Background="#334155" Foreground="#E2E8F0" BorderThickness="0" Cursor="Hand" Click="IntervalUp_Click"/>
-                    <Button Content="▼" Width="26" Height="17" Padding="0" FontSize="9"
-                            Background="#334155" Foreground="#E2E8F0" BorderThickness="0" Cursor="Hand" Click="IntervalDown_Click"/>
-                </StackPanel>
-                <TextBlock Grid.Column="2" Text="นาที" Foreground="#94A3B8" FontSize="13" FontFamily="Segoe UI" VerticalAlignment="Center" Margin="10,0,0,0"/>
-            </Grid>
-
-            <TextBlock Text="จำนวนคำเป้าหมายต่อวัน (คำ)" Foreground="#CBD5E1" FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI" Margin="0,0,0,6"/>
-            <Grid Margin="0,0,0,14">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <TextBox x:Name="WordsPerDayBox" Height="36" Padding="10,6" FontSize="15" FontFamily="Segoe UI"
-                         Background="#0F172A" Foreground="#F8FAFC" BorderBrush="#334155" BorderThickness="1" VerticalContentAlignment="Center"
-                         InputMethod.IsInputMethodEnabled="False"
-                         PreviewTextInput="NumericOnly_PreviewTextInput" PreviewKeyDown="NumericBox_PreviewKeyDown"/>
-                <StackPanel Grid.Column="1" Margin="4,0,0,0" VerticalAlignment="Center">
-                    <Button Content="▲" Width="26" Height="17" Margin="0,0,0,2" Padding="0" FontSize="9"
-                            Background="#334155" Foreground="#E2E8F0" BorderThickness="0" Cursor="Hand" Click="WordsUp_Click"/>
-                    <Button Content="▼" Width="26" Height="17" Padding="0" FontSize="9"
-                            Background="#334155" Foreground="#E2E8F0" BorderThickness="0" Cursor="Hand" Click="WordsDown_Click"/>
-                </StackPanel>
-                <TextBlock Grid.Column="2" Text="คำ/วัน" Foreground="#94A3B8" FontSize="13" FontFamily="Segoe UI" VerticalAlignment="Center" Margin="10,0,0,0"/>
-            </Grid>
-
-            <TextBlock Text="ขนาดหน้าต่างและตัวอักษร" Foreground="#CBD5E1" FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI" Margin="0,0,0,6"/>
-            <ComboBox x:Name="FontScaleCombo" Height="36" FontSize="14" FontFamily="Segoe UI" Margin="0,0,0,14">
-                <ComboBoxItem Tag="Normal" Content="ปกติ (Normal)"/>
-                <ComboBoxItem Tag="Large" Content="ใหญ่ - แนะนำ (Large)"/>
-                <ComboBoxItem Tag="ExtraLarge" Content="ใหญ่มาก (Extra Large)"/>
-            </ComboBox>
-
-            <TextBlock Text="ตำแหน่งหน้าต่างที่เด้ง" Foreground="#CBD5E1" FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI" Margin="0,0,0,6"/>
-            <ComboBox x:Name="PositionCombo" Height="36" FontSize="14" FontFamily="Segoe UI" Margin="0,0,0,14">
-                <ComboBoxItem Tag="CenterScreen" Content="กลางหน้าจอ (Center Screen)"/>
-                <ComboBoxItem Tag="BottomRight" Content="มุมขวาล่าง (Bottom Right)"/>
-                <ComboBoxItem Tag="TopRight" Content="มุมขวาบน (Top Right)"/>
-            </ComboBox>
-
-            <TextBlock Text="ความเร็วเสียงอ่านภาษาอังกฤษ" Foreground="#CBD5E1" FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI" Margin="0,0,0,6"/>
-            <ComboBox x:Name="SpeechRateCombo" Height="36" FontSize="14" FontFamily="Segoe UI" Margin="0,0,0,14">
-                <ComboBoxItem Tag="-4" Content="ช้า (Slow)"/>
-                <ComboBoxItem Tag="-2" Content="ปกติ (Normal)"/>
-                <ComboBoxItem Tag="0" Content="เร็ว (Fast)"/>
-            </ComboBox>
-
-            <CheckBox x:Name="AutoSpeakCheck" Margin="0,4,0,10" Cursor="Hand">
-                <TextBlock Text="อ่านออกเสียงอัตโนมัติทุกครั้งที่เด้ง" Foreground="#F1F5F9" FontSize="14" FontFamily="Segoe UI" Margin="4,0,0,0"/>
-            </CheckBox>
-
-            <CheckBox x:Name="TopmostCheck" Margin="0,0,0,10" Cursor="Hand">
-                <TextBlock Text="แสดงหน้าต่างอยู่บนสุดเสมอ (Always on Top)" Foreground="#F1F5F9" FontSize="14" FontFamily="Segoe UI" Margin="4,0,0,0"/>
-            </CheckBox>
-
-            <CheckBox x:Name="RemindQuizCheck" Margin="0,0,0,10" Cursor="Hand">
-                <TextBlock Text="แจ้งเตือนซ้ำเมื่ออ่านครบแล้วแต่ยังไม่ทำแบบทดสอบ" Foreground="#F1F5F9" FontSize="14" FontFamily="Segoe UI" Margin="4,0,0,0"/>
-            </CheckBox>
-
-            <CheckBox x:Name="StartupCheck" Margin="0,0,0,16" Cursor="Hand">
-                <TextBlock Text="เปิดโปรแกรมอัตโนมัติเมื่อเปิดเครื่อง Windows" Foreground="#F1F5F9" FontSize="14" FontFamily="Segoe UI" Margin="4,0,0,0"/>
-            </CheckBox>
-
-            <Border Background="#0F172A" BorderBrush="#334155" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,0,0,18">
+            <!-- Left Sidebar -->
+            <Border Grid.Column="0" Background="{DynamicResource ThemeCardBrush}"
+                    BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="0,0,1,0"
+                    CornerRadius="14,0,0,14" Padding="14,18">
                 <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
-                        <TextBlock Text="รีเซ็ตความคืบหน้าคำศัพท์" Foreground="#F1F5F9" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI"/>
-                        <TextBlock Text="ล้างสถานะคำศัพท์ทั้งหมดกลับเป็นยังไม่อ่าน" Foreground="#94A3B8" FontSize="11.5" FontFamily="Segoe UI"/>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="4,0,0,18">
+                        <Image Source="pack://application:,,,/DailyVocabIcon.png" Width="24" Height="24" Margin="0,0,9,0"
+                               RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
+                        <TextBlock Text="ตั้งค่า" Foreground="{DynamicResource ThemeTextBrush}" FontSize="17" FontWeight="Bold" FontFamily="Segoe UI" VerticalAlignment="Center"/>
                     </StackPanel>
-                    <Button x:Name="ResetAllBtn" Grid.Column="1" Content="รีเซ็ตทั้งหมด" Padding="12,7"
-                            Background="#7F1D1D" Foreground="#FECACA" BorderThickness="0"
-                            FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="ResetAllBtn_Click"/>
+
+                    <StackPanel Grid.Row="1">
+                        <Button x:Name="NavGeneralBtn" Tag="general" Content="ระบบ" HorizontalContentAlignment="Left" Padding="12,9" Margin="0,0,0,4"
+                                BorderThickness="0" FontSize="13.5" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="NavBtn_Click"/>
+                        <Button x:Name="NavThemeBtn" Tag="theme" Content="ธีม" HorizontalContentAlignment="Left" Padding="12,9"
+                                BorderThickness="0" FontSize="13.5" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="NavBtn_Click"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="VersionText" Grid.Row="2" Text="เวอร์ชัน 0.1.9" Foreground="{DynamicResource ThemeMutedBrush}"
+                               FontSize="11.5" FontFamily="Segoe UI" Margin="6,0,0,0"/>
                 </Grid>
             </Border>
 
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock x:Name="VersionText" Grid.Column="0" Text="เวอร์ชัน 0.1.0" Foreground="#64748B"
-                           FontSize="12" FontFamily="Segoe UI" VerticalAlignment="Center" HorizontalAlignment="Left"/>
-                <Button x:Name="CancelBtn" Grid.Column="1" Content="ยกเลิก" Padding="18,9" Margin="0,0,10,0"
-                        Background="#334155" Foreground="#F8FAFC" BorderThickness="0" FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="CancelBtn_Click"/>
-                <Button x:Name="SaveBtn" Grid.Column="2" Padding="20,9"
-                        Background="#0284C7" Foreground="#FFFFFF" BorderThickness="0" FontSize="14" FontWeight="Bold" FontFamily="Segoe UI" Cursor="Hand" Click="SaveBtn_Click">
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <Viewbox Width="16" Height="16" Margin="0,0,7,0">
-                            <Canvas Width="24" Height="24">
-                                <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="M9,16.17L4.83,12L3.41,13.41L9,19L21,7L19.59,5.59L9,16.17Z"/>
-                            </Canvas>
-                        </Viewbox>
-                        <TextBlock Text="บันทึกการตั้งค่า" VerticalAlignment="Center"/>
+            <!-- Right Content -->
+            <Grid Grid.Column="1" Margin="22,18,22,18">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,14">
+                    <TextBlock x:Name="SectionTitleText" Text="ระบบ" Foreground="{DynamicResource ThemeTextBrush}" FontSize="18" FontWeight="Bold" FontFamily="Segoe UI" VerticalAlignment="Center"/>
+                    <Button x:Name="CloseSettingsBtn" Content="✕" Width="30" Height="30" HorizontalAlignment="Right"
+                            Background="{DynamicResource ThemeCardBrush}" Foreground="{DynamicResource ThemeMutedBrush}" BorderThickness="0" FontSize="13" FontWeight="Bold" Cursor="Hand" Click="CancelBtn_Click"/>
+                </Grid>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
+                    <StackPanel>
+                        <!-- 1. Theme & Appearance -->
+                        <StackPanel x:Name="PanelTheme" Visibility="Visible">
+                            <Grid Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition Width="268"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Curated Theme Presets -->
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="เลือกชุดธีมสีโปรแกรม" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="12.5" FontWeight="SemiBold" FontFamily="Segoe UI" Margin="0,0,0,8"/>
+                                    <StackPanel x:Name="PresetPanel"/>
+                                </StackPanel>
+
+                                <!-- Full-Layout Live Mini Preview -->
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="ตัวอย่างหน้าจอจริง (ครบทุกส่วน)" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="12.5" FontWeight="SemiBold" FontFamily="Segoe UI" Margin="0,0,0,8"/>
+                                    <Border x:Name="PreviewOuter" CornerRadius="12" BorderThickness="1.5" Padding="11,10">
+                                        <StackPanel>
+                                            <!-- Top Bar -->
+                                            <Grid Margin="0,0,0,7">
+                                                <TextBlock x:Name="PreviewIndex" Text="1 / 5" FontSize="9" FontWeight="SemiBold" FontFamily="Segoe UI" VerticalAlignment="Center"/>
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                    <Border x:Name="PreviewSettingsBtn" CornerRadius="4" Padding="6,2" Margin="0,0,4,0">
+                                                        <TextBlock x:Name="PreviewSettingsBtnText" Text="ตั้งค่า" FontSize="8.5" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                                                    </Border>
+                                                    <Border x:Name="PreviewTopClose" CornerRadius="4" Padding="5,2">
+                                                        <TextBlock x:Name="PreviewTopCloseText" Text="✕" FontSize="8.5" FontWeight="Bold" FontFamily="Segoe UI"/>
+                                                    </Border>
+                                                </StackPanel>
+                                            </Grid>
+
+                                            <!-- Tab Bar -->
+                                            <Border x:Name="PreviewTabBar" CornerRadius="6" Padding="2" Margin="0,0,0,6">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="2"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border x:Name="PreviewTabActive" Grid.Column="0" CornerRadius="4" Padding="4,3">
+                                                        <TextBlock x:Name="PreviewTabActiveText" Text="คำศัพท์" FontSize="9" FontWeight="Bold" FontFamily="Segoe UI" HorizontalAlignment="Center"/>
+                                                    </Border>
+                                                    <Border x:Name="PreviewTabIdle" Grid.Column="2" CornerRadius="4" Padding="4,3">
+                                                        <TextBlock x:Name="PreviewTabIdleText" Text="สรุปวันนี้ (2/5)" FontSize="9" FontWeight="SemiBold" FontFamily="Segoe UI" HorizontalAlignment="Center"/>
+                                                    </Border>
+                                                </Grid>
+                                            </Border>
+
+                                            <!-- Filter Pills -->
+                                            <Border x:Name="PreviewFilterBar" CornerRadius="5" Padding="2" Margin="0,0,0,6" HorizontalAlignment="Left">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border x:Name="PreviewFilterActive" CornerRadius="4" Padding="5,2" Margin="0,0,2,0">
+                                                        <TextBlock x:Name="PreviewFilterActiveText" Text="ทั้งหมด (5)" FontSize="8" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                                                    </Border>
+                                                    <Border x:Name="PreviewFilterIdle1" CornerRadius="4" Padding="5,2" Margin="0,0,2,0">
+                                                        <TextBlock x:Name="PreviewFilterIdleText1" Text="ยังไม่อ่าน (3)" FontSize="8" FontFamily="Segoe UI"/>
+                                                    </Border>
+                                                    <Border x:Name="PreviewFilterIdle2" CornerRadius="4" Padding="5,2">
+                                                        <TextBlock x:Name="PreviewFilterIdleText2" Text="อ่านแล้ว (2)" FontSize="8" FontFamily="Segoe UI"/>
+                                                    </Border>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <!-- Word + Badge + Reading -->
+                                            <Grid Margin="0,0,0,2">
+                                                <TextBlock x:Name="PreviewWord" Text="appreciate" FontSize="16" FontWeight="Bold" FontFamily="Segoe UI"/>
+                                                <Border x:Name="PreviewBadge" HorizontalAlignment="Right" VerticalAlignment="Center" CornerRadius="4" Padding="5,2">
+                                                    <TextBlock x:Name="PreviewBadgeText" Text="อ่านแล้ว ✓" FontSize="8.5" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                                                </Border>
+                                            </Grid>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                                <TextBlock x:Name="PreviewReading" Text="อะ-พรี-ชิ-เอท" FontSize="10" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                                                <TextBlock x:Name="PreviewPhonetic" Text=" (/əˈpriːʃieɪt/)" FontSize="9" FontFamily="Segoe UI"/>
+                                                <TextBlock x:Name="PreviewPos" Text=" • verb" FontSize="9.5" FontStyle="Italic" FontFamily="Segoe UI"/>
+                                            </StackPanel>
+
+                                            <!-- Meaning Card -->
+                                            <Border x:Name="PreviewCard1" CornerRadius="7" Padding="8,6" Margin="0,0,0,6">
+                                                <StackPanel>
+                                                    <TextBlock x:Name="PreviewLabel1" Text="ความหมาย" FontSize="8.5" FontFamily="Segoe UI"/>
+                                                    <TextBlock x:Name="PreviewMeaning" Text="ซาบซึ้ง, ขอบคุณ, เห็นคุณค่า" FontSize="11.5" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <!-- Example Card -->
+                                            <Border x:Name="PreviewCard2" CornerRadius="7" Padding="8,6" Margin="0,0,0,7">
+                                                <StackPanel>
+                                                    <Grid Margin="0,0,0,3">
+                                                        <TextBlock x:Name="PreviewLabel2" Text="ตัวอย่างประโยค" FontSize="8.5" FontFamily="Segoe UI" VerticalAlignment="Center"/>
+                                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                            <Border x:Name="PreviewMoreBtn" CornerRadius="3" Padding="4,1" Margin="0,0,3,0">
+                                                                <TextBlock x:Name="PreviewMoreBtnText" Text="+2 ประโยค" FontSize="7.5" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                                                            </Border>
+                                                            <Border x:Name="PreviewExSpkBtn" CornerRadius="3" Padding="4,1">
+                                                                <TextBlock x:Name="PreviewExSpkBtnText" Text="ฟังประโยค" FontSize="7.5" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                                                            </Border>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                    <TextBlock x:Name="PreviewExEn" FontSize="10" FontFamily="Segoe UI" TextWrapping="Wrap"/>
+                                                    <TextBlock x:Name="PreviewExTh" Text="ขอบคุณมากที่มาช่วยวันนี้" FontSize="9" FontFamily="Segoe UI" Margin="0,2,0,0"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <!-- Checkboxes + Speak Row -->
+                                            <Grid Margin="0,0,0,7">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Border Width="11" Height="11" CornerRadius="3" Background="#059669" Margin="0,0,4,0" VerticalAlignment="Center">
+                                                        <TextBlock Text="✓" Foreground="#FFFFFF" FontSize="8" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <TextBlock x:Name="PreviewReadCheckText" Text="อ่านแล้ว" FontSize="9.5" FontWeight="SemiBold" FontFamily="Segoe UI" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                                    <Border x:Name="PreviewIgnoreBox" Width="11" Height="11" CornerRadius="3" BorderThickness="1" Margin="0,0,4,0" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="PreviewIgnoreCheckText" Text="ไม่ต้องแสดงอีก" FontSize="9" FontFamily="Segoe UI" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                                <Border x:Name="PreviewSpeakBtn" HorizontalAlignment="Right" CornerRadius="5" Padding="7,3">
+                                                    <TextBlock x:Name="PreviewSpeakBtnText" Text="🔊 ฟังเสียง" FontSize="9" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                                                </Border>
+                                            </Grid>
+
+                                            <!-- Bottom Nav Row -->
+                                            <Grid>
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                                    <Border x:Name="PreviewPrevBtn" CornerRadius="5" Padding="7,4" Margin="0,0,4,0">
+                                                        <TextBlock x:Name="PreviewPrevBtnText" Text="◀ ก่อนหน้า" FontSize="9" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                                                    </Border>
+                                                    <Border x:Name="PreviewNextBtn" CornerRadius="5" Padding="7,4">
+                                                        <TextBlock x:Name="PreviewNextBtnText" Text="ถัดไป ▶" FontSize="9" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                                                    </Border>
+                                                </StackPanel>
+                                                <Border x:Name="PreviewPriBtn" HorizontalAlignment="Right" CornerRadius="5" Padding="11,4">
+                                                    <TextBlock x:Name="PreviewPriBtnText" Text="ปิด" FontSize="9.5" FontWeight="Bold" FontFamily="Segoe UI"/>
+                                                </Border>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- 2. General (All non-theme settings) -->
+                        <StackPanel x:Name="PanelGeneral" Visibility="Collapsed">
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="ระยะเวลาแจ้งเตือน (นาที)" Foreground="{DynamicResource ThemeTextBrush}" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" Margin="0,0,0,6"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="IntervalBox" Height="36" Padding="10,6" FontSize="14.5" FontFamily="Segoe UI"
+                                                 Background="{DynamicResource ThemeCardBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1" VerticalContentAlignment="Center"
+                                                 InputMethod.IsInputMethodEnabled="False"
+                                                 PreviewTextInput="NumericOnly_PreviewTextInput" PreviewKeyDown="NumericBox_PreviewKeyDown"/>
+                                        <StackPanel Grid.Column="1" Margin="4,0,0,0" VerticalAlignment="Center">
+                                            <Button Content="▲" Width="26" Height="17" Margin="0,0,0,2" Padding="0" FontSize="9"
+                                                    Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0" Cursor="Hand" Click="IntervalUp_Click"/>
+                                            <Button Content="▼" Width="26" Height="17" Padding="0" FontSize="9"
+                                                    Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0" Cursor="Hand" Click="IntervalDown_Click"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="จำนวนคำเป้าหมายต่อวัน (คำ)" Foreground="{DynamicResource ThemeTextBrush}" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" Margin="0,0,0,6"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="WordsPerDayBox" Height="36" Padding="10,6" FontSize="14.5" FontFamily="Segoe UI"
+                                                 Background="{DynamicResource ThemeCardBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1" VerticalContentAlignment="Center"
+                                                 InputMethod.IsInputMethodEnabled="False"
+                                                 PreviewTextInput="NumericOnly_PreviewTextInput" PreviewKeyDown="NumericBox_PreviewKeyDown"/>
+                                        <StackPanel Grid.Column="1" Margin="4,0,0,0" VerticalAlignment="Center">
+                                            <Button Content="▲" Width="26" Height="17" Margin="0,0,0,2" Padding="0" FontSize="9"
+                                                    Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0" Cursor="Hand" Click="WordsUp_Click"/>
+                                            <Button Content="▼" Width="26" Height="17" Padding="0" FontSize="9"
+                                                    Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0" Cursor="Hand" Click="WordsDown_Click"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="ขนาดหน้าต่างและอักษร" Foreground="{DynamicResource ThemeTextBrush}" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" Margin="0,0,0,6"/>
+                                    <ComboBox x:Name="FontScaleCombo" Height="36" FontSize="13" FontFamily="Segoe UI">
+                                        <ComboBoxItem Tag="Normal" Content="ปกติ (Normal)"/>
+                                        <ComboBoxItem Tag="Large" Content="ใหญ่ - แนะนำ (Large)"/>
+                                        <ComboBoxItem Tag="ExtraLarge" Content="ใหญ่มาก (Extra Large)"/>
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="ตำแหน่งหน้าต่าง" Foreground="{DynamicResource ThemeTextBrush}" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" Margin="0,0,0,6"/>
+                                    <ComboBox x:Name="PositionCombo" Height="36" FontSize="13" FontFamily="Segoe UI">
+                                        <ComboBoxItem Tag="CenterScreen" Content="กลางหน้าจอ"/>
+                                        <ComboBoxItem Tag="BottomRight" Content="มุมขวาล่าง"/>
+                                        <ComboBoxItem Tag="TopRight" Content="มุมขวาบน"/>
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Grid.Column="4">
+                                    <TextBlock Text="ความเร็วเสียงอ่าน" Foreground="{DynamicResource ThemeTextBrush}" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" Margin="0,0,0,6"/>
+                                    <ComboBox x:Name="SpeechRateCombo" Height="36" FontSize="13" FontFamily="Segoe UI">
+                                        <ComboBoxItem Tag="-4" Content="ช้า (Slow)"/>
+                                        <ComboBoxItem Tag="-2" Content="ปกติ (Normal)"/>
+                                        <ComboBoxItem Tag="0" Content="เร็ว (Fast)"/>
+                                    </ComboBox>
+                                </StackPanel>
+                            </Grid>
+
+                            <CheckBox x:Name="AutoSpeakCheck" Margin="0,2,0,9" Cursor="Hand">
+                                <TextBlock Text="อ่านออกเสียงคำศัพท์อัตโนมัติเมื่อเปิดหน้าต่าง" Foreground="{DynamicResource ThemeTextBrush}" FontSize="13.5" FontFamily="Segoe UI" Margin="4,0,0,0"/>
+                            </CheckBox>
+
+                            <CheckBox x:Name="TopmostCheck" Margin="0,0,0,9" Cursor="Hand">
+                                <TextBlock Text="แสดงหน้าต่างอยู่บนสุดเสมอ (Always on Top)" Foreground="{DynamicResource ThemeTextBrush}" FontSize="13.5" FontFamily="Segoe UI" Margin="4,0,0,0"/>
+                            </CheckBox>
+
+                            <CheckBox x:Name="RemindQuizCheck" Margin="0,0,0,9" Cursor="Hand">
+                                <TextBlock Text="แจ้งเตือนซ้ำเมื่ออ่านครบแล้วแต่ยังไม่ทำแบบทดสอบ" Foreground="{DynamicResource ThemeTextBrush}" FontSize="13.5" FontFamily="Segoe UI" Margin="4,0,0,0"/>
+                            </CheckBox>
+
+                            <CheckBox x:Name="StartupCheck" Margin="0,0,0,14" Cursor="Hand">
+                                <TextBlock Text="เปิดโปรแกรมอัตโนมัติเมื่อเปิดเครื่อง Windows" Foreground="{DynamicResource ThemeTextBrush}" FontSize="13.5" FontFamily="Segoe UI" Margin="4,0,0,0"/>
+                            </CheckBox>
+
+                            <Border Background="{DynamicResource ThemeCardBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="14,11">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                                        <TextBlock Text="รีเซ็ตความคืบหน้าคำศัพท์" Foreground="{DynamicResource ThemeTextBrush}" FontSize="13.5" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                                        <TextBlock Text="ล้างสถานะคำศัพท์ทั้งหมดกลับเป็นยังไม่อ่าน (รวมถึงคำที่ผ่านแล้วและซ่อนถาวร)" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="11.5" FontFamily="Segoe UI" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <Button x:Name="ResetAllBtn" Grid.Column="1" Content="รีเซ็ตทั้งหมด" Padding="14,8"
+                                            Background="#7F1D1D" Foreground="#FECACA" BorderThickness="0"
+                                            FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="ResetAllBtn_Click"/>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
                     </StackPanel>
-                </Button>
+                </ScrollViewer>
+
+                <!-- Footer -->
+                <Grid Grid.Row="2" Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="รีเซ็ตค่าเริ่มต้น" Padding="14,8"
+                            Background="{DynamicResource ThemeCardBrush}" Foreground="{DynamicResource ThemeMutedBrush}"
+                            BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1"
+                            FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="ResetDefaultsBtn_Click"/>
+                    <Button x:Name="CancelBtn" Grid.Column="2" Content="ยกเลิก" Padding="18,9" Margin="0,0,10,0"
+                            Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0"
+                            FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="CancelBtn_Click"/>
+                    <Button x:Name="SaveBtn" Grid.Column="3" Padding="20,9"
+                            Background="{DynamicResource ThemeAccentBrush}" Foreground="{DynamicResource ThemeAccentFgBrush}" BorderThickness="0"
+                            FontSize="14" FontWeight="Bold" FontFamily="Segoe UI" Cursor="Hand" Click="SaveBtn_Click">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Viewbox Width="16" Height="16" Margin="0,0,7,0">
+                                <Canvas Width="24" Height="24">
+                                    <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="M9,16.17L4.83,12L3.41,13.41L9,19L21,7L19.59,5.59L9,16.17Z"/>
+                                </Canvas>
+                            </Viewbox>
+                            <TextBlock Text="บันทึกการตั้งค่า" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
             </Grid>
-        </StackPanel>
+        </Grid>
     </Border>
 </Window>

@@ -69,11 +69,12 @@ public partial class QuizWindow : Window
         _selectedIndex = -1;
         QuizProgressText.Text = $"ข้อ {_index + 1} / {_questions.Count}";
         QuizWordText.Text = q.Word;
+        var t = DataStore.CurrentTheme;
         QuizFeedbackText.Text = "คลิกเลือกคำตอบ แล้วกดส่งคำตอบ";
-        QuizFeedbackText.Foreground = Hex("#94A3B8");
+        QuizFeedbackText.Foreground = Hex(t.Muted);
         QuizActionBtn.Content = "ส่งคำตอบ";
-        QuizActionBtn.Background = Hex("#334155");
-        QuizActionBtn.Foreground = Hex("#94A3B8");
+        QuizActionBtn.Background = Hex(t.BtnBg);
+        QuizActionBtn.Foreground = Hex(t.Muted);
 
         var options = new List<VocabItem> { q };
         options.AddRange(_store.GetDistractors(q, 3));
@@ -83,8 +84,9 @@ public partial class QuizWindow : Window
         {
             _choiceTxts[k].Text = options[k].MeaningTh;
             _choiceBtns[k].Cursor = System.Windows.Input.Cursors.Hand;
-            _choiceBtns[k].Background = Hex("#0F172A");
-            _choiceBtns[k].BorderBrush = Hex("#334155");
+            _choiceBtns[k].Background = Hex(t.Card);
+            _choiceBtns[k].Foreground = Hex(t.Text);
+            _choiceBtns[k].BorderBrush = Hex(t.Border);
             if (options[k].Id == q.Id) _correctIndex = k;
         }
     }
@@ -94,16 +96,17 @@ public partial class QuizWindow : Window
         if (sender is not System.Windows.Controls.Button btn) return;
         if (!int.TryParse(btn.Tag?.ToString(), out int picked)) return;
 
+        var t = DataStore.CurrentTheme;
         _selectedIndex = picked;
         for (int k = 0; k < 4; k++)
         {
-            _choiceBtns[k].Background = Hex(k == picked ? "#1E3A8A" : "#0F172A");
-            _choiceBtns[k].BorderBrush = Hex(k == picked ? "#38BDF8" : "#334155");
+            _choiceBtns[k].Background = Hex(k == picked ? t.HoverBg : t.Card);
+            _choiceBtns[k].BorderBrush = Hex(k == picked ? t.Accent : t.Border);
         }
         QuizFeedbackText.Text = $"เลือกข้อ {picked + 1} แล้ว — กดส่งคำตอบ";
-        QuizFeedbackText.Foreground = Hex("#38BDF8");
-        QuizActionBtn.Background = Hex("#0284C7");
-        QuizActionBtn.Foreground = Hex("#FFFFFF");
+        QuizFeedbackText.Foreground = Hex(t.Accent);
+        QuizActionBtn.Background = Hex(t.Accent);
+        QuizActionBtn.Foreground = Hex(t.AccentFg);
     }
 
     private void ActionBtn_Click(object sender, RoutedEventArgs e)
@@ -111,7 +114,7 @@ public partial class QuizWindow : Window
         if (_selectedIndex < 0)
         {
             QuizFeedbackText.Text = "กรุณาเลือกคำตอบก่อนกดส่งคำตอบครับ";
-            QuizFeedbackText.Foreground = Hex("#FDE68A");
+            QuizFeedbackText.Foreground = Hex(DataStore.CurrentTheme.Highlight);
             return;
         }
 
@@ -152,18 +155,19 @@ public partial class QuizWindow : Window
         bool batchCompleted = DataStore.TestBatchCompleted(stNow);
         QuizNewBatchBtn.Visibility = batchCompleted ? Visibility.Visible : Visibility.Collapsed;
 
+        var t = DataStore.CurrentTheme;
         if (_missed.Count > 0)
         {
             var suffix = committedIgnores > 0 ? $" (ซ่อนคำที่เลือก {committedIgnores} คำถาวรแล้ว)" : "";
             QuizFinalSubText.Text = $"ตอบผิด {_missed.Count} คำ{suffix}";
-            QuizFinalSubText.Foreground = Hex("#94A3B8");
+            QuizFinalSubText.Foreground = Hex(t.Muted);
 
             foreach (var (mw, selectedMeaning) in _missed)
             {
                 var card = new Border
                 {
-                    Background = Hex("#0F172A"),
-                    BorderBrush = Hex("#334155"),
+                    Background = Hex(t.Card),
+                    BorderBrush = Hex(t.Border),
                     BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(12),
                     Padding = new Thickness(18, 14, 18, 14),
@@ -175,7 +179,7 @@ public partial class QuizWindow : Window
                 sp.Children.Add(new TextBlock
                 {
                     Text = mw.Word,
-                    Foreground = Hex("#F8FAFC"),
+                    Foreground = Hex(t.Text),
                     FontSize = 22,
                     FontWeight = FontWeights.Bold,
                     FontFamily = font,
@@ -184,27 +188,27 @@ public partial class QuizWindow : Window
 
                 var meta = new StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal, Margin = new Thickness(0, 2, 0, 12) };
                 if (!string.IsNullOrWhiteSpace(mw.ReadingTh))
-                    meta.Children.Add(new TextBlock { Text = mw.ReadingTh, Foreground = Hex("#FDE68A"), FontSize = 15, FontWeight = FontWeights.SemiBold, FontFamily = font });
+                    meta.Children.Add(new TextBlock { Text = mw.ReadingTh, Foreground = Hex(t.Highlight), FontSize = 15, FontWeight = FontWeights.SemiBold, FontFamily = font });
                 if (!string.IsNullOrWhiteSpace(mw.Phonetic))
-                    meta.Children.Add(new TextBlock { Text = $"  ({mw.Phonetic})", Foreground = Hex("#94A3B8"), FontSize = 14, FontFamily = font });
+                    meta.Children.Add(new TextBlock { Text = $"  ({mw.Phonetic})", Foreground = Hex(t.Muted), FontSize = 14, FontFamily = font });
                 if (!string.IsNullOrWhiteSpace(mw.Pos))
                 {
-                    meta.Children.Add(new TextBlock { Text = "  •  ", Foreground = Hex("#475569"), FontSize = 14, FontFamily = font });
-                    meta.Children.Add(new TextBlock { Text = mw.Pos, Foreground = Hex("#38BDF8"), FontSize = 14, FontStyle = FontStyles.Italic, FontFamily = font });
+                    meta.Children.Add(new TextBlock { Text = "  •  ", Foreground = Hex(t.Border), FontSize = 14, FontFamily = font });
+                    meta.Children.Add(new TextBlock { Text = mw.Pos, Foreground = Hex(t.Accent), FontSize = 14, FontStyle = FontStyles.Italic, FontFamily = font });
                 }
                 sp.Children.Add(meta);
 
                 sp.Children.Add(new Border
                 {
                     Height = 1,
-                    Background = Hex("#1E293B"),
+                    Background = Hex(t.Border),
                     Margin = new Thickness(0, 0, 0, 10)
                 });
 
                 sp.Children.Add(new TextBlock
                 {
                     Text = "ความหมายที่ถูกต้อง",
-                    Foreground = Hex("#6EE7B7"),
+                    Foreground = Hex(t.SuccessFg),
                     FontSize = 12,
                     FontWeight = FontWeights.SemiBold,
                     FontFamily = font
@@ -212,7 +216,7 @@ public partial class QuizWindow : Window
                 sp.Children.Add(new TextBlock
                 {
                     Text = mw.MeaningTh,
-                    Foreground = Hex("#F1F5F9"),
+                    Foreground = Hex(t.Text),
                     FontSize = 17,
                     FontWeight = FontWeights.SemiBold,
                     FontFamily = font,
@@ -226,8 +230,8 @@ public partial class QuizWindow : Window
                     FontFamily = font,
                     TextWrapping = TextWrapping.Wrap
                 };
-                wrongRow.Inlines.Add(new System.Windows.Documents.Run("ที่คุณตอบ: ") { Foreground = Hex("#64748B") });
-                wrongRow.Inlines.Add(new System.Windows.Documents.Run(selectedMeaning) { Foreground = Hex("#FCA5A5") });
+                wrongRow.Inlines.Add(new System.Windows.Documents.Run("ที่คุณตอบ: ") { Foreground = Hex(t.Muted) });
+                wrongRow.Inlines.Add(new System.Windows.Documents.Run(selectedMeaning) { Foreground = Hex(t.DangerFg) });
                 sp.Children.Add(wrongRow);
 
                 card.Child = sp;
@@ -241,7 +245,7 @@ public partial class QuizWindow : Window
                     ? $"สอบผ่านครบทุกคำแล้ว! (บันทึกซ่อนคำที่เลือกไว้ {committedIgnores} คำถาวรในชุดถัดไป)"
                     : "สอบผ่านครบทุกคำแล้ว! สามารถกดเริ่มชุดใหม่ได้เลย")
                 : "ตอบถูกครบทุกข้อในรอบนี้! (กลับไปอ่านคำที่เหลือให้ครบเพื่อเริ่มชุดใหม่)";
-            QuizFinalSubText.Foreground = Hex("#6EE7B7");
+            QuizFinalSubText.Foreground = Hex(t.SuccessFg);
         }
     }
 

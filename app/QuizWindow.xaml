@@ -11,8 +11,8 @@
         WindowStartupLocation="CenterScreen"
         ShowInTaskbar="True"
         Icon="pack://application:,,,/DailyVocabIcon.png">
-    <Border Background="#1E293B"
-            BorderBrush="#334155"
+    <Border Background="{DynamicResource ThemeBgBrush}"
+            BorderBrush="{DynamicResource ThemeBorderBrush}"
             BorderThickness="1.5"
             CornerRadius="16"
             Padding="28"
@@ -35,13 +35,13 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Image Source="pack://application:,,,/DailyVocabIcon.png" Width="28" Height="28"
                            RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
-                    <TextBlock x:Name="QuizProgressText" Text="ข้อ 1 / 1" Foreground="#CBD5E1" FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                    <TextBlock x:Name="QuizProgressText" Text="ข้อ 1 / 1" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI" VerticalAlignment="Center" Margin="12,0,0,0"/>
                 </StackPanel>
-                <Border x:Name="QuizScoreBadge" Grid.Column="1" Background="#0F172A" CornerRadius="8" Padding="10,5" Margin="0,0,10,0" VerticalAlignment="Center" Visibility="Collapsed">
-                    <TextBlock x:Name="QuizScoreText" Text="ถูก: 0  |  ผิด: 0" Foreground="#CBD5E1" FontSize="13" FontWeight="Bold" FontFamily="Segoe UI"/>
+                <Border x:Name="QuizScoreBadge" Grid.Column="1" Background="{DynamicResource ThemeCardBrush}" CornerRadius="8" Padding="10,5" Margin="0,0,10,0" VerticalAlignment="Center" Visibility="Collapsed">
+                    <TextBlock x:Name="QuizScoreText" Text="ถูก: 0  |  ผิด: 0" Foreground="{DynamicResource ThemeTextBrush}" FontSize="13" FontWeight="Bold" FontFamily="Segoe UI"/>
                 </Border>
                 <Button Grid.Column="2" Content="✕" Width="32" Height="32"
-                        Background="#0F172A" Foreground="#94A3B8" BorderThickness="0" FontSize="14" FontWeight="Bold" Cursor="Hand" Click="CloseQuiz_Click"/>
+                        Background="{DynamicResource ThemeCardBrush}" Foreground="{DynamicResource ThemeMutedBrush}" BorderThickness="0" FontSize="14" FontWeight="Bold" Cursor="Hand" Click="CloseQuiz_Click"/>
             </Grid>
 
             <Grid x:Name="QuizQuestionPanel" Grid.Row="1" Visibility="Visible">
@@ -57,13 +57,13 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock x:Name="QuizWordText" Text="word" Foreground="#F8FAFC" FontSize="36" FontWeight="Bold" FontFamily="Segoe UI" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="QuizWordText" Text="word" Foreground="{DynamicResource ThemeTextBrush}" FontSize="36" FontWeight="Bold" FontFamily="Segoe UI" TextWrapping="Wrap" VerticalAlignment="Center"/>
                     <Button Grid.Column="1" Padding="14,8" VerticalAlignment="Center"
-                            Background="#334155" Foreground="#F8FAFC" BorderThickness="0" FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="SpeakBtn_Click">
+                            Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0" FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="SpeakBtn_Click">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Viewbox Width="16" Height="16" Margin="0,0,7,0">
                                 <Canvas Width="24" Height="24">
-                                    <Path Fill="#F8FAFC" Data="M3,9V15H7L12,20V4L7,9H3M16.5,12C16.5,10.23 15.48,8.71 14,7.97V16.02C15.48,15.29 16.5,13.77 16.5,12M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18.01,19.86 21,16.28 21,12C21,7.72 18.01,4.14 14,3.23Z"/>
+                                    <Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="M3,9V15H7L12,20V4L7,9H3M16.5,12C16.5,10.23 15.48,8.71 14,7.97V16.02C15.48,15.29 16.5,13.77 16.5,12M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18.01,19.86 21,16.28 21,12C21,7.72 18.01,4.14 14,3.23Z"/>
                                 </Canvas>
                             </Viewbox>
                             <TextBlock Text="ฟังเสียง" VerticalAlignment="Center"/>
@@ -71,7 +71,7 @@
                     </Button>
                 </Grid>
 
-                <TextBlock Grid.Row="1" Text="เลือกความหมายภาษาไทยที่ถูกต้อง:" Foreground="#94A3B8" FontSize="16" FontFamily="Segoe UI" Margin="0,0,0,12"/>
+                <TextBlock Grid.Row="1" Text="เลือกความหมายภาษาไทยที่ถูกต้อง:" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="16" FontFamily="Segoe UI" Margin="0,0,0,12"/>
 
                 <StackPanel Grid.Row="2" VerticalAlignment="Top">
                     <StackPanel.Resources>
@@ -91,16 +91,16 @@
                             </Setter>
                         </Style>
                     </StackPanel.Resources>
-                    <Button x:Name="ChoiceBtn0" Tag="0" Padding="16,12" Margin="0,0,0,10" Background="#0F172A" Foreground="#F1F5F9" BorderBrush="#334155" BorderThickness="1.5" Cursor="Hand" Click="ChoiceBtn_Click">
+                    <Button x:Name="ChoiceBtn0" Tag="0" Padding="16,12" Margin="0,0,0,10" Background="{DynamicResource ThemeCardBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1.5" Cursor="Hand" Click="ChoiceBtn_Click">
                         <TextBlock x:Name="ChoiceTxt0" FontSize="16" FontFamily="Segoe UI" TextWrapping="Wrap"/>
                     </Button>
-                    <Button x:Name="ChoiceBtn1" Tag="1" Padding="16,12" Margin="0,0,0,10" Background="#0F172A" Foreground="#F1F5F9" BorderBrush="#334155" BorderThickness="1.5" Cursor="Hand" Click="ChoiceBtn_Click">
+                    <Button x:Name="ChoiceBtn1" Tag="1" Padding="16,12" Margin="0,0,0,10" Background="{DynamicResource ThemeCardBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1.5" Cursor="Hand" Click="ChoiceBtn_Click">
                         <TextBlock x:Name="ChoiceTxt1" FontSize="16" FontFamily="Segoe UI" TextWrapping="Wrap"/>
                     </Button>
-                    <Button x:Name="ChoiceBtn2" Tag="2" Padding="16,12" Margin="0,0,0,10" Background="#0F172A" Foreground="#F1F5F9" BorderBrush="#334155" BorderThickness="1.5" Cursor="Hand" Click="ChoiceBtn_Click">
+                    <Button x:Name="ChoiceBtn2" Tag="2" Padding="16,12" Margin="0,0,0,10" Background="{DynamicResource ThemeCardBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1.5" Cursor="Hand" Click="ChoiceBtn_Click">
                         <TextBlock x:Name="ChoiceTxt2" FontSize="16" FontFamily="Segoe UI" TextWrapping="Wrap"/>
                     </Button>
-                    <Button x:Name="ChoiceBtn3" Tag="3" Padding="16,12" Margin="0,0,0,10" Background="#0F172A" Foreground="#F1F5F9" BorderBrush="#334155" BorderThickness="1.5" Cursor="Hand" Click="ChoiceBtn_Click">
+                    <Button x:Name="ChoiceBtn3" Tag="3" Padding="16,12" Margin="0,0,0,10" Background="{DynamicResource ThemeCardBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1.5" Cursor="Hand" Click="ChoiceBtn_Click">
                         <TextBlock x:Name="ChoiceTxt3" FontSize="16" FontFamily="Segoe UI" TextWrapping="Wrap"/>
                     </Button>
                 </StackPanel>
@@ -110,9 +110,9 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock x:Name="QuizFeedbackText" Text="" Foreground="#94A3B8" FontSize="16" FontWeight="SemiBold" FontFamily="Segoe UI" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="QuizFeedbackText" Text="" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="16" FontWeight="SemiBold" FontFamily="Segoe UI" VerticalAlignment="Center"/>
                     <Button x:Name="QuizActionBtn" Grid.Column="1" Content="ส่งคำตอบ" Padding="20,10"
-                            Background="#334155" Foreground="#94A3B8" BorderThickness="0" FontSize="16" FontWeight="Bold" FontFamily="Segoe UI" Cursor="Hand" Click="ActionBtn_Click"/>
+                            Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeMutedBrush}" BorderThickness="0" FontSize="16" FontWeight="Bold" FontFamily="Segoe UI" Cursor="Hand" Click="ActionBtn_Click"/>
                 </Grid>
             </Grid>
 
@@ -124,8 +124,8 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Grid.Row="0" Margin="0,0,0,14">
-                    <TextBlock x:Name="QuizFinalScoreText" Text="คุณได้ 0 / 0 คะแนน" Foreground="#F8FAFC" FontSize="28" FontWeight="Bold" FontFamily="Segoe UI"/>
-                    <TextBlock x:Name="QuizFinalSubText" Text="" Foreground="#38BDF8" FontSize="16" FontFamily="Segoe UI" Margin="0,6,0,0"/>
+                    <TextBlock x:Name="QuizFinalScoreText" Text="คุณได้ 0 / 0 คะแนน" Foreground="{DynamicResource ThemeTextBrush}" FontSize="28" FontWeight="Bold" FontFamily="Segoe UI"/>
+                    <TextBlock x:Name="QuizFinalSubText" Text="" Foreground="{DynamicResource ThemeAccentBrush}" FontSize="16" FontFamily="Segoe UI" Margin="0,6,0,0"/>
                 </StackPanel>
 
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,0,0,16">
@@ -150,7 +150,7 @@
                         </StackPanel>
                     </Button>
                     <Button Grid.Column="2" Content="ปิด" Padding="22,10"
-                            Background="#0284C7" Foreground="#FFFFFF" BorderThickness="0" FontSize="16" FontWeight="Bold" FontFamily="Segoe UI" Cursor="Hand" Click="CloseQuiz_Click"/>
+                            Background="{DynamicResource ThemeAccentBrush}" Foreground="{DynamicResource ThemeAccentFgBrush}" BorderThickness="0" FontSize="16" FontWeight="Bold" FontFamily="Segoe UI" Cursor="Hand" Click="CloseQuiz_Click"/>
                 </Grid>
             </Grid>
         </Grid>

@@ -15,6 +15,7 @@ public partial class UpdateWindow : Window
         TitleText.Text = $"มีอัปเดตใหม่ v{info.Version}";
         SubText.Text = $"เวอร์ชันปัจจุบัน: v{Updater.CurrentVersionString}";
         NotesText.Text = info.ReleaseNotes;
+        DataStore.ApplyDialogScale(this);
 
         MouseLeftButtonDown += (_, e) =>
         {

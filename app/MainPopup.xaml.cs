@@ -23,6 +23,7 @@ public partial class MainPopup : Window
     private string _filterMode = "all";
     private bool _isPromptingQuiz;
     private bool _isUseDialog;
+    private readonly HoverWordTooltip _hoverTip = new();
 
     private static MediaBrush Hex(string hex) => new SolidBrush((MediaColor)System.Windows.Media.ColorConverter.ConvertFromString(hex));
 
@@ -45,7 +46,12 @@ public partial class MainPopup : Window
             if (settings.AutoSpeak && _todayWords.Count > 0)
                 _app.Speak(_todayWords[_currentIndex].Word);
         };
-        Closed += (_, _) => Updater.UpdateAvailableChanged -= OnUpdateAvailableChanged;
+        Closed += (_, _) =>
+        {
+            _hoverTip.Hide();
+            Updater.UpdateAvailableChanged -= OnUpdateAvailableChanged;
+        };
+        Deactivated += (_, _) => _hoverTip.Hide();
         StateChanged += (_, _) =>
         {
             if (WindowState == WindowState.Minimized)
@@ -95,6 +101,8 @@ public partial class MainPopup : Window
         SummaryCloseBtn.FontSize = ctrlSize;
         SummaryHeaderText.FontSize = Math.Round(22 * scale);
         Topmost = settings.Topmost;
+        SwitchTab(SummaryPanel.Visibility == Visibility.Visible);
+        UpdateFilterBar(_store.GetActiveState());
     }
 
     private void LoadTodayWords(bool selectFirstUnread)
@@ -175,16 +183,17 @@ public partial class MainPopup : Window
 
     private void UpdateBadge(bool isRead)
     {
+        var t = DataStore.CurrentTheme;
         if (isRead)
         {
-            StatusBadge.Background = Hex("#064E3B");
-            StatusText.Foreground = Hex("#6EE7B7");
+            StatusBadge.Background = Hex(t.SuccessBg);
+            StatusText.Foreground = Hex(t.SuccessFg);
             StatusText.Text = "อ่านแล้ว ✓";
         }
         else
         {
-            StatusBadge.Background = Hex("#78350F");
-            StatusText.Foreground = Hex("#FDE68A");
+            StatusBadge.Background = Hex(t.WarnBg);
+            StatusText.Foreground = Hex(t.WarnFg);
             StatusText.Text = "ยังไม่อ่าน";
         }
     }
@@ -196,7 +205,13 @@ public partial class MainPopup : Window
         TabSummaryText.Text = $"สรุปวันนี้ ({st.TodayReadIds.Count} / {s.WordsPerDay})";
     }
 
-    private void BuildInteractiveExample(TextBlock tb, string fullText, string targetWord)
+    public static void BuildInteractiveExample(
+        TextBlock tb,
+        string fullText,
+        string targetWord,
+        Action<string> onWordClick,
+        Action<string>? onWordHover = null,
+        Action? onWordLeave = null)
     {
         tb.Inlines.Clear();
         if (string.IsNullOrEmpty(fullText)) return;
@@ -212,9 +227,10 @@ public partial class MainPopup : Window
             ? ""
             : $@"^(?:{Regex.Escape(targetWord.Trim())})(?:s|es|ed|ing)?$";
 
-        var targetBrush = Hex("#38BDF8");
-        var defaultBrush = Hex("#E2E8F0");
-        var hoverBrush = Hex("#FDE68A");
+        var res = System.Windows.Application.Current?.Resources;
+        var targetBrush = res?["ThemeAccentBrush"] as MediaBrush ?? Hex("#38BDF8");
+        var defaultBrush = res?["ThemeTextBrush"] as MediaBrush ?? Hex("#E2E8F0");
+        var hoverBrush = res?["ThemeHighlightBrush"] as MediaBrush ?? Hex("#FDE68A");
 
         int pos = 0;
         foreach (Match m in wordMatches)
@@ -228,8 +244,7 @@ public partial class MainPopup : Window
             {
                 Cursor = System.Windows.Input.Cursors.Hand,
                 Foreground = isTarget ? targetBrush : defaultBrush,
-                FontWeight = isTarget ? FontWeights.Bold : FontWeights.Normal,
-                TextDecorations = isTarget ? TextDecorations.Underline : null
+                FontWeight = isTarget ? FontWeights.Bold : FontWeights.Normal
             };
 
             run.MouseEnter += (_, _) =>
@@ -239,6 +254,7 @@ public partial class MainPopup : Window
                     run.Foreground = hoverBrush;
                     run.TextDecorations = TextDecorations.Underline;
                 }
+                onWordHover?.Invoke(wordText);
             };
             run.MouseLeave += (_, _) =>
             {
@@ -247,10 +263,11 @@ public partial class MainPopup : Window
                     run.Foreground = defaultBrush;
                     run.TextDecorations = null;
                 }
+                onWordLeave?.Invoke();
             };
             run.MouseLeftButtonUp += (_, e) =>
             {
-                ShowWordPopover(wordText);
+                onWordClick(wordText);
                 e.Handled = true;
             };
 
@@ -327,8 +344,13 @@ public partial class MainPopup : Window
 
     private void SetFilterBtnStyle(System.Windows.Controls.Button btn, bool active)
     {
-        btn.Background = Hex(active ? "#0284C7" : "#0F172A");
-        btn.Foreground = Hex(active ? "#FFFFFF" : "#94A3B8");
+        var res = System.Windows.Application.Current?.Resources;
+        btn.Background = active
+            ? (res?["ThemeAccentBrush"] as MediaBrush ?? Hex("#0284C7"))
+            : (res?["ThemeCardBrush"] as MediaBrush ?? Hex("#0F172A"));
+        btn.Foreground = active
+            ? (res?["ThemePrimaryBtnFgBrush"] as MediaBrush ?? Hex("#FFFFFF"))
+            : (res?["ThemeMutedBrush"] as MediaBrush ?? Hex("#94A3B8"));
     }
 
     private void ApplyFilter(string mode)
@@ -396,7 +418,9 @@ public partial class MainPopup : Window
         PosText.Text = w.Pos;
         MeaningText.Text = w.MeaningTh;
         SpeakExampleBtn.Visibility = string.IsNullOrWhiteSpace(w.Example) ? Visibility.Collapsed : Visibility.Visible;
-        BuildInteractiveExample(ExampleEnText, w.Example, w.Word);
+        BuildInteractiveExample(ExampleEnText, w.Example, w.Word, ShowWordPopover,
+            word => _hoverTip.Show(_store, ExampleEnText, word),
+            () => _hoverTip.Hide());
         bool needsTranslate = string.IsNullOrWhiteSpace(w.ExampleTh) || w.ExampleTh.StartsWith("ความหมายอังกฤษ:");
         if (needsTranslate)
         {
@@ -446,24 +470,30 @@ public partial class MainPopup : Window
 
     private void SwitchTab(bool showSummary)
     {
+        var res = System.Windows.Application.Current?.Resources;
+        var cardBrush = res?["ThemeCardBrush"] as MediaBrush ?? Hex("#0F172A");
+        var mutedBrush = res?["ThemeMutedBrush"] as MediaBrush ?? Hex("#94A3B8");
+        var accentBrush = res?["ThemeAccentBrush"] as MediaBrush ?? Hex("#0284C7");
+        var priFgBrush = res?["ThemePrimaryBtnFgBrush"] as MediaBrush ?? Hex("#FFFFFF");
+
         if (showSummary)
         {
             VocabPanel.Visibility = Visibility.Collapsed;
             SummaryPanel.Visibility = Visibility.Visible;
-            TabVocabBtn.Background = Hex("#0F172A");
-            TabVocabBtn.Foreground = Hex("#94A3B8");
-            TabSummaryBtn.Background = Hex("#0284C7");
-            TabSummaryBtn.Foreground = Hex("#FFFFFF");
+            TabVocabBtn.Background = cardBrush;
+            TabVocabBtn.Foreground = mutedBrush;
+            TabSummaryBtn.Background = accentBrush;
+            TabSummaryBtn.Foreground = priFgBrush;
             PopulateSummary();
         }
         else
         {
             SummaryPanel.Visibility = Visibility.Collapsed;
             VocabPanel.Visibility = Visibility.Visible;
-            TabVocabBtn.Background = Hex("#0284C7");
-            TabVocabBtn.Foreground = Hex("#FFFFFF");
-            TabSummaryBtn.Background = Hex("#0F172A");
-            TabSummaryBtn.Foreground = Hex("#94A3B8");
+            TabVocabBtn.Background = accentBrush;
+            TabVocabBtn.Foreground = priFgBrush;
+            TabSummaryBtn.Background = cardBrush;
+            TabSummaryBtn.Foreground = mutedBrush;
         }
     }
 
@@ -479,24 +509,25 @@ public partial class MainPopup : Window
         int doneTotal = readOnlyCount + ignoredCount;
         double pct = totalVocab > 0 ? (double)doneTotal / totalVocab * 100.0 : 0;
         TotalProgressText.Text = $"สะสม {doneTotal:N0} / {totalVocab:N0} คำ ({pct:0.0}%)";
-        TotalProgressText.ToolTip = $"ผ่านแล้ว {readOnlyCount:N0} คำ • ซ่อนถาวร {ignoredCount:N0} คำ (รวม {doneTotal:N0} คำ)";
+        TotalProgressBadge.ToolTip = $"ผ่านแล้ว {readOnlyCount:N0} คำ • ซ่อนถาวร {ignoredCount:N0} คำ (คลิกเพื่อดูสรุปละเอียด)";
 
+        var t = DataStore.CurrentTheme;
         if (DataStore.TestBatchCompleted(st))
         {
-            QuizStatusBanner.Background = Hex("#064E3B");
-            QuizStatusText.Foreground = Hex("#6EE7B7");
+            QuizStatusBanner.Background = Hex(t.SuccessBg);
+            QuizStatusText.Foreground = Hex(t.SuccessFg);
             QuizStatusText.Text = $"อ่านครบ {totalBatch}/{totalBatch} และทำแบบทดสอบครบแล้ว — กด 'เริ่มชุดใหม่' ได้เลย";
             StartQuizBtn.Visibility = Visibility.Visible;
-            StartQuizBtn.Background = Hex("#334155");
-            StartQuizBtn.Foreground = Hex("#F8FAFC");
+            StartQuizBtn.Background = Hex(t.BtnBg);
+            StartQuizBtn.Foreground = Hex(t.BtnFg);
             NewBatchBtn.Visibility = Visibility.Visible;
             NewBatchBtn.Background = Hex("#059669");
             NewBatchBtn.Foreground = Hex("#FFFFFF");
         }
         else if (st.TodayReadIds.Count >= totalBatch && totalBatch > 0)
         {
-            QuizStatusBanner.Background = Hex("#0F172A");
-            QuizStatusText.Foreground = Hex("#FDE68A");
+            QuizStatusBanner.Background = Hex(t.Card);
+            QuizStatusText.Foreground = Hex(t.WarnFg);
             QuizStatusText.Text = $"อ่านครบ {totalBatch}/{totalBatch} คำแล้ว — กด 'ทำแบบทดสอบ' เพื่อจบชุดนี้";
             StartQuizBtn.Visibility = Visibility.Visible;
             StartQuizBtn.Background = Hex("#059669");
@@ -505,8 +536,8 @@ public partial class MainPopup : Window
         }
         else
         {
-            QuizStatusBanner.Background = Hex("#0F172A");
-            QuizStatusText.Foreground = Hex("#FDE68A");
+            QuizStatusBanner.Background = Hex(t.Card);
+            QuizStatusText.Foreground = Hex(t.WarnFg);
             QuizStatusText.Text = $"อ่านแล้ว {st.TodayReadIds.Count}/{totalBatch} คำ  •  อ่านครบทุกคำแล้วกดทำแบบทดสอบ";
             StartQuizBtn.Visibility = Visibility.Collapsed;
             NewBatchBtn.Visibility = Visibility.Collapsed;
@@ -517,7 +548,7 @@ public partial class MainPopup : Window
             SummaryListPanel.Children.Add(new TextBlock
             {
                 Text = "ยังไม่ได้กดอ่านคำศัพท์ในวันนี้เลยครับ",
-                Foreground = Hex("#64748B"),
+                Foreground = Hex(t.Muted),
                 FontSize = _exEnFontSize,
                 FontFamily = new System.Windows.Media.FontFamily("Segoe UI"),
                 Margin = new Thickness(0, 12, 0, 12)
@@ -529,15 +560,16 @@ public partial class MainPopup : Window
         {
             if (!_store.VocabById.TryGetValue(rid, out var rw)) continue;
             bool isMissed = st.QuizMissedIds.Contains(rw.Id);
-            string baseBg = isMissed ? "#2D1116" : "#0F172A";
-            string baseBorder = isMissed ? "#7F1D1D" : "#1E293B";
-            string hoverBg = isMissed ? "#3F161D" : "#273549";
-            string hoverBorder = isMissed ? "#EF4444" : "#38BDF8";
+            var res = System.Windows.Application.Current?.Resources;
+            MediaBrush cardBg = isMissed ? Hex(t.DangerBg) : (res?["ThemeCardBrush"] as MediaBrush ?? Hex("#0F172A"));
+            MediaBrush cardBorder = isMissed ? Hex(t.DangerFg) : (res?["ThemeBorderBrush"] as MediaBrush ?? Hex("#1E293B"));
+            MediaBrush hoverBg = isMissed ? Hex(t.DangerBg) : (res?["ThemeBorderBrush"] as MediaBrush ?? Hex("#273549"));
+            MediaBrush hoverBorder = isMissed ? Hex("#EF4444") : (res?["ThemeAccentBrush"] as MediaBrush ?? Hex("#38BDF8"));
 
             var card = new Border
             {
-                Background = Hex(baseBg),
-                BorderBrush = Hex(baseBorder),
+                Background = cardBg,
+                BorderBrush = cardBorder,
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(10),
                 Padding = new Thickness(14, 10, 14, 10),
@@ -545,8 +577,8 @@ public partial class MainPopup : Window
                 Cursor = System.Windows.Input.Cursors.Hand,
                 Tag = rw.Id
             };
-            card.MouseEnter += (_, _) => { card.Background = Hex(hoverBg); card.BorderBrush = Hex(hoverBorder); };
-            card.MouseLeave += (_, _) => { card.Background = Hex(baseBg); card.BorderBrush = Hex(baseBorder); };
+            card.MouseEnter += (_, _) => { card.Background = hoverBg; card.BorderBrush = hoverBorder; };
+            card.MouseLeave += (_, _) => { card.Background = cardBg; card.BorderBrush = cardBorder; };
             card.MouseLeftButtonUp += (_, e) =>
             {
                 for (int i = 0; i < _todayWords.Count; i++)
@@ -562,7 +594,7 @@ public partial class MainPopup : Window
             sp.Children.Add(new TextBlock
             {
                 Text = $"{rw.Word}  ({rw.ReadingTh})",
-                Foreground = Hex("#F8FAFC"),
+                Foreground = res?["ThemeTextBrush"] as MediaBrush ?? Hex("#F8FAFC"),
                 FontSize = _exEnFontSize,
                 FontWeight = FontWeights.Bold,
                 FontFamily = new System.Windows.Media.FontFamily("Segoe UI")
@@ -570,7 +602,7 @@ public partial class MainPopup : Window
             sp.Children.Add(new TextBlock
             {
                 Text = rw.MeaningTh,
-                Foreground = Hex("#94A3B8"),
+                Foreground = res?["ThemeMutedBrush"] as MediaBrush ?? Hex("#94A3B8"),
                 FontSize = _exThFontSize,
                 FontFamily = new System.Windows.Media.FontFamily("Segoe UI"),
                 TextWrapping = TextWrapping.Wrap
@@ -690,6 +722,15 @@ public partial class MainPopup : Window
         if (_todayWords.Count > 0 && !string.IsNullOrWhiteSpace(_todayWords[_currentIndex].Example))
             _app.Speak(_todayWords[_currentIndex].Example);
     }
+
+    private void MoreExamplesBtn_Click(object sender, RoutedEventArgs e)
+    {
+        if (_todayWords.Count == 0) return;
+        var w = _todayWords[_currentIndex];
+        var extras = w.ExtraExamples;
+        var win = new ExamplesWindow(_store, _app, w, extras, _store.GetSettings().Topmost) { Owner = this };
+        AppModal.ShowWithBlur(win, this);
+    }
     private void OnUpdateAvailableChanged() => Dispatcher.BeginInvoke(SyncUpdatePill);
 
     private void SyncUpdatePill()
@@ -711,12 +752,46 @@ public partial class MainPopup : Window
         var info = Updater.AvailableUpdate;
         if (info is null) return;
         var win = new UpdateWindow(info) { Owner = this };
-        win.ShowDialog();
+        AppModal.ShowWithBlur(win, this);
     }
 
     private void SettingsBtn_Click(object sender, RoutedEventArgs e) => _app.ShowSettings();
     private void TabVocab_Click(object sender, RoutedEventArgs e) => SwitchTab(false);
     private void TabSummary_Click(object sender, RoutedEventArgs e) => SwitchTab(true);
+
+    private void TotalProgressBadge_Click(object sender, RoutedEventArgs e)
+    {
+        var st = _store.GetActiveState();
+        int totalVocab = _store.VocabList.Count;
+        int ignoredCount = st.IgnoredIds.Count;
+        int readOnlyCount = st.ReadIds.Count(id => !st.IgnoredIds.Contains(id));
+        int doneTotal = readOnlyCount + ignoredCount;
+        int remaining = Math.Max(0, totalVocab - doneTotal);
+        double pct = totalVocab > 0 ? (double)doneTotal / totalVocab * 100.0 : 0;
+
+        var t = DataStore.CurrentTheme;
+        bool isLight = t.Id == "light";
+        double ratio = totalVocab > 0 ? (double)doneTotal / totalVocab : 0;
+        var hero = new AppModal.StatHero(
+            "สะสมรวมทั้งหมด",
+            $"{doneTotal:N0} / {totalVocab:N0} คำ",
+            $"{pct:0.0}%",
+            ratio,
+            $"(คงเหลือ {remaining:N0} คำ)",
+            isLight ? "#C2410C" : "#FB923C");
+
+        var rows = new AppModal.StatRow[]
+        {
+            new("ผ่านแบบทดสอบแล้ว", $"{readOnlyCount:N0} คำ", t.SuccessBg, t.SuccessFg),
+            new("ซ่อนถาวร (คำที่รู้แล้ว)", $"{ignoredCount:N0} คำ", isLight ? "#DBEAFE" : "#1E3A8A", isLight ? "#1D4ED8" : "#93C5FD"),
+            new("ตอบผิดสะสมทั้งหมด", $"{st.EverMissedIds.Count:N0} คำ", t.DangerBg, t.DangerFg, DividerBefore: true),
+            new("ตอบผิดในชุดปัจจุบัน", $"{st.QuizMissedIds.Count:N0} คำ",
+                st.QuizMissedIds.Count > 0 ? t.WarnBg : t.BtnBg,
+                st.QuizMissedIds.Count > 0 ? t.WarnFg : t.Muted),
+        };
+
+        AppModal.ShowStats(this, "สรุปสถิติคำศัพท์สะสม", rows, hero);
+    }
 
     private void StartQuizBtn_Click(object sender, RoutedEventArgs e)
     {
