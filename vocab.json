@@ -1085,7 +1085,7 @@
     "reading_th": "แอ่ค (ขึ) ทิ เฝอะ ถี่",
     "phonetic": "/ækˈtɪvəti/",
     "pos": "noun",
-    "meaning_th": "การกระทำ, การกระตือรือร้น, การวัดความสามารถในการเกิดปฏิกริยาเคมี",
+    "meaning_th": "กิจกรรม, การกระทำ, การกระตือรือร้น, การวัดความสามารถในการเกิดปฏิกิริยาเคมี",
     "example": "What's your favorite outdoor activity on the weekends?",
     "example_th": "วันหยุดสุดสัปดาห์ชอบทำกิจกรรมกลางแจ้งอะไรเหรอ",
     "extra_examples": [
@@ -1286,7 +1286,7 @@
     "phonetic": "/əˈɡen/",
     "pos": "adverb",
     "meaning_th": "อีกครั้ง, เช่นเคย, เพิ่มจากที่กล่าวไปแล้ว",
-    "example": "Sorry, could you say that one more time again?",
+    "example": "Sorry, could you say that again?",
     "example_th": "ขอโทษนะ ช่วยพูดประโยคนั้นอีกทีได้ไหม",
     "extra_examples": [
       {
@@ -1765,7 +1765,7 @@
     "reading_th": "เอ่อ (ร) ร้าย (ฝึ)",
     "phonetic": "/əˈraɪv/",
     "pos": "verb",
-    "meaning_th": "มาถึง, มีใช้, เกิด",
+    "meaning_th": "มาถึง, บรรลุถึง, เกิดขึ้น",
     "example": "Text me as soon as you arrive at the hotel.",
     "example_th": "ถึงโรงแรมแล้วทักมาบอกด้วยนะ",
     "extra_examples": [
@@ -1905,7 +1905,7 @@
     "reading_th": "อ๊อ เกิส (สึ) (ถึ)",
     "phonetic": "/ˈɔːɡəst/",
     "pos": "noun",
-    "meaning_th": "สิงหาคม, เดือนสิงหาคม, น่าเคารพ",
+    "meaning_th": "สิงหาคม, เดือนสิงหาคม",
     "example": "School starts back up again in late August.",
     "example_th": "โรงเรียนจะเปิดเทอมอีกทีช่วงปลายเดือนสิงหาคม",
     "extra_examples": [
@@ -2125,7 +2125,7 @@
     "reading_th": "แบง (ขึ)",
     "phonetic": "/bæŋk/",
     "pos": "noun",
-    "meaning_th": "ตลิ่ง, ทิวยาว, ที่ลาดชัน",
+    "meaning_th": "ธนาคาร, ตลิ่ง, ที่ลาดชัน",
     "example": "I need to stop by the bank before it closes.",
     "example_th": "ฉันต้องแวะธนาคารก่อนมันปิดน่ะ",
     "extra_examples": [
@@ -2185,7 +2185,7 @@
     "reading_th": "บี",
     "phonetic": "/bi/",
     "pos": "verb",
-    "meaning_th": "อยู่, ใกล้",
+    "meaning_th": "เป็น, อยู่, คือ",
     "example": "Don't worry, I will be there in ten minutes.",
     "example_th": "ไม่ต้องห่วง อีกสิบนาทีฉันไปถึงแล้ว",
     "extra_examples": [
@@ -2405,7 +2405,7 @@
     "reading_th": "บิไฮนด์",
     "phonetic": "/bɪˈhaɪnd/",
     "pos": "adverb",
-    "meaning_th": "ที่ค้างชำระเงิน, ที่เหลืออยู่, เหตุการณ์ที่ผ่านมาแล้ว",
+    "meaning_th": "ข้างหลัง, ตามหลัง, ล่าช้า",
     "example": "Don't leave your jacket behind at the restaurant!",
     "example_th": "อย่าลืมเสื้อแจ็กเก็ตไว้ที่ร้านอาหารนะ!",
     "extra_examples": [
@@ -2785,7 +2785,7 @@
     "reading_th": "โบ (ร) ด (ดึ)",
     "phonetic": "/bɔːrd/",
     "pos": "adjective",
-    "meaning_th": "ที่น่าเบื่อ",
+    "meaning_th": "ที่รู้สึกเบื่อ, เบื่อหน่าย",
     "example": "I'm so bored sitting at home all afternoon.",
     "example_th": "นั่งอยู่บ้านทั้งบ่ายเบื่อจะแย่อยู่แล้วเนี่ย",
     "extra_examples": [
@@ -2805,7 +2805,7 @@
     "reading_th": "โบ๊ หริ่ง",
     "phonetic": "/ˈbɔːrɪŋ/",
     "pos": "adjective",
-    "meaning_th": "น่าเบื่อ, การเจาะ, การขุดน้ำมัน",
+    "meaning_th": "น่าเบื่อ",
     "example": "Honestly, that meeting was so boring I almost slept.",
     "example_th": "เอาจริงประชุมเมื่อกี้น่าเบื่อจนฉันเกือบหลับเลย",
     "extra_examples": [
@@ -2825,7 +2825,7 @@
     "reading_th": "โบ (ร) น",
     "phonetic": "/bɔːrn/",
     "pos": "verb",
-    "meaning_th": "ี่เป็นมาโดยกำเนิด",
+    "meaning_th": "เกิด, คลอด, ที่เป็นมาโดยกำเนิด",
     "example": "I was actually born and raised right here.",
     "example_th": "จริงๆ ฉันเกิดและโตที่นี่เลยนะ",
     "extra_examples": [
@@ -3105,7 +3105,7 @@
     "reading_th": "บัส (สึ)",
     "phonetic": "/bʌs/",
     "pos": "noun",
-    "meaning_th": "รถโดยสารประจำทาง, เดินทางโดยรถบัส, เดินทางโดยรถสารประจำทาง",
+    "meaning_th": "รถโดยสารประจำทาง, รถบัส",
     "example": "I missed the morning bus by literally thirty seconds!",
     "example_th": "ฉันตกรถเมล์รอบเช้าไปแค่สามสิบวินาทีเอง!",
     "extra_examples": [
@@ -3345,7 +3345,7 @@
     "reading_th": "แคน",
     "phonetic": "/kən/",
     "pos": "modal verb",
-    "meaning_th": "สามารถ, กระป๋อง, บรรจุกระป๋อง",
+    "meaning_th": "สามารถ, ได้",
     "example": "Can you hear me okay on your end?",
     "example_th": "ทางนั้นได้ยินเสียงฉันชัดไหม",
     "extra_examples": [
@@ -3365,7 +3365,7 @@
     "reading_th": "แค้ เผอะ เถิ่ล",
     "phonetic": "/ˈkæpɪtl/",
     "pos": "adjective",
-    "meaning_th": "ที่เป็นหลัก, ดีเยี่ยม, เมืองหลวง",
+    "meaning_th": "ตัวพิมพ์ใหญ่, ที่เป็นหลัก, ที่เป็นเมืองหลวง",
     "example": "Always start a new sentence with a capital letter.",
     "example_th": "ขึ้นต้นประโยคใหม่ต้องใช้ตัวพิมพ์ใหญ่เสมอนะ",
     "extra_examples": [
@@ -3565,7 +3565,7 @@
     "reading_th": "เซ้น เฉ่อ (ร) หรี่",
     "phonetic": "/ˈsentʃəri/",
     "pos": "noun",
-    "meaning_th": "ศตวรรษ, จำนวนหนึ่งร้อย, 100 ดอลล่าร์ (คำสแลง)",
+    "meaning_th": "ศตวรรษ, จำนวนหนึ่งร้อย, 100 ดอลลาร์ (คำสแลง)",
     "example": "This old house was built over a century ago.",
     "example_th": "บ้านเก่าหลังนี้สร้างมาตั้งแต่ร้อยกว่าปีก่อนแล้วนะ",
     "extra_examples": [
@@ -3685,7 +3685,7 @@
     "reading_th": "ชีซ (สึ)",
     "phonetic": "/tʃiːz/",
     "pos": "noun",
-    "meaning_th": "เนยแข็ง, หนีไป, ขี้เปียก",
+    "meaning_th": "เนยแข็ง, ชีส",
     "example": "Can we ask for extra melted cheese on the fries?",
     "example_th": "ขอชีสเยิ้มๆ เพิ่มบนเฟรนช์ฟรายส์ได้ไหม",
     "extra_examples": [
@@ -3785,7 +3785,7 @@
     "reading_th": "ซิ เหนอะ เหมอะ",
     "phonetic": "/ˈsɪnəmə/",
     "pos": "noun",
-    "meaning_th": "โรงภาพยนต์",
+    "meaning_th": "โรงภาพยนตร์",
     "example": "Let's walk over to the cinema after grabbing dinner.",
     "example_th": "กินข้าวเย็นเสร็จแล้วเดินไปโรงหนังกันเถอะ",
     "extra_examples": [
@@ -3905,7 +3905,7 @@
     "reading_th": "คลอค (ขึ)",
     "phonetic": "/klɑːk/",
     "pos": "noun",
-    "meaning_th": "นาฬิกา, เครื่องบันทึกเวลา (เช่น ในรถแท็กซี่), เห็น",
+    "meaning_th": "นาฬิกา, เครื่องบันทึกเวลา (เช่น ในรถแท็กซี่)",
     "example": "Wait, is the clock on the wall running slow?",
     "example_th": "เดี๋ยวนะ นาฬิกาแขวนผนังนั่นเดินช้าหรือเปล่า",
     "extra_examples": [
@@ -4065,7 +4065,7 @@
     "reading_th": "คะ เหล่อ (ร)",
     "phonetic": "/ˈkʌlər/",
     "pos": "noun",
-    "meaning_th": "เม็ดสี, ข้ออ้าง, ความมีสีสัน",
+    "meaning_th": "สี, ความมีสีสัน, เม็ดสี",
     "example": "What colour are you thinking of painting the living room walls?",
     "example_th": "คุณคิดว่าจะทาสีผนังห้องนั่งเล่นเป็นสีอะไรดี",
     "extra_examples": [
@@ -4205,7 +4205,7 @@
     "reading_th": "ค้อน เส่อ (ร) ท (ถึ)",
     "phonetic": "/ˈkɑːnsərt/",
     "pos": "noun",
-    "meaning_th": "คอนเสิร์ต, การเห็นพ้องร่วมกัน, ระดมความคิด",
+    "meaning_th": "คอนเสิร์ต, การเห็นพ้องร่วมกัน",
     "example": "Are you going to the rock concert at the stadium this Saturday?",
     "example_th": "เสาร์นี้คุณจะไปดูคอนเสิร์ตร็อกที่สนามกีฬาไหม",
     "extra_examples": [
@@ -4305,7 +4305,7 @@
     "reading_th": "เข่อ (ร) เร้ค (ขึ) (ถึ)",
     "phonetic": "/kəˈrekt/",
     "pos": "adjective",
-    "meaning_th": "ถูกต้อง, ตำหนิ, แก้ไขให้ถูกต้อง",
+    "meaning_th": "ถูกต้อง",
     "example": "Please check if the spelling of your name is correct.",
     "example_th": "ช่วยตรวจสอบหน่อยนะคะว่าสะกดชื่อของคุณถูกต้องไหม",
     "extra_examples": [
@@ -4425,7 +4425,7 @@
     "reading_th": "คาว",
     "phonetic": "/kaʊ/",
     "pos": "noun",
-    "meaning_th": "วัวตัวเมีย, ขู่",
+    "meaning_th": "วัวตัวเมีย, วัว",
     "example": "We saw a huge cow standing right in the middle of the road.",
     "example_th": "พวกเราเห็นวัวตัวใหญ่มากยืนอยู่กลางถนนเลย",
     "extra_examples": [
@@ -4845,7 +4845,7 @@
     "reading_th": "ดิส (สึ) คริพ (ผึ) เฉิ่น",
     "phonetic": "/dɪˈskrɪpʃn/",
     "pos": "noun",
-    "meaning_th": "การพรรณา",
+    "meaning_th": "การพรรณนา, คำอธิบาย",
     "example": "The hotel looks even better in person than in its online description.",
     "example_th": "ของจริงโรงแรมดูดีกว่าที่เขียนบรรยายไว้ในเว็บอีกนะเนี่ย",
     "extra_examples": [
@@ -5085,7 +5085,7 @@
     "reading_th": "เด๊อ (ร) ถี่",
     "phonetic": "/ˈdɜːrti/",
     "pos": "adjective",
-    "meaning_th": "สกปรก, ไม่พอใจ, ลามก",
+    "meaning_th": "สกปรก, ลามก",
     "example": "Wash your hands before eating, they are super dirty from gardening.",
     "example_th": "ไปล้างมือก่อนกินข้าวเลย มือคุณเปื้อนดินจากการทำสวนเต็มไปหมดแล้ว",
     "extra_examples": [
@@ -5145,7 +5145,7 @@
     "reading_th": "ดู",
     "phonetic": "/duː/",
     "pos": "verb",
-    "meaning_th": "ศึกษา, จัดการ, เดินทาง",
+    "meaning_th": "ทำ, จัดการ, ปฏิบัติ",
     "example": "What do you usually do on weekends when you are off work?",
     "example_th": "ปกติวันหยุดสุดสัปดาห์ตอนไม่ได้ทำงาน คุณทำอะไรบ้างเหรอ",
     "extra_examples": [
@@ -5185,7 +5185,7 @@
     "reading_th": "ดอก (กึ)",
     "phonetic": "/dɔːɡ/",
     "pos": "noun",
-    "meaning_th": "สุนัข, ตะแกรงเหล็ก, คนน่าเบื่อ (คำไม่เป็นทางการ)",
+    "meaning_th": "สุนัข",
     "example": "My neighbour's dog barks every time the mail carrier arrives.",
     "example_th": "หมาของข้างบ้านเห่าทุกทีเลยเวลาบุรุษไปรษณีย์มาถึง",
     "extra_examples": [
@@ -5525,7 +5525,7 @@
     "reading_th": "เอ็ก (กึ)",
     "phonetic": "/eɡ/",
     "pos": "noun",
-    "meaning_th": "ไข่, คนดำ",
+    "meaning_th": "ไข่",
     "example": "Do you want a fried egg on top of your rice?",
     "example_th": "รับไข่ดาวโปะบนข้าวด้วยไหมคะ",
     "extra_examples": [
@@ -6025,7 +6025,7 @@
     "reading_th": "เอ๊ค (ขึ) (สึ) เถรอะ",
     "phonetic": "/ˈekstrə/",
     "pos": "adjective",
-    "meaning_th": "เป็นพิเศษ, เลย, อย่างพิเศษ",
+    "meaning_th": "เพิ่มเติม, พิเศษ, เสริม",
     "example": "Do we have any extra chairs for the guests tonight?",
     "example_th": "คืนนี้เรามีเก้าอี้เสริมสำหรับแขกบ้างไหม",
     "extra_examples": [
@@ -6265,7 +6265,7 @@
     "reading_th": "แฟส (สึ) (ถึ)",
     "phonetic": "/fæst/",
     "pos": "adjective",
-    "meaning_th": "เร็ว, แน่น, จำกัดอาหาร",
+    "meaning_th": "เร็ว, แน่น",
     "example": "The internet connection at this café is super fast today.",
     "example_th": "วันนี้เน็ตที่คาเฟ่นี้เร็วแรงมากๆ เลยแฮะ",
     "extra_examples": [
@@ -6725,7 +6725,7 @@
     "reading_th": "โฟล (ร)",
     "phonetic": "/flɔːr/",
     "pos": "noun",
-    "meaning_th": "ชั้นอาคาร, พื้น, ทำให้งง",
+    "meaning_th": "ชั้นอาคาร, พื้น",
     "example": "Be careful, I just mopped the kitchen floor so it is slippery.",
     "example_th": "เดินระวังนะ ฉันเพิ่งถูพื้นห้องครัวเสร็จ มันยังลื่นอยู่",
     "extra_examples": [
@@ -7225,7 +7225,7 @@
     "reading_th": "เกม",
     "phonetic": "/ɡeɪm/",
     "pos": "noun",
-    "meaning_th": "กีฬา, กลเม็ด, กฎการแข่งขัน",
+    "meaning_th": "เกม, การเล่น, กีฬา",
     "example": "Want to play a quick board game while we wait for pizza?",
     "example_th": "ระหว่างรอพิซซ่า มาเล่นบอร์ดเกมกันสักตาสองตาไหม",
     "extra_examples": [
@@ -7485,7 +7485,7 @@
     "reading_th": "แกร๊น (ดึ) แพ เหริ่น (ถึ)",
     "phonetic": "/ˈɡrænperənt/",
     "pos": "noun",
-    "meaning_th": "ปู่ย่า",
+    "meaning_th": "ปู่ย่าตายาย",
     "example": "Every grandparent loves getting printed photos of the kids.",
     "example_th": "ปู่ย่าตายายทุกคนชอบมากเวลาได้รูปถ่ายของหลานๆ ที่ล้างออกมาเป็นใบๆ",
     "extra_examples": [
@@ -7565,7 +7565,7 @@
     "reading_th": "กรูพ (ผึ)",
     "phonetic": "/ɡruːp/",
     "pos": "noun",
-    "meaning_th": "กลุ่ม, รวมกลุ่ม, ี่รวมกลุ่ม",
+    "meaning_th": "กลุ่ม, การรวมกลุ่ม",
     "example": "Should we start a group chat to plan the weekend trip?",
     "example_th": "เราตั้งแชตกลุ่มเพื่อคุยแพลนทริปสุดสัปดาห์นี้กันดีไหม",
     "extra_examples": [
@@ -7725,7 +7725,7 @@
     "reading_th": "แฮ้ เผิ่น",
     "phonetic": "/ˈhæpən/",
     "pos": "verb",
-    "meaning_th": "ปรากฏ, พบโดยบังเอิญ",
+    "meaning_th": "เกิดขึ้น, บังเอิญ",
     "example": "Hey, what happened? You look completely shocked!",
     "example_th": "เฮ้ย เกิดอะไรขึ้นเหรอ ทำไมหน้าตาดูตกใจขนาดนั้น!",
     "extra_examples": [
@@ -7765,7 +7765,7 @@
     "reading_th": "ฮา (ร) ด (ดึ)",
     "phonetic": "/hɑːrd/",
     "pos": "adjective",
-    "meaning_th": "ยาก, เป็นจริง, แข็ง",
+    "meaning_th": "ยาก, แข็ง, หนัก",
     "example": "Learning a new language is hard, but totally worth the effort.",
     "example_th": "การเรียนภาษาใหม่มันยากนะ แต่คุ้มค่ากับความพยายามมากๆ เลย",
     "extra_examples": [
@@ -8005,7 +8005,7 @@
     "reading_th": "เฮอ (ร)",
     "phonetic": "/hər/",
     "pos": "determiner",
-    "meaning_th": "เธอ",
+    "meaning_th": "ของเธอ",
     "example": "I think she left her phone on the kitchen counter.",
     "example_th": "ฉันว่าเธอลืมโทรศัพท์ไว้บนเคาน์เตอร์ในครัวแน่เลย",
     "extra_examples": [
@@ -8085,7 +8085,7 @@
     "reading_th": "ฮาย",
     "phonetic": "/haɪ/",
     "pos": "adjective",
-    "meaning_th": "ร่าเริง, ดี, แพง",
+    "meaning_th": "สูง, แพง, ดีมาก",
     "example": "Rent in this neighborhood is getting way too high.",
     "example_th": "ค่าเช่าแถวนี้เริ่มแพงเกินไปแล้วนะ",
     "extra_examples": [
@@ -8385,7 +8385,7 @@
     "reading_th": "ฮาว",
     "phonetic": "/haʊ/",
     "pos": "adverb",
-    "meaning_th": "เท่าไร",
+    "meaning_th": "อย่างไร, ยังไง, เท่าไร",
     "example": "How did you learn to cook Thai food so well?",
     "example_th": "คุณหัดทำอาหารไทยยังไงถึงได้เก่งขนาดนี้เนี่ย",
     "extra_examples": [
@@ -8445,7 +8445,7 @@
     "reading_th": "ฮั้ง กรี่",
     "phonetic": "/ˈhʌŋɡri/",
     "pos": "adjective",
-    "meaning_th": "หิว, ว่าง",
+    "meaning_th": "หิว",
     "example": "I skipped breakfast, so I'm starving and super hungry now.",
     "example_th": "เมื่อเช้าไม่ได้กินข้าว ตอนนี้เลยหิวโซมาก",
     "extra_examples": [
@@ -8465,7 +8465,7 @@
     "reading_th": "ฮัซ (สึ) เบิ่น (ดึ)",
     "phonetic": "/ˈhʌzbənd/",
     "pos": "noun",
-    "meaning_th": "สามี, ้สามี, อดออม",
+    "meaning_th": "สามี",
     "example": "My husband makes the best iced coffee every morning.",
     "example_th": "สามีฉันชงกาแฟเย็นอร่อยที่สุดทุกเช้าเลย",
     "extra_examples": [
@@ -8485,7 +8485,7 @@
     "reading_th": "อาย (สึ)",
     "phonetic": "/aɪs/",
     "pos": "noun",
-    "meaning_th": "ไอศรีม, ลานน้ำแข็ง, น้ำแข็ง",
+    "meaning_th": "น้ำแข็ง, ลานน้ำแข็ง, ไอศกรีม",
     "example": "Could I get some extra ice in my water, please?",
     "example_th": "ขอน้ำแข็งเพิ่มในน้ำเปล่าอีกหน่อยได้ไหมคะ",
     "extra_examples": [
@@ -8605,7 +8605,7 @@
     "reading_th": "อิน",
     "phonetic": "/ɪn/",
     "pos": "adverb",
-    "meaning_th": "ใน, ไม่",
+    "meaning_th": "ใน, ข้างใน",
     "example": "Come on in, the door's unlocked and tea is ready.",
     "example_th": "เข้ามาเลย ประตูไม่ได้ล็อก ชงชาเตรียมไว้ให้แล้ว",
     "extra_examples": [
@@ -8665,7 +8665,7 @@
     "reading_th": "อิ้น เถริส (สึ) (ถึ)",
     "phonetic": "/ˈɪntrəst/",
     "pos": "noun",
-    "meaning_th": "ความสนใจ, ผลประโยชน์, ความดึงดูง",
+    "meaning_th": "ความสนใจ, ผลประโยชน์, ความดึงดูด",
     "example": "A few buyers have already shown interest in our old car.",
     "example_th": "มีคนซื้อสนใจรถคันเก่าของเราหลายคนแล้วนะ",
     "extra_examples": [
@@ -8831,7 +8831,7 @@
     "extra_examples": [
       {
         "en": "Where did I put my charger? I had it a second ago.",
-        "th": "สายชาร์จอยู่ไหนเนี่ย เมื่อกี้ยังถืออยู่อยู่เลย"
+        "th": "สายชาร์จอยู่ไหนเนี่ย เมื่อกี้ยังถืออยู่เลย"
       },
       {
         "en": "It looks like it's going to rain any minute now.",
@@ -9345,7 +9345,7 @@
     "reading_th": "เล็ฟ (ฝึ) (ถึ)",
     "phonetic": "/left/",
     "pos": "adjective",
-    "meaning_th": "ทางซ้ายมือ, ด้านซ้าย, กริยาช่องที่ 2 และ 3 ของคำกริยา leave",
+    "meaning_th": "ทางซ้ายมือ, ด้านซ้าย",
     "example": "My left shoe feels way tighter than the right one.",
     "example_th": "รองเท้าข้างซ้ายฉันรู้สึกคับกว่าข้างขวาเยอะเลย",
     "extra_examples": [
@@ -9465,7 +9465,7 @@
     "reading_th": "ลาย",
     "phonetic": "/laɪ/",
     "pos": "verb",
-    "meaning_th": "นอน, โกหก, หลอกหลวง",
+    "meaning_th": "นอน, โกหก, หลอกลวง",
     "example": "I just want to lie down on the sofa and watch TV.",
     "example_th": "ฉันแค่อยากเอนตัวนอนบนโซฟาแล้วดูทีวีเฉยๆ",
     "extra_examples": [
@@ -9485,7 +9485,7 @@
     "reading_th": "ลาย (ฝึ)",
     "phonetic": "/laɪf/",
     "pos": "noun",
-    "meaning_th": "ความมีชีวิตชีวา, ชีวประวัติ, สิ่งมีชีวิต",
+    "meaning_th": "ชีวิต, สิ่งมีชีวิต, ชีวประวัติ",
     "example": "Moving closer to the beach totally changed my daily life.",
     "example_th": "การย้ายมาอยู่ใกล้ทะเลเปลี่ยนชีวิตประจำวันฉันไปเลย",
     "extra_examples": [
@@ -9505,7 +9505,7 @@
     "reading_th": "ลาย (ถึ)",
     "phonetic": "/laɪt/",
     "pos": "adjective",
-    "meaning_th": "ง่าย, สว่าง, ไม่เคร่งเครียด",
+    "meaning_th": "เบา, สว่าง, อ่อน (สี)",
     "example": "Let's just grab a light lunch so we don't get sleepy.",
     "example_th": "กินมื้อเที่ยงแบบเบาๆ พอเถอะ จะได้ไม่ง่วงตอนบ่าย",
     "extra_examples": [
@@ -9625,7 +9625,7 @@
     "reading_th": "ลิ เถิ่ล",
     "phonetic": "/ˈlɪtl/",
     "pos": "adjective",
-    "meaning_th": "ใจแคบ, ไม่สำคัญ, อ่อนกว่า",
+    "meaning_th": "เล็ก, น้อย, อ่อนกว่า",
     "example": "My little brother just got his first part-time job.",
     "example_th": "น้องชายคนเล็กของฉันเพิ่งได้งานพาร์ทไทม์ครั้งแรก",
     "extra_examples": [
@@ -9685,7 +9685,7 @@
     "reading_th": "ลอง",
     "phonetic": "/lɔːŋ/",
     "pos": "adjective",
-    "meaning_th": "ยาวนาน (อดีต, ความทรงจำ), ปรารถนา, ยืดยาว (รายการต่างๆ)",
+    "meaning_th": "ยาว, ยาวนาน, ยืดยาว",
     "example": "Why does the security line always take so long here?",
     "example_th": "ทำไมแถวตรวจความปลอดภัยที่นี่ถึงรอนานตลอดเลยนะ",
     "extra_examples": [
@@ -9745,7 +9745,7 @@
     "reading_th": "ลอท (ถึ)",
     "phonetic": "/lɑːt/",
     "pos": "adverb",
-    "meaning_th": "บ่อยครั้ง, มาก (จำนวน, ปริมาณ, ระดับ), ที่ดิน",
+    "meaning_th": "มาก (จำนวน, ปริมาณ, ระดับ), บ่อยครั้ง",
     "example": "Thanks a lot for watering my plants while I was away!",
     "example_th": "ขอบคุณมากๆ เลยนะที่ช่วยรดน้ำต้นไม้ให้ตอนฉันไม่อยู่!",
     "extra_examples": [
@@ -9805,7 +9805,7 @@
     "reading_th": "เหมอะ ชี้น",
     "phonetic": "/məˈʃiːn/",
     "pos": "noun",
-    "meaning_th": "เครื่องจักร, ระบบการปฎิบัติงาน, คณะหรือกลุ่มที่ทำหน้าที่ควบคุมโดยตรง (โดยเฉพาะทางการเมือง)",
+    "meaning_th": "เครื่องจักร, ระบบการปฏิบัติงาน, คณะหรือกลุ่มที่ทำหน้าที่ควบคุมโดยตรง (โดยเฉพาะทางการเมือง)",
     "example": "I think the coffee machine in the break room is broken.",
     "example_th": "ฉันว่าเครื่องชงกาแฟในห้องพักพนักงานเสียแล้วล่ะ",
     "extra_examples": [
@@ -9945,7 +9945,7 @@
     "reading_th": "มา (ร) ช (ฉึ)",
     "phonetic": "/mɑːrtʃ/",
     "pos": "noun",
-    "meaning_th": "แนวเขตแดน, การเดินแถว, การเคลื่อนไปข้างหน้าอย่างสม่ำเสมอ",
+    "meaning_th": "มีนาคม, เดือนมีนาคม",
     "example": "It usually starts warming up nicely around late March.",
     "example_th": "ปกติอากาศมักจะเริ่มอุ่นขึ้นกำลังดีช่วงปลายเดือนมีนาคม",
     "extra_examples": [
@@ -10025,7 +10025,7 @@
     "reading_th": "เม",
     "phonetic": "/meɪ/",
     "pos": "noun",
-    "meaning_th": "พฤษภาคม, เดือนพฤษภาคม, อาจจะ (ใช้แสดงความเป็นไปได้)",
+    "meaning_th": "พฤษภาคม, เดือนพฤษภาคม",
     "example": "Let's plan our beach trip for the long weekend in May.",
     "example_th": "เรามาวางแผนไปทะเลช่วงวันหยุดยาวเดือนพฤษภาคมกันเถอะ",
     "extra_examples": [
@@ -10065,7 +10065,7 @@
     "reading_th": "มี",
     "phonetic": "/mi/",
     "pos": "pronoun",
-    "meaning_th": "ฉัน, คำย่อของ Myalgic Encephalomyelitis",
+    "meaning_th": "ฉัน (รูปกรรมของ I)",
     "example": "Can you pass me the chili flakes from the table?",
     "example_th": "ช่วยหยิบพริกป่นบนโต๊ะส่งให้ฉันหน่อยได้ไหม",
     "extra_examples": [
@@ -10165,7 +10165,7 @@
     "reading_th": "มีท (ถึ)",
     "phonetic": "/miːt/",
     "pos": "verb",
-    "meaning_th": "ชุมนุม, จัดการ, บรรจบกับ",
+    "meaning_th": "พบ, เจอ, ประชุม, บรรจบกับ",
     "example": "Let's meet outside the subway exit around six-thirty.",
     "example_th": "เจอกันตรงทางออกรถไฟใต้ดินประมาณหกโมงครึ่งนะ",
     "extra_examples": [
@@ -10365,7 +10365,7 @@
     "reading_th": "มิ เหนิท (ถึ)",
     "phonetic": "/ˈmɪnɪt/",
     "pos": "noun",
-    "meaning_th": "ระยะเวลาอันสั้น, นาที, ละเอียด",
+    "meaning_th": "นาที, ระยะเวลาอันสั้น",
     "example": "Hang on a minute, I forgot to grab my sunglasses!",
     "example_th": "รอแป๊บนึงนะ ฉันลืมหยิบแว่นกันแดด!",
     "extra_examples": [
@@ -10445,7 +10445,7 @@
     "reading_th": "ม้อ เด่อ (ร) น",
     "phonetic": "/ˈmɑːdərn/",
     "pos": "adjective",
-    "meaning_th": "สมัยใหม่, คนสมัยใหม่",
+    "meaning_th": "สมัยใหม่, ทันสมัย",
     "example": "I love how bright and modern this new coffee shop looks.",
     "example_th": "ฉันชอบมากเลยที่ร้านกาแฟใหม่นี้แต่งดูสว่างแล้วก็ทันสมัยดี",
     "extra_examples": [
@@ -11166,7 +11166,7 @@
     "phonetic": "/ˈnaɪnti/",
     "pos": "number",
     "meaning_th": "เก้าสิบ",
-    "example": "My grandma just celebrated her ninety-second birthday—no, ninety today!",
+    "example": "My grandma just celebrated her ninetieth birthday today!",
     "example_th": "คุณยายฉันเพิ่งฉลองวันเกิดครบเก้าสิบปีวันนี้เอง!",
     "extra_examples": [
       {
@@ -11705,7 +11705,7 @@
     "reading_th": "อ๊อน ลาย (หนึ)",
     "phonetic": "/ˌɑːnˈlaɪn/",
     "pos": "adjective",
-    "meaning_th": "ออนไลน์, ขณะเชื่อมต่อกับอินเตอร์เนต",
+    "meaning_th": "ออนไลน์, ขณะเชื่อมต่อกับอินเทอร์เน็ต",
     "example": "I'm taking an online Spanish class every Tuesday evening.",
     "example_th": "ฉันเรียนคลาสภาษาสเปนออนไลน์ทุกเย็นวันอังคารเลย",
     "extra_examples": [
@@ -11805,7 +11805,7 @@
     "reading_th": "โอ (ร)",
     "phonetic": "/ɔːr/",
     "pos": "conjunction",
-    "meaning_th": "หรือ, การกระทำ, ผู้ซึ่ง",
+    "meaning_th": "หรือ",
     "example": "Would you prefer hot tea or iced coffee this morning?",
     "example_th": "เช้านี้คุณอยากดื่มชาร้อนหรือกาแฟเย็นดีคะ",
     "extra_examples": [
@@ -12425,7 +12425,7 @@
     "reading_th": "โฟน",
     "phonetic": "/fəʊn/",
     "pos": "noun",
-    "meaning_th": "ูโทรศัพท์, เสียงพูด, โทรศัพท์",
+    "meaning_th": "โทรศัพท์, เสียงพูด",
     "example": "Hold on, my phone is ringing in the other room.",
     "example_th": "รอแป๊บนะ โทรศัพท์ฉันดังอยู่ในอีกห้องหนึ่ง",
     "extra_examples": [
@@ -12725,7 +12725,7 @@
     "reading_th": "พลีซ (สึ)",
     "phonetic": "/pliːz/",
     "pos": "exclamation",
-    "meaning_th": "ชอบ, ทำให้พอใจ, ให้ความพอใจ",
+    "meaning_th": "ได้โปรด, กรุณา",
     "example": "Could you pass me the remote control, please?",
     "example_th": "ช่วยส่งรีโมตให้หน่อยได้ไหมครับ",
     "extra_examples": [
@@ -12765,7 +12765,7 @@
     "reading_th": "เผอะ ลี้ส (สึ)",
     "phonetic": "/pəˈliːs/",
     "pos": "noun",
-    "meaning_th": "ี่ตำรวจ, ี่การดูแลรักษาความสงบเรียบร้อยของชุมชน, ควบคุม",
+    "meaning_th": "ตำรวจ, การดูแลรักษาความสงบเรียบร้อยของชุมชน",
     "example": "Someone called the police after hearing loud crashing noises outside.",
     "example_th": "มีคนโทรแจ้งตำรวจหลังจากได้ยินเสียงดังโครมครามข้างนอก",
     "extra_examples": [
@@ -13145,7 +13145,7 @@
     "reading_th": "โพร้ว แกรม",
     "phonetic": "/ˈprəʊɡræm/",
     "pos": "noun",
-    "meaning_th": "รายการ, แผนงาน, ชุดคำสั่งที่ใช้ควบคุมเครื่องอิเล็กทรอนิค",
+    "meaning_th": "รายการ, แผนงาน, ชุดคำสั่งที่ใช้ควบคุมเครื่องอิเล็กทรอนิกส์",
     "example": "There's a great cooking programme on TV right after the news.",
     "example_th": "เดี๋ยวหลังข่าวมีรายการทำอาหารสนุกๆ ทางทีวีด้วยนะ",
     "extra_examples": [
@@ -13225,7 +13225,7 @@
     "reading_th": "โคว้ (ร) เถ่อ (ร)",
     "phonetic": "/ˈkwɔːrtər/",
     "pos": "noun",
-    "meaning_th": "เขต, ที่อยู่, ค่ายทหาร",
+    "meaning_th": "หนึ่งในสี่, ไตรมาส, สิบห้านาที, เขต, ที่อยู่",
     "example": "It's already a quarter past nine, we'd better head out.",
     "example_th": "เก้าโมงสิบห้าแล้วนะ เรารีบออกเดินทางกันดีกว่า",
     "extra_examples": [
@@ -13265,7 +13265,7 @@
     "reading_th": "ควิค (ขึ)",
     "phonetic": "/kwɪk/",
     "pos": "adjective",
-    "meaning_th": "ฉลาด, รวดเร็ว, ีรีบร้อน",
+    "meaning_th": "รวดเร็ว, รีบร้อน, ฉลาด",
     "example": "Let's grab a quick bite to eat before the movie starts.",
     "example_th": "รีบหาอะไรรองท้องกันก่อนหนังจะเริ่มเถอะ",
     "extra_examples": [
@@ -13345,7 +13345,7 @@
     "reading_th": "เร้ ดี่ โยว",
     "phonetic": "/ˈreɪdiəʊ/",
     "pos": "noun",
-    "meaning_th": "วิทยุ, การสื่อสารทางวิทยุ, แท่ง",
+    "meaning_th": "วิทยุ, การสื่อสารทางวิทยุ",
     "example": "I usually listen to the radio during my morning drive.",
     "example_th": "ปกติฉันฟังวิทยุระหว่างขับรถตอนเช้า",
     "extra_examples": [
@@ -13445,7 +13445,7 @@
     "reading_th": "เร้ะ ดี่",
     "phonetic": "/ˈredi/",
     "pos": "adjective",
-    "meaning_th": "ฉลาด, ง่าย, รวดเร็ว",
+    "meaning_th": "พร้อม, เตรียมพร้อม, รวดเร็ว",
     "example": "Are you ready to head out, or do you need a minute?",
     "example_th": "พร้อมออกเดินทางหรือยัง หรือขอเวลาอีกแป๊บ",
     "extra_examples": [
@@ -13745,7 +13745,7 @@
     "reading_th": "ราย (ถึ)",
     "phonetic": "/raɪt/",
     "pos": "adjective",
-    "meaning_th": "เหมาะ, ถูกต้อง, เป็นธรรม",
+    "meaning_th": "ขวา, ถูกต้อง, เหมาะ, เป็นธรรม",
     "example": "Take the next right turn just past the gas station.",
     "example_th": "เลยปั๊มน้ำมันไปนิดเดียวก็เลี้ยวขวาแยกหน้าเลยนะ",
     "extra_examples": [
@@ -14525,7 +14525,7 @@
     "reading_th": "ซิ เหมอะ เหล่อ (ร)",
     "phonetic": "/ˈsɪmələr/",
     "pos": "adjective",
-    "meaning_th": "เหมือนกัน",
+    "meaning_th": "คล้ายกัน, คล้ายคลึง",
     "example": "Whoa, our new phones actually look super similar from behind!",
     "example_th": "เฮ้ย มือถือใหม่ของเรามองจากข้างหลังแล้วหน้าตาคล้ายกันมากเลย",
     "extra_examples": [
@@ -15205,7 +15205,7 @@
     "reading_th": "สึ เป็น (ดึ)",
     "phonetic": "/spend/",
     "pos": "verb",
-    "meaning_th": "ใช้เงิน, จ่ายเงิน, ใช ้(เวลา)",
+    "meaning_th": "ใช้เงิน, จ่ายเงิน, ใช้ (เวลา)",
     "example": "I'm trying not to spend so much money on takeout.",
     "example_th": "ฉันกำลังพยายามไม่ใช้เงินกับค่าสั่งอาหารมากเกินไปอยู่",
     "extra_examples": [
@@ -15245,7 +15245,7 @@
     "reading_th": "สึ พริง",
     "phonetic": "/sprɪŋ/",
     "pos": "noun",
-    "meaning_th": "สปริง, การกระโดด, แหล่งกำเนิด",
+    "meaning_th": "ฤดูใบไม้ผลิ, สปริง, การกระโดด, แหล่งกำเนิด",
     "example": "The weather in Tokyo during spring is just unbeatable.",
     "example_th": "อากาศที่โตเกียวช่วงฤดูใบไม้ผลินี่ดีจนหาที่เปรียบไม่ได้เลย",
     "extra_examples": [
@@ -15634,7 +15634,7 @@
         "th": "อย่าออกไปนั่งตากแดดจ้าแบบไม่ทาครีมกันแดดนะ"
       },
       {
-        "en": "The sun finally came out right after lunch cleared up.",
+        "en": "The sun finally came out right after the sky cleared up after lunch.",
         "th": "พอหลังเที่ยงฟ้าเปิด แดดก็ออกสักที"
       }
     ]
@@ -15845,7 +15845,7 @@
     "reading_th": "ทอล",
     "phonetic": "/tɔːl/",
     "pos": "adjective",
-    "meaning_th": "ขี้คุย, มากเกินไป, เหลือเชื่อ",
+    "meaning_th": "สูง, ทรงสูง",
     "example": "Wow, your nephew grew so tall since I last saw him!",
     "example_th": "โห หลานชายเธอตัวสูงขึ้นเยอะมากเลยตั้งแต่เจอกันครั้งก่อน",
     "extra_examples": [
@@ -16225,7 +16225,7 @@
     "reading_th": "เฎอะ",
     "phonetic": "/ðə/",
     "pos": "definite article",
-    "meaning_th": "พระเจ้า, คำนำหน้านามชี้เฉพาะ",
+    "meaning_th": "คำนำหน้านามชี้เฉพาะ",
     "example": "Did you lock the front door before we got into the car?",
     "example_th": "เธอได้ล็อกประตูหน้าบ้านหรือยังก่อนที่เราจะขึ้นรถ",
     "extra_examples": [
@@ -16625,7 +16625,7 @@
     "reading_th": "ท้าย เหย่อ (ร) ด (ดึ)",
     "phonetic": "/ˈtaɪərd/",
     "pos": "adjective",
-    "meaning_th": "น่าเบื่อ, เหน็ดเหนื่อย",
+    "meaning_th": "เหน็ดเหนื่อย, เหนื่อยล้า, เบื่อหน่าย",
     "example": "I'm way too tired to cook tonight—let's just order takeout instead.",
     "example_th": "คืนนี้ฉันเหนื่อยเกินกว่าจะทำกับข้าวแล้ว สั่งอาหารมากินแทนเถอะ",
     "extra_examples": [
@@ -16665,7 +16665,7 @@
     "reading_th": "ทู",
     "phonetic": "/tə/",
     "pos": "infinitive marker",
-    "meaning_th": "ไปถึง",
+    "meaning_th": "ที่จะ, เพื่อ (คำนำหน้ากริยาไม่ผันรูป)",
     "example": "Remember to grab your phone charger before we check out of the hotel.",
     "example_th": "อย่าลืมหยิบสายชาร์จมือถือด้วยนะก่อนเราจะเช็กเอาต์ออกจากโรงแรม",
     "extra_examples": [
@@ -16965,7 +16965,7 @@
     "reading_th": "ทรี",
     "phonetic": "/triː/",
     "pos": "noun",
-    "meaning_th": "ต้นไม้, แผนผังรูปต้นไม้, ไล่ขึ้นต้นไม้",
+    "meaning_th": "ต้นไม้, แผนผังรูปต้นไม้",
     "example": "Let's sit under that big tree in the park so we stay out of the sun.",
     "example_th": "ไปนั่งใต้ต้นไม้ใหญ่ต้นนั้นในสวนกันเถอะ จะได้หลบแดด",
     "extra_examples": [
@@ -17385,7 +17385,7 @@
     "reading_th": "อัส (สึ)",
     "phonetic": "/əs/",
     "pos": "pronoun",
-    "meaning_th": "เรา, ประเทศสหรัฐอเมริกา (ตัวย่อของ  United States of America) )",
+    "meaning_th": "พวกเรา, เรา (รูปกรรมของ we)",
     "example": "Why don't you come with us to the night market after dinner?",
     "example_th": "หลังกินข้าวเย็นทำไมไม่ไปเดินตลาดกลางคืนกับพวกเราด้วยล่ะ",
     "extra_examples": [
@@ -17545,7 +17545,7 @@
     "reading_th": "ฟิ เหลิจ (จึ)",
     "phonetic": "/ˈvɪlɪdʒ/",
     "pos": "noun",
-    "meaning_th": "หมู่บ้าน, ไร้ประโยชน์",
+    "meaning_th": "หมู่บ้าน",
     "example": "My grandparents still live in a quiet little village near the river.",
     "example_th": "คุณปู่คุณย่าฉันยังอยู่ที่หมู่บ้านเล็กๆ เงียบสงบริมแม่น้ำอยู่เลย",
     "extra_examples": [
@@ -17885,7 +17885,7 @@
     "reading_th": "เว้บ (บึ) ซาย (ถึ)",
     "phonetic": "/ˈwebsaɪt/",
     "pos": "noun",
-    "meaning_th": "ที่อยู่ของเว็บบนระบบค้นหาและเข้าถึงข้อมูลบนอินเตอร์เนต",
+    "meaning_th": "เว็บไซต์, ที่อยู่ของเว็บบนอินเทอร์เน็ต",
     "example": "Send me the link to that website where you bought those cool mugs.",
     "example_th": "ส่งลิงก์เว็บไซต์ที่เธอซื้อแก้วสวยๆ พวกนั้นมาให้หน่อยสิ",
     "extra_examples": [
@@ -18067,7 +18067,7 @@
     "pos": "adverb",
     "meaning_th": "ที่ไหน, ในที่ซึ่ง, สถานที่ (ที่ไม่รู้จัก)",
     "example": "Where did you put the spare house keys? I can't find them anywhere.",
-    "example_th": "เธอกุญแจบ้านสำรองไปไว้ไหนอะ ฉันหาไม่เจอเลย",
+    "example_th": "เธอเอากุญแจบ้านสำรองไปไว้ไหนอะ ฉันหาไม่เจอเลย",
     "extra_examples": [
       {
         "en": "Do you know where we can grab a quick coffee near the station?",
@@ -18105,7 +18105,7 @@
     "reading_th": "วาย (ถึ)",
     "phonetic": "/waɪt/",
     "pos": "adjective",
-    "meaning_th": "เกือบไม่มีสี, ีขาว, (ไวน์) ซึ่งทำจากองุ่นขาว",
+    "meaning_th": "สีขาว, เกือบไม่มีสี, (ไวน์) ซึ่งทำจากองุ่นขาว",
     "example": "I never wear white shirts when I'm eating noodles because I always splash.",
     "example_th": "ฉันไม่เคยใส่เสื้อเชิ้ตสีขาวเวลากินก๋วยเตี๋ยวเลย เพราะชอบทำน้ำกระเด็นใส่ตลอด",
     "extra_examples": [
@@ -18125,7 +18125,7 @@
     "reading_th": "ฮู",
     "phonetic": "/huː/",
     "pos": "pronoun",
-    "meaning_th": "บุคคลซึ่ง, ใคร, องค์การอนามัยโลก (คำย่อ World Health Organization)",
+    "meaning_th": "ใคร, บุคคลซึ่ง",
     "example": "Who left the milk out on the kitchen counter all morning?",
     "example_th": "ใครวางนมทิ้งไว้บนเคาน์เตอร์ครัวตั้งแต่เช้าเนี่ย",
     "extra_examples": [
@@ -18285,7 +18285,7 @@
     "reading_th": "วิฎ (ฎึ)",
     "phonetic": "/wɪð/",
     "pos": "preposition",
-    "meaning_th": "กับ, ต้าน, กิ่งไม้ที่เหนียวที่สามารถนำมาผูก มัด หรือพันได้",
+    "meaning_th": "กับ, ด้วย, พร้อมกับ",
     "example": "Are you coming with us to the night market, or heading straight home?",
     "example_th": "จะไปเดินตลาดกลางคืนกับพวกเราไหม หรือจะตรงกลับบ้านเลย",
     "extra_examples": [
@@ -18445,7 +18445,7 @@
     "reading_th": "วุด (ดึ)",
     "phonetic": "/wʊd/",
     "pos": "modal verb",
-    "meaning_th": "กิริยาช่องที่ 2 และ 3 ของ will, คำกริยาที่ใช้สำหรับการขอร้องอย่างสุภาพ",
+    "meaning_th": "กริยาช่องที่ 2 ของ will, คำกริยาที่ใช้สำหรับการขอร้องอย่างสุภาพ",
     "example": "Would you mind turning the air conditioner up a degree or two?",
     "example_th": "รบกวนปรับแอร์ให้เย็นน้อยลงสักหนึ่งหรือสององศาได้ไหมครับ",
     "extra_examples": [
@@ -18565,7 +18565,7 @@
     "reading_th": "เยีย (ร)",
     "phonetic": "/jɪr/",
     "pos": "noun",
-    "meaning_th": "อายุ, ระยะเวลาหนึ่งปี, เวลาที่โลกหมุนรอบดวงอาทิตย์ 365.5 วัน",
+    "meaning_th": "ปี, อายุ, ระยะเวลาหนึ่งปี (ประมาณ 365.25 วัน)",
     "example": "I can't believe this year is already halfway over—time flies!",
     "example_th": "ไม่อยากเชื่อเลยว่าปีนี้ผ่านไปครึ่งปีแล้ว เวลาเดินไวชะมัด!",
     "extra_examples": [
@@ -19205,7 +19205,7 @@
     "reading_th": "อ่อล เท้อ (ร) เหนอะ ถิฟ (ฝึ)",
     "phonetic": "/ɔːlˈtɜːrnətɪv/",
     "pos": "noun",
-    "meaning_th": "ทางเลือก, โอกาสในการเลือก, อย่างเดียว",
+    "meaning_th": "ทางเลือก, โอกาสในการเลือก",
     "example": "Since the highway is flooded, taking the train is our best alternative right now.",
     "example_th": "ในเมื่อทางด่วนน้ำท่วม การนั่งรถไฟก็เป็นทางเลือกที่ดีที่สุดของตอนนี้แล้ว",
     "extra_examples": [
@@ -19325,7 +19325,7 @@
     "reading_th": "เอ๊ะ หนี่ เบอะ ดี่",
     "phonetic": "/ˈenibɑːdi/",
     "pos": "pronoun",
-    "meaning_th": "แต่ละคน, บุคคลที่มีชื่อเสียง",
+    "meaning_th": "ใครก็ได้, ใครสักคน, คนใดคนหนึ่ง",
     "example": "Does anybody want the last slice of garlic bread before I clear the table?",
     "example_th": "มีใครเอาขนมปังกระเทียมชิ้นสุดท้ายไหม ก่อนที่ฉันจะเก็บโต๊ะ",
     "extra_examples": [
@@ -19345,7 +19345,7 @@
     "reading_th": "เอ๊ะ หนี่ เว",
     "phonetic": "/ˈeniweɪ/",
     "pos": "adverb",
-    "meaning_th": "นอกจากนั้น",
+    "meaning_th": "อย่างไรก็ตาม, ยังไงก็ตาม, อยู่ดี",
     "example": "The movie got mixed reviews, though we decided to watch it anyway.",
     "example_th": "หนังได้รีวิวปนๆ กัน แต่พวกเราก็ตัดสินใจดูอยู่ดี",
     "extra_examples": [
@@ -19365,7 +19365,7 @@
     "reading_th": "เอ๊ะ หนี่ แว (ร)",
     "phonetic": "/ˈeniwer/",
     "pos": "adverb",
-    "meaning_th": "ทุกแห่ง",
+    "meaning_th": "ที่ไหนก็ได้, ที่ใดก็ตาม, สักที่",
     "example": "I've looked everywhere for my earbuds and can't find them anywhere!",
     "example_th": "ฉันหาหูฟังทั่วบ้านแล้วแต่หาไม่เจอเลยสักที่!",
     "extra_examples": [
@@ -20045,7 +20045,7 @@
     "reading_th": "บิ เฮ้ฟ (ฝึ)",
     "phonetic": "/bɪˈheɪv/",
     "pos": "verb",
-    "meaning_th": "ประพฤติตัว, หยุดทำโง่ ๆ",
+    "meaning_th": "ประพฤติตัว, ทำตัวดีๆ",
     "example": "Please tell the kids to behave while we're at the restaurant.",
     "example_th": "ช่วยบอกเด็กๆ ให้ทำตัวดีๆ ตอนเราอยู่ที่ร้านอาหารหน่อยนะ",
     "extra_examples": [
@@ -20485,7 +20485,7 @@
     "reading_th": "บริจ (จึ)",
     "phonetic": "/brɪdʒ/",
     "pos": "noun",
-    "meaning_th": "ดั้งจมูก, ตัวเชื่อม, หอบังคับการเรือ",
+    "meaning_th": "สะพาน, ดั้งจมูก, ตัวเชื่อม",
     "example": "Take the highway over the bridge to avoid downtown traffic.",
     "example_th": "ขึ้นทางด่วนข้ามสะพานไปเลย จะได้เลี่ยงรถติดในเมือง",
     "extra_examples": [
@@ -21745,7 +21745,7 @@
     "reading_th": "ค้อน เถอะ เหนิ่น (ถึ)",
     "phonetic": "/ˈkɑːntɪnənt/",
     "pos": "noun",
-    "meaning_th": "ทวีป, ที่สามารถกลั้น (ปัสสาวะหรืออุจจาระ)",
+    "meaning_th": "ทวีป",
     "example": "Australia is both a country and its own continent.",
     "example_th": "ออสเตรเลียเป็นทั้งประเทศและเป็นทวีปของตัวเองเลย",
     "extra_examples": [
@@ -22025,7 +22025,7 @@
     "reading_th": "คริ เหมอะ เหนิ่ล",
     "phonetic": "/ˈkrɪmɪnl/",
     "pos": "noun",
-    "meaning_th": "ซึ่งทำผิด, เกี่ยวกับอาชญากรรม, ที่น่าเสียใจ",
+    "meaning_th": "อาชญากร, คนร้าย, ผู้กระทำผิด",
     "example": "Police finally caught the criminal who broke into three stores.",
     "example_th": "ตำรวจจับคนร้ายที่งัดร้านค้าสามแห่งได้สักที",
     "extra_examples": [
@@ -22325,7 +22325,7 @@
     "reading_th": "ดีพ (ผึ)",
     "phonetic": "/diːp/",
     "pos": "adjective",
-    "meaning_th": "มาก, ซึ่งมีใจจดจ่อ, หนา",
+    "meaning_th": "ลึก, มาก, ซึ่งมีใจจดจ่อ",
     "example": "Take a deep breath and tell me what just happened.",
     "example_th": "หายใจเข้าลึกๆ แล้วเล่าให้ฟังหน่อยว่าเกิดอะไรขึ้น",
     "extra_examples": [
@@ -22505,7 +22505,7 @@
     "reading_th": "ดิ เท้ค (ขึ) ถิฟ (ฝึ)",
     "phonetic": "/dɪˈtektɪv/",
     "pos": "noun",
-    "meaning_th": "นับสืบ",
+    "meaning_th": "นักสืบ",
     "example": "Have you started watching that new detective series on Netflix?",
     "example_th": "เธอเริ่มดูซีรีส์นักสืบเรื่องใหม่ใน Netflix หรือยัง",
     "extra_examples": [
@@ -23105,7 +23105,7 @@
     "reading_th": "อี๊ เฎ่อ (ร)",
     "phonetic": "/ˈiːðər/",
     "pos": "adverb",
-    "meaning_th": "เช่นกัน, ถ้าไม่...ก็..., อย่างใดอย่างหนึ่งในจำนวนสอง",
+    "meaning_th": "เช่นกัน, เหมือนกัน (ใช้ในประโยคปฏิเสธ)",
     "example": "I haven't heard back from the landlord yet either.",
     "example_th": "ฉันก็ยังไม่ได้ยินข่าวตอบกลับจากเจ้าของบ้านเช่าเหมือนกัน",
     "extra_examples": [
@@ -23366,7 +23366,7 @@
     "phonetic": "/ɪˈnɔːrməs/",
     "pos": "adjective",
     "meaning_th": "ที่ใหญ่มหึมา, ที่ชั่วร้าย (ภาษาโบราณ)",
-    "example": "Whoa, that portion of fries is enormous enough for four people!",
+    "example": "Whoa, that portion of fries is enormous—easily enough for four people!",
     "example_th": "โห เฟรนช์ฟรายส์จานนี้ใหญ่มหึมามาก กินได้ตั้งสี่คนเลยนะเนี่ย!",
     "extra_examples": [
       {
@@ -23395,7 +23395,7 @@
       },
       {
         "en": "Are you going to enter the chili cook-off this weekend?",
-        "th": "สุดสัปดาห์นี้เธอจะลงแข่งทำพริกแกงไหม"
+        "th": "สุดสัปดาห์นี้เธอจะลงแข่งทำสตูว์พริก (ชิลี) ไหม"
       }
     ]
   },
@@ -23865,7 +23865,7 @@
     "reading_th": "เฟล",
     "phonetic": "/feɪl/",
     "pos": "verb",
-    "meaning_th": "ล้มเหลว, ้สอบไม่ผ่าน, ้ผิดหวัง",
+    "meaning_th": "ล้มเหลว, สอบไม่ผ่าน, ผิดหวัง",
     "example": "Don't worry if your first pancake fails, just flip the next one.",
     "example_th": "ไม่ต้องซีเรียสถ้าแพนเค้กแผ่นแรกพัง แค่พลิกแผ่นต่อไปให้ดีก็พอ",
     "extra_examples": [
@@ -24585,7 +24585,7 @@
     "reading_th": "แกส (สึ)",
     "phonetic": "/ɡæs/",
     "pos": "noun",
-    "meaning_th": "ก๊าซ, เติมแก๊ซ, ฆ่าด้วยแก๊ส",
+    "meaning_th": "ก๊าซ, แก๊ส, น้ำมันเบนซิน",
     "example": "We need to stop for gas before getting on the highway.",
     "example_th": "เราต้องแวะเติมน้ำมันก่อนขึ้นทางด่วนนะ",
     "extra_examples": [
@@ -24831,7 +24831,7 @@
     "extra_examples": [
       {
         "en": "Make sure the guest room is clean before they arrive.",
-        "th": "เช็กให้แน่ใจว่าห้องรับแขกสะอาดเรียบร้อยก่อนพวกเขามาถึงนะ"
+        "th": "เช็กให้แน่ใจว่าห้องพักแขกสะอาดเรียบร้อยก่อนพวกเขามาถึงนะ"
       },
       {
         "en": "You're our guest tonight, so put your wallet away!",
@@ -26885,7 +26885,7 @@
     "reading_th": "เมล",
     "phonetic": "/meɪl/",
     "pos": "adjective",
-    "meaning_th": "ซึ่งเป็นของผู้ชาย, ป่วย, ผู้ชาย",
+    "meaning_th": "เพศชาย, ตัวผู้, ซึ่งเป็นของผู้ชาย",
     "example": "Most of the nurses on that floor were male.",
     "example_th": "พยาบาลส่วนใหญ่ที่ประจำชั้นนั้นเป็นบุรุษพยาบาลผู้ชาย",
     "extra_examples": [
@@ -27205,7 +27205,7 @@
     "reading_th": "มาย (ถึ)",
     "phonetic": "/maɪt/",
     "pos": "modal verb",
-    "meaning_th": "กริยาช่วยช่องที่ 2 ของ may, ความแข็งแรง, อำนาจ",
+    "meaning_th": "อาจจะ, กริยาช่วยช่องที่ 2 ของ may",
     "example": "Take an umbrella, it might rain later this evening.",
     "example_th": "พกร่มไปด้วยนะ เย็นนี้อาจจะมีฝนตกก็ได้",
     "extra_examples": [
@@ -27245,7 +27245,7 @@
     "reading_th": "มาย (หนึ)",
     "phonetic": "/maɪn/",
     "pos": "pronoun",
-    "meaning_th": "ของฉัน, ระเบิด, เหมืองแร่",
+    "meaning_th": "ของฉัน",
     "example": "Hey, that blue umbrella by the door is mine!",
     "example_th": "เฮ้ ร่มสีฟ้าตรงประตูอันนั้นของฉันนะ!",
     "extra_examples": [
@@ -27975,7 +27975,7 @@
       },
       {
         "en": "Staying late wasn't really an option for me tonight.",
-        "th": "คืนนี้ฉันอยู่ดึกต่อไม่ไหวจริงๆ ไม่มีทางเลือกอื่นเลย"
+        "th": "คืนนี้การอยู่ดึกต่อไม่ใช่ทางเลือกสำหรับฉันเลยจริงๆ"
       }
     ]
   },
@@ -28005,7 +28005,7 @@
     "reading_th": "โอ (ร) เกอะ เหนอะ เซ้ เฉิ่น",
     "phonetic": "/ˌɔːrɡənəˈzeɪʃn/",
     "pos": "noun",
-    "meaning_th": "องค์กร, องค์ประกอบ, การจัดการอย่างเป็นระบบ",
+    "meaning_th": "องค์กร, การจัดตั้ง, การจัดการอย่างเป็นระบบ",
     "example": "She works for a nonprofit organization that helps local families.",
     "example_th": "เธอทำงานให้องค์กรไม่แสวงหากำไรที่ช่วยเหลือครอบครัวในท้องถิ่น",
     "extra_examples": [
@@ -28045,7 +28045,7 @@
     "reading_th": "เอ่อ (ร) ริ เจอะ เหนิ่ล",
     "phonetic": "/əˈrɪdʒənl/",
     "pos": "adjective",
-    "meaning_th": "ใหม่, ซึ่งเป็นแบบฉบับ, ที่สร้างสรรค์",
+    "meaning_th": "ดั้งเดิม, ต้นฉบับ, ซึ่งเป็นแบบฉบับ, ที่สร้างสรรค์",
     "example": "I think we should stick to our original plan for the weekend.",
     "example_th": "ฉันว่าเราทำตามแผนเดิมสำหรับสุดสัปดาห์นี้ดีกว่านะ",
     "extra_examples": [
@@ -28265,7 +28265,7 @@
     "reading_th": "แพส (สึ)",
     "phonetic": "/pæs/",
     "pos": "verb",
-    "meaning_th": "พูด, ตาย, สอบผ่าน",
+    "meaning_th": "ผ่าน, ส่งให้, สอบผ่าน",
     "example": "Could you please pass me the salt at the end of the table?",
     "example_th": "ช่วยส่งขวดเกลือตรงปลายโต๊ะให้หน่อยได้ไหม",
     "extra_examples": [
@@ -28605,7 +28605,7 @@
     "reading_th": "แพล้ เหนิท (ถึ)",
     "phonetic": "/ˈplænɪt/",
     "pos": "noun",
-    "meaning_th": "โลก",
+    "meaning_th": "ดาวเคราะห์",
     "example": "We all need to do our part to protect the planet.",
     "example_th": "พวกเราทุกคนต้องช่วยกันคนละไม้คนละมือเพื่อปกป้องโลกใบนี้",
     "extra_examples": [
@@ -28765,7 +28765,7 @@
     "reading_th": "พอพ (ผึ)",
     "phonetic": "/pɑːp/",
     "pos": "adjective",
-    "meaning_th": "ที่เป็นที่นิยม, ทำเสียงดังป๊อบ, ทำให้เกิดเสียงดังป๊อบ",
+    "meaning_th": "ที่เป็นที่นิยม, (เพลง) ป๊อป",
     "example": "That catchy pop song has been stuck in my head all day.",
     "example_th": "เพลงป๊อปติดหูเพลงนั้นวนอยู่ในหัวฉันทั้งวันเลย",
     "extra_examples": [
@@ -28851,7 +28851,7 @@
     "extra_examples": [
       {
         "en": "Is working remotely next month even a possibility for you?",
-        "th": "การwork from home เดือนหน้าพอจะเป็นไปได้สำหรับคุณไหม"
+        "th": "การ work from home เดือนหน้าพอจะเป็นไปได้สำหรับคุณไหม"
       },
       {
         "en": "I hadn't thought about that possibility until you mentioned it.",
@@ -28965,7 +28965,7 @@
     "reading_th": "พริน (ถึ)",
     "phonetic": "/prɪnt/",
     "pos": "verb",
-    "meaning_th": "พิมพ์, ประทับใจ, เขียนด้วยตัวพิมพ์",
+    "meaning_th": "พิมพ์, ตีพิมพ์, เขียนด้วยตัวพิมพ์",
     "example": "Can I print my boarding pass at the hotel front desk?",
     "example_th": "ฉันขอพิมพ์บอร์ดดิ้งพาสที่เคาน์เตอร์หน้าของโรงแรมได้ไหมคะ",
     "extra_examples": [
@@ -29045,7 +29045,7 @@
     "reading_th": "พร้อ เซ็ส (สึ)",
     "phonetic": "/ˈprɑːses/",
     "pos": "noun",
-    "meaning_th": "แนวทางปฏิบัติ, การพัฒนาต่อเนื่อง, ดำเนินการ",
+    "meaning_th": "กระบวนการ, ขั้นตอน, แนวทางปฏิบัติ",
     "example": "Applying for a visa can be a really slow process.",
     "example_th": "การยื่นขอวีซ่าอาจเป็นขั้นตอนที่ใช้เวลานานมากเลยทีเดียว",
     "extra_examples": [
@@ -29065,7 +29065,7 @@
     "reading_th": "โพร้ว ดู่ส (สึ)",
     "phonetic": "/prəˈduːs/",
     "pos": "verb",
-    "meaning_th": "สร้าง, สร้างขึ้น, ผลิตผล",
+    "meaning_th": "ผลิต, สร้าง, สร้างขึ้น",
     "example": "That small family farm can produce some amazing cheese.",
     "example_th": "ฟาร์มเล็กๆ ของครอบครัวนั้นผลิตชีสอร่อยๆ ออกมาได้เพียบเลย",
     "extra_examples": [
@@ -29145,7 +29145,7 @@
     "reading_th": "โพร้ว แกรม",
     "phonetic": "/ˈprəʊɡræm/",
     "pos": "noun",
-    "meaning_th": "รายการ, แผนงาน, ชุดคำสั่งที่ใช้ควบคุมเครื่องอิเล็กทรอนิค",
+    "meaning_th": "รายการ, แผนงาน, ชุดคำสั่งที่ใช้ควบคุมเครื่องอิเล็กทรอนิกส์",
     "example": "What's that new cooking program everyone is talking about?",
     "example_th": "รายการทำอาหารรายการใหม่ที่ทุกคนกำลังพูดถึงกันคือรายการอะไรเหรอ",
     "extra_examples": [
@@ -29565,7 +29565,7 @@
     "reading_th": "รีช (ฉึ)",
     "phonetic": "/riːtʃ/",
     "pos": "verb",
-    "meaning_th": "ครอบงำ, เอื้อม, บรรลุผลสำเร็จ",
+    "meaning_th": "ไปถึง, เอื้อม, บรรลุผลสำเร็จ",
     "example": "I'm too short to reach the cereal box on the top shelf.",
     "example_th": "ฉันตัวเตี้ยเกินกว่าจะเอื้อมถึงกล่องซีเรียลบนชั้นบนสุด",
     "extra_examples": [
@@ -29765,7 +29765,7 @@
     "reading_th": "เร้ะ เข่อ (ร) ด (ดึ)",
     "phonetic": "/ˈrekərd/",
     "pos": "noun",
-    "meaning_th": "บันทึก, เครื่องเล่นจานเสียง, เอกสาร",
+    "meaning_th": "บันทึก, สถิติ, แผ่นเสียง, เอกสาร",
     "example": "She just broke the school record for the hundred-meter dash!",
     "example_th": "เธอเพิ่งทำลายสถิติโรงเรียนในการวิ่งร้อยเมตรไปเลยนะ!",
     "extra_examples": [
@@ -29865,7 +29865,7 @@
     "reading_th": "เร้ฟ (ฝึ) ยูซ (สึ)",
     "phonetic": "/rɪˈfjuːz/",
     "pos": "verb",
-    "meaning_th": "ปฏิเสธ, ขยะ",
+    "meaning_th": "ปฏิเสธ, ไม่ยอมรับ",
     "example": "I couldn't refuse when she offered me a slice of homemade pie.",
     "example_th": "พอเธอหยิบพายทำเองมาให้ ฉันก็ปฏิเสธไม่ลงเลยจริงๆ",
     "extra_examples": [
@@ -29915,7 +29915,7 @@
       },
       {
         "en": "Just give me a regular coffee with a splash of cream, thanks.",
-        "th": "ขอกาแฟธรรมดาเติมนิดหน่อยก็พอครับ ขอบคุณมาก"
+        "th": "ขอกาแฟธรรมดาเติมครีมนิดหน่อยก็พอครับ ขอบคุณมาก"
       }
     ]
   },
@@ -29925,7 +29925,7 @@
     "reading_th": "หรี่ เล้ เฉิ่น ชิพ (ผึ)",
     "phonetic": "/rɪˈleɪʃnʃɪp/",
     "pos": "noun",
-    "meaning_th": "ความสัมพันธ์, ความเป็นญาติกัน, ความสัมพันธ์ฉันท์ชู้สาว",
+    "meaning_th": "ความสัมพันธ์, ความเป็นญาติกัน, ความสัมพันธ์ฉันชู้สาว",
     "example": "Good communication is the key to any healthy relationship.",
     "example_th": "การสื่อสารที่ดีคือกุญแจสำคัญของความสัมพันธ์ที่ราบรื่นทุกรูปแบบ",
     "extra_examples": [
@@ -30425,7 +30425,7 @@
     "reading_th": "เซฟ (ฝึ)",
     "phonetic": "/seɪf/",
     "pos": "adjective",
-    "meaning_th": "ปลอดภัย, ตู้นิรภัย, ดี!",
+    "meaning_th": "ปลอดภัย",
     "example": "Text me when you get home so I know you're safe.",
     "example_th": "ถึงบ้านแล้วส่งข้อความมาบอกด้วยนะ จะได้รู้ว่าปลอดภัยดี",
     "extra_examples": [
@@ -30825,7 +30825,7 @@
     "reading_th": "เซ้ะ เผ่อ (ร) หริท (ถึ)",
     "phonetic": "/ˈseprət/",
     "pos": "adjective",
-    "meaning_th": "เด่นชัด, ซึ่งแบ่งออก, ีซึ่งเป็นอิสระ",
+    "meaning_th": "เด่นชัด, ซึ่งแบ่งออก, ซึ่งเป็นอิสระ",
     "example": "Could we please get separate checks for our food and drinks?",
     "example_th": "รบกวนแยกบิลค่าอาหารกับเครื่องดื่มให้หน่อยได้ไหมคะ",
     "extra_examples": [
@@ -30905,7 +30905,7 @@
     "reading_th": "เซ้อ (ร) เฝิส (สึ)",
     "phonetic": "/ˈsɜːrvɪs/",
     "pos": "noun",
-    "meaning_th": "การรับใช้, การส่งลูก, การบำรุงรักษาเครื่องจักรหรือเครื่องยนตร์",
+    "meaning_th": "การบริการ, การรับใช้, การบำรุงรักษาเครื่องจักรหรือเครื่องยนต์",
     "example": "The food was decent, and the customer service was super friendly.",
     "example_th": "อาหารก็โอเคเลยนะ แถมการบริการลูกค้ายังเป็นกันเองสุดๆ ด้วย",
     "extra_examples": [
@@ -31025,7 +31025,7 @@
     "reading_th": "ชิพ (ผึ)",
     "phonetic": "/ʃɪp/",
     "pos": "noun",
-    "meaning_th": "เรือ, เครื่องบิน, ภาวะ",
+    "meaning_th": "เรือ, เรือเดินสมุทร",
     "example": "Look at that massive cruise ship docked out in the harbor!",
     "example_th": "ดูเรือสำราญลำใหญ่ยักษ์ที่จอดเทียบท่าอยู่ในอ่าวนั่นสิ!",
     "extra_examples": [
@@ -31285,7 +31285,7 @@
     "reading_th": "สึ กี",
     "phonetic": "/skiː/",
     "pos": "adjective",
-    "meaning_th": "กระดานสกี, เคลื่อนไปด้วยสกี",
+    "meaning_th": "เกี่ยวกับสกี, สำหรับเล่นสกี",
     "example": "We're planning a family ski trip to Japan next January.",
     "example_th": "เรากำลังวางแผนไปทริปเล่นสกีกับครอบครัวที่ญี่ปุ่นเดือนมกราคมหน้า",
     "extra_examples": [
@@ -33031,7 +33031,7 @@
     "extra_examples": [
       {
         "en": "They wore traditional outfits for the wedding ceremony.",
-        "th": "พวกเขาใส่ชุดไทยแบบดั้งเดิมเข้าพิธีแต่งงานด้วย"
+        "th": "พวกเขาใส่ชุดแบบดั้งเดิมเข้าพิธีแต่งงานด้วย"
       },
       {
         "en": "My grandma still cooks everything the traditional way.",
@@ -33085,7 +33085,7 @@
     "reading_th": "แทร้น (สึ) โป่ (ร) ท (ถึ)",
     "phonetic": "/ˈtrænspɔːrt/",
     "pos": "noun",
-    "meaning_th": "ความปิติยินดี, พาหนะ, การขนส่ง",
+    "meaning_th": "การขนส่ง, พาหนะ, ความปีติยินดี",
     "example": "Public transport is way cheaper than taking a taxi.",
     "example_th": "ขนส่งสาธารณะถูกกว่านั่งแท็กซี่ตั้งเยอะ",
     "extra_examples": [
@@ -33325,7 +33325,7 @@
     "reading_th": "หยู่ น้าย ถิด (ดึ)",
     "phonetic": "/juˈnaɪtɪd/",
     "pos": "adjective",
-    "meaning_th": "ี่รวมกัน, ซึ่งพร้อมเพรียงกัน, ซึ่งร่วมมือกัน",
+    "meaning_th": "ที่รวมกัน, ซึ่งพร้อมเพรียงกัน, ซึ่งร่วมมือกัน",
     "example": "The neighbors are all united on keeping the street safe.",
     "example_th": "เพื่อนบ้านทุกคนร่วมมือร่วมใจกันดูแลให้ซอยนี้ปลอดภัย",
     "extra_examples": [
@@ -33365,7 +33365,7 @@
     "reading_th": "ยูสท-ทะ",
     "phonetic": "/ˈjuːst tə/",
     "pos": "modal verb",
-    "meaning_th": "คุ้นเคยกับ",
+    "meaning_th": "เคย (ทำเป็นประจำในอดีต)",
     "example": "I used to live in a tiny apartment near the river.",
     "example_th": "เมื่อก่อนฉันเคยอยู่ห้องเล็กๆ แถวริมแม่น้ำ",
     "extra_examples": [
@@ -33705,7 +33705,7 @@
     "reading_th": "เว็ท (ถึ)",
     "phonetic": "/wet/",
     "pos": "adjective",
-    "meaning_th": "เปียก, ซึ่งยังไม่แห้งดี, ้เปียก",
+    "meaning_th": "เปียก, ซึ่งยังไม่แห้งดี",
     "example": "Be careful, the bench still has wet paint on it!",
     "example_th": "ระวังนะ ม้านั่งตัวนั้นสียังไม่แห้งดีเลย!",
     "extra_examples": [
@@ -34025,7 +34025,7 @@
     "reading_th": "เวอ (ร) ส (สึ) (ถึ)",
     "phonetic": "/wɜːrst/",
     "pos": "adjective",
-    "meaning_th": "เลวที่สุด (เป็นรูปขั้นสูงสุดของ bad, badly และ ill), สิ่งที่เลวที่สุด, เลวที่สุด",
+    "meaning_th": "แย่ที่สุด, เลวที่สุด (รูปขั้นสูงสุดของ bad, badly และ ill)",
     "example": "That was honestly the worst movie I have seen all year.",
     "example_th": "พูดตรงๆ นั่นเป็นหนังที่แย่ที่สุดที่ฉันดูมาในปีนี้เลย",
     "extra_examples": [
@@ -34245,7 +34245,7 @@
     "reading_th": "แอด (ดึ)",
     "phonetic": "/æd/",
     "pos": "noun",
-    "meaning_th": "การโฆษณา (คำย่อของ advertisement), ไป",
+    "meaning_th": "การโฆษณา (คำย่อของ advertisement)",
     "example": "I keep seeing ads for those running shoes everywhere.",
     "example_th": "ฉันเห็นโฆษณารองเท้าวิ่งคู่นั้นเด้งขึ้นมาเต็มไปหมดเลย",
     "extra_examples": [
@@ -34385,7 +34385,7 @@
     "reading_th": "เอจ (จึ) (ดึ)",
     "phonetic": "/eɪdʒd/",
     "pos": "adjective",
-    "meaning_th": "สูงอายุ, อยู่ในช่วงอายุ, ซึ่งถูกกัดเซาะ",
+    "meaning_th": "สูงอายุ, มีอายุ, อยู่ในช่วงอายุ",
     "example": "This camp is great for kids aged eight to twelve.",
     "example_th": "ค่ายนี้เหมาะมากสำหรับเด็กอายุแปดถึงสิบสองขวบ",
     "extra_examples": [
@@ -34491,7 +34491,7 @@
     "extra_examples": [
       {
         "en": "Did you remember to set the house alarm before leaving?",
-        "th": "ก่อนออกจากบ้านเธอลืมเปิดสัญญาณกันขโมยหรือเปล่า"
+        "th": "ก่อนออกจากบ้านเธอได้เปิดสัญญาณกันขโมยไว้หรือเปล่า"
       },
       {
         "en": "Someone's car alarm has been going off for ten minutes.",
@@ -34565,7 +34565,7 @@
     "reading_th": "เออะ เม้ซ (สึ) (ดึ)",
     "phonetic": "/əˈmeɪzd/",
     "pos": "adjective",
-    "meaning_th": "น่าทึ่ง",
+    "meaning_th": "รู้สึกทึ่ง, ประหลาดใจ",
     "example": "I am amazed at how fast you learned to cook.",
     "example_th": "ฉันทึ่งมากเลยที่เธอทำอาหารเป็นเร็วขนาดนี้",
     "extra_examples": [
@@ -34707,7 +34707,7 @@
     "pos": "verb",
     "meaning_th": "ทำให้รำคาญ, รบกวน",
     "example": "Does it annoy you when people chew with their mouth open?",
-    "example_th": "เธอรู้สึกรำคาญไหมเวลาคนอื่นเคี้ยวข้าวเสียงดังแบบไม่อ้าปาก",
+    "example_th": "เธอรู้สึกรำคาญไหมเวลาคนอื่นเคี้ยวข้าวแบบอ้าปาก",
     "extra_examples": [
       {
         "en": "Quit tapping your pen, you are starting to annoy everyone.",
@@ -36305,7 +36305,7 @@
     "reading_th": "ค้อม บ่าย (หนึ)",
     "phonetic": "/kəmˈbaɪn/",
     "pos": "verb",
-    "meaning_th": "รวมกัน, นำมารวมกัน, ้ประสานกัน",
+    "meaning_th": "รวมกัน, นำมารวมกัน, ประสานกัน",
     "example": "Let's combine our orders so we can get free delivery.",
     "example_th": "มารวมออเดอร์ด้วยกันสิ จะได้ส่งฟรี",
     "extra_examples": [
@@ -36595,7 +36595,7 @@
       },
       {
         "en": "He gave me a confused look when I asked for a fork.",
-        "th": "เขาทำหน้างงใส่ตอนฉันขอกระดาษเช็ดปากกับส้อม"
+        "th": "เขาทำหน้างงใส่ตอนฉันขอส้อม"
       }
     ]
   },
@@ -36925,7 +36925,7 @@
     "reading_th": "คะ เฝ่อ (ร) ด (ดึ)",
     "phonetic": "/ˈkʌvərd/",
     "pos": "adjective",
-    "meaning_th": "ที่คลุมหน้าไว้",
+    "meaning_th": "ที่ปกคลุม, ที่คลุมไว้, ที่มีหลังคาคลุม",
     "example": "My shoes were totally covered in mud after walking through the park.",
     "example_th": "เดินผ่านสวนสาธารณะมา รองเท้าฉันเลอะโคลนเต็มไปหมดเลย",
     "extra_examples": [
@@ -37245,7 +37245,7 @@
     "reading_th": "ดิส (สึ) ป๊าย (ถึ)",
     "phonetic": "/dɪˈspaɪt/",
     "pos": "preposition",
-    "meaning_th": "ถึงอย่างไรก็ตาม",
+    "meaning_th": "ทั้งๆ ที่, แม้ว่า, ทั้งที่",
     "example": "We still went to the beach despite the cloudy weather.",
     "example_th": "พวกเราก็ยังไปทะเลกันอยู่ดีทั้งที่ฟ้าครึ้มเชียว",
     "extra_examples": [
@@ -37845,7 +37845,7 @@
     "reading_th": "เอ๊ะ เจอะ เคท (ถึ)",
     "phonetic": "/ˈedʒukeɪt/",
     "pos": "verb",
-    "meaning_th": "ความสามารถที่จะเรียนได้",
+    "meaning_th": "ให้การศึกษา, สอน, อบรมสั่งสอน",
     "example": "Good documentaries educate people while still keeping them entertained.",
     "example_th": "สารคดีดีๆ ให้ความรู้กับคนดูได้พร้อมกับความสนุกเพลิดเพลินไปด้วย",
     "extra_examples": [
@@ -37865,7 +37865,7 @@
     "reading_th": "เอ๊ะ เจอะ เค ถิด (ดึ)",
     "phonetic": "/ˈedʒukeɪtɪd/",
     "pos": "adjective",
-    "meaning_th": "ซึ่งได้รับการศึกษา, ให้การศึกษา",
+    "meaning_th": "ซึ่งได้รับการศึกษา, มีการศึกษา, รอบรู้",
     "example": "I don't know the exact answer, so let me take an educated guess.",
     "example_th": "ฉันไม่รู้คำตอบเป๊ะๆ หรอก งั้นขอเดาแบบมีหลักการหน่อยแล้วกัน",
     "extra_examples": [
@@ -38325,7 +38325,7 @@
     "reading_th": "อิคส-เชนจ์",
     "phonetic": "/ɪksˈtʃeɪndʒ/",
     "pos": "noun",
-    "meaning_th": "การโต้เถียง, โทรศัพท์กลาง, ตึกที่ใช้ทำกิจกรรมทางการค้าต่างๆ",
+    "meaning_th": "การแลกเปลี่ยน, การแลกเงิน, การโต้เถียง",
     "example": "The currency exchange counter at the airport has terrible rates.",
     "example_th": "เคาน์เตอร์แลกเงินในสนามบินให้เรตแย่มากเลย",
     "extra_examples": [
@@ -39005,7 +39005,7 @@
     "reading_th": "ฟร้าย เถิ่น",
     "phonetic": "/ˈfraɪtn/",
     "pos": "verb",
-    "meaning_th": "เขย่าขวัญ, หวาดกลัว",
+    "meaning_th": "ทำให้ตกใจกลัว, ทำให้หวาดกลัว, เขย่าขวัญ",
     "example": "Don't sneak up behind me like that—you always frighten me!",
     "example_th": "อย่าแอบย่องมาข้างหลังแบบนั้นสิ ฉันตกใจหมดเลยทุกที!",
     "extra_examples": [
@@ -39025,7 +39025,7 @@
     "reading_th": "ฟร้าย เถิ่น (ดึ)",
     "phonetic": "/ˈfraɪtnd/",
     "pos": "adjective",
-    "meaning_th": "น่าตกใจ",
+    "meaning_th": "ที่ตกใจกลัว, ที่หวาดกลัว, รู้สึกกลัว",
     "example": "Our cat got so frightened by the vacuum that she hid under the bed.",
     "example_th": "แมวเรากลัวเสียงเครื่องดูดฝุ่นจนมุดหนีไปซ่อนใต้เตียงเลย",
     "extra_examples": [
@@ -39065,7 +39065,7 @@
     "reading_th": "ฟราย",
     "phonetic": "/fraɪ/",
     "pos": "verb",
-    "meaning_th": "ทอด (อาหาร), ลงโทษประหารด้วยการนั่งเก้าอี้ไฟฟ้า (คำแสลง), เด็กๆ",
+    "meaning_th": "ทอด (อาหาร), ลงโทษประหารด้วยการนั่งเก้าอี้ไฟฟ้า (คำสแลง)",
     "example": "I'll fry a couple of eggs to put on top of our rice.",
     "example_th": "เดี๋ยวฉันทอดไข่ดาวสักสองฟองมาโปะบนข้าวให้นะ",
     "extra_examples": [
@@ -39465,7 +39465,7 @@
     "reading_th": "เกร๊ท (ถึ) เฝิ่ล",
     "phonetic": "/ˈɡreɪtfl/",
     "pos": "adjective",
-    "meaning_th": "อย่างสุขสบาย, ซึ่งสำนึกในบุญคุณ",
+    "meaning_th": "รู้สึกขอบคุณ, ซึ่งสำนึกในบุญคุณ",
     "example": "I'm so grateful to my neighbors for feeding my cat while I was away.",
     "example_th": "ฉันซึ้งใจมากเลยที่เพื่อนบ้านช่วยให้อาหารแมวให้ตอนฉันไม่อยู่",
     "extra_examples": [
@@ -39665,7 +39665,7 @@
     "reading_th": "ฮ้าย ลาย (ถึ)",
     "phonetic": "/ˈhaɪlaɪt/",
     "pos": "noun",
-    "meaning_th": "เน้น",
+    "meaning_th": "จุดเด่น, ไฮไลต์, ส่วนสำคัญที่สุด",
     "example": "Watching the sunset from the boat was definitely the highlight of my trip.",
     "example_th": "การนั่งเรือดูพระอาทิตย์ตกนี่คือไฮไลต์ของทริปฉันเลยจริงๆ",
     "extra_examples": [
@@ -40245,7 +40245,7 @@
     "reading_th": "อิ้น ฝลู่ เหวิ่น (สึ)",
     "phonetic": "/ˈɪnfluəns/",
     "pos": "noun",
-    "meaning_th": "อำนาจ, การจูงใจ, เจ้าถิ่น",
+    "meaning_th": "อิทธิพล, อำนาจ, การจูงใจ",
     "example": "My older sister had a big influence on my taste.",
     "example_th": "พี่สาวมีอิทธิพลกับรสนิยมของฉันเยอะเลยนะ",
     "extra_examples": [
@@ -40445,7 +40445,7 @@
     "reading_th": "อิน ฟ้อล (ฝึ) (ดึ)",
     "phonetic": "/ɪnˈvɑːlvd/",
     "pos": "adjective",
-    "meaning_th": "ี่ซับซ้อน, ที่เกี่ยวข้อง, ที่เอาใจใส่",
+    "meaning_th": "ที่เกี่ยวข้อง, ที่เอาใจใส่, ที่ซับซ้อน",
     "example": "I don't really want to get involved in their drama.",
     "example_th": "ฉันไม่อยากเข้าไปยุ่งเกี่ยวกับดราม่าของพวกเขาเท่าไหร่เลย",
     "extra_examples": [
@@ -40465,7 +40465,7 @@
     "reading_th": "อ๊าย เหย่อ (ร) น",
     "phonetic": "/ˈaɪərn/",
     "pos": "noun",
-    "meaning_th": "ตรวน, เข้มแข็งเหมือนเหล็ก, ธาตุเหล็ก",
+    "meaning_th": "เหล็ก, เตารีด, ธาตุเหล็ก",
     "example": "Could you grab the iron so I can press this?",
     "example_th": "ช่วยหยิบเตารีดให้หน่อยสิ ฉันจะรีดเสื้อตัวนี้",
     "extra_examples": [
@@ -40605,7 +40605,7 @@
     "reading_th": "คิ หลิ่ง",
     "phonetic": "/ˈkɪlɪŋ/",
     "pos": "noun",
-    "meaning_th": "ถึงตาย",
+    "meaning_th": "การฆ่า, การฆาตกรรม",
     "example": "Wait, he made a killing selling vintage sneakers online!",
     "example_th": "เดี๋ยวนะ เขาขายรองเท้าผ้าใบวินเทจออนไลน์จนรวยเละเลยเหรอ!",
     "extra_examples": [
@@ -41065,7 +41065,7 @@
     "reading_th": "ลัก (กึ) เฉ่อ (ร) หรี่",
     "phonetic": "/ˈlʌkʃəri/",
     "pos": "adjective",
-    "meaning_th": "ความฟุ่มเฟือย",
+    "meaning_th": "หรูหรา, ที่หรูหรา, ฟุ่มเฟือย",
     "example": "They booked a luxury hotel right on the beachfront.",
     "example_th": "เขาจองโรงแรมหรูติดชายหาดเลยนะ",
     "extra_examples": [
@@ -41185,7 +41185,7 @@
     "reading_th": "ม้า (ร) เขอะ ถิ่ง",
     "phonetic": "/ˈmɑːrkɪtɪŋ/",
     "pos": "noun",
-    "meaning_th": "การซื้อขายสินค้าหรือบริการ",
+    "meaning_th": "การตลาด",
     "example": "My cousin just landed a digital marketing job downtown.",
     "example_th": "ลูกพี่ลูกน้องฉันเพิ่งได้งานการตลาดดิจิทัลแถวในเมือง",
     "extra_examples": [
@@ -41505,7 +41505,7 @@
     "reading_th": "แน้ เหรอะ ถิฟ (ฝึ)",
     "phonetic": "/ˈnærətɪv/",
     "pos": "adjective",
-    "meaning_th": "เรื่องเล่า",
+    "meaning_th": "เชิงเล่าเรื่อง, ที่เป็นการเล่าเรื่อง",
     "example": "He's taking a class on narrative writing this semester.",
     "example_th": "เทอมนี้เขาลงเรียนวิชาการเขียนเชิงเล่าเรื่องด้วยนะ",
     "extra_examples": [
@@ -41614,7 +41614,7 @@
         "th": "ฉันกลัวเข็มฉีดยามาก เบือนหน้าหนีตลอดเลย"
       },
       {
-        "en": "Finding that receipt is like finding a needle in hay.",
+        "en": "Finding that receipt is like finding a needle in a haystack.",
         "th": "หาใบเสร็จใบนั้นเหมือนงมเข็มในมหาสมุทรเลยเนี่ย"
       }
     ]
@@ -41975,7 +41975,7 @@
       },
       {
         "en": "We spent almost the entire weekend outdoors hiking.",
-        "th": "เสาร์อาทิตย์นี้เราอยู่กลางแจ้งเดินป่ากันเกือบทั้งวันเลย"
+        "th": "เสาร์อาทิตย์นี้เราอยู่กลางแจ้งเดินป่ากันเกือบตลอดสุดสัปดาห์เลย"
       }
     ]
   },
@@ -42065,7 +42065,7 @@
     "reading_th": "ผ่า (ร) ทิ เสอะ เพท (ถึ)",
     "phonetic": "/pɑːrˈtɪsɪpeɪt/",
     "pos": "verb",
-    "meaning_th": "มีส่วน",
+    "meaning_th": "มีส่วนร่วม, เข้าร่วม",
     "example": "Are you going to participate in the office charity run?",
     "example_th": "เธอจะลงวิ่งการกุศลของออฟฟิศด้วยไหม",
     "extra_examples": [
@@ -42125,7 +42125,7 @@
     "reading_th": "แพฏ (ฏึ)",
     "phonetic": "/pæθ/",
     "pos": "noun",
-    "meaning_th": "ทางเดิน, ทุกข์",
+    "meaning_th": "ทางเดิน, เส้นทาง, แนวทาง",
     "example": "Follow the paved path around the lake to the cafe.",
     "example_th": "เดินตามทางปูพื้นรอบทะเลสาบไปเรื่อยๆ เดี๋ยวก็เจอร้านกาแฟ",
     "extra_examples": [
@@ -42385,7 +42385,7 @@
     "reading_th": "เพล้ะ เฉ่อ (ร)",
     "phonetic": "/ˈpleʒər/",
     "pos": "noun",
-    "meaning_th": "ความต้องการ, ความปิติยินดี, ความสนุกสนาน",
+    "meaning_th": "ความเพลิดเพลิน, ความปีติยินดี, ความสนุกสนาน",
     "example": "My pleasure, let me know anytime you need help!",
     "example_th": "ยินดีมากเลย มีอะไรให้ช่วยบอกได้ตลอดนะ!",
     "extra_examples": [
@@ -43425,7 +43425,7 @@
     "reading_th": "คว้อ เหลอะ ฟาย",
     "phonetic": "/ˈkwɑːlɪfaɪ/",
     "pos": "verb",
-    "meaning_th": "ดัดแปลง, ้เหมาะสม, มีอำนาจ",
+    "meaning_th": "มีคุณสมบัติเหมาะสม, ผ่านเกณฑ์, ดัดแปลง",
     "example": "Do you think our team will qualify for the finals?",
     "example_th": "เธอว่าทีมเราจะได้เข้ารอบชิงไหม",
     "extra_examples": [
@@ -43525,7 +43525,7 @@
     "reading_th": "เร้ สิ่ง",
     "phonetic": "/ˈreɪsɪŋ/",
     "pos": "noun",
-    "meaning_th": "การแข่งม้า",
+    "meaning_th": "การแข่งความเร็ว, การแข่งรถ, การแข่งม้า",
     "example": "My dad loves watching Formula One racing on Sundays.",
     "example_th": "พ่อฉันชอบดูแข่งรถเอฟวันทุกวันอาทิตย์เลย",
     "extra_examples": [
@@ -43725,7 +43725,7 @@
     "reading_th": "เร้ก (กึ) เหยอะ เหล่อ (ร) หลี่",
     "phonetic": "/ˈreɡjələrli/",
     "pos": "adverb",
-    "meaning_th": "โดยปกติ",
+    "meaning_th": "อย่างสม่ำเสมอ, เป็นประจำ",
     "example": "I try to work out regularly at least twice weekly.",
     "example_th": "ฉันพยายามออกกำลังกายให้สม่ำเสมออย่างน้อยอาทิตย์ละสองวัน",
     "extra_examples": [
@@ -43794,7 +43794,7 @@
         "th": "บั๊กสองตัวนั้นจริงๆ อาจจะเกี่ยวโยงกันอยู่ก็ได้นะ"
       },
       {
-        "en": "I'm switching to a completely related field next year.",
+        "en": "I'm switching to a closely related field next year.",
         "th": "ปีหน้าฉันว่าจะย้ายไปทำงานสายที่ใกล้เคียงกันนี่แหละ"
       }
     ]
@@ -44085,7 +44085,7 @@
     "reading_th": "รี้ โส่ (ร) ส (สึ)",
     "phonetic": "/ˈriːsɔːrs/",
     "pos": "noun",
-    "meaning_th": "ปฏิภาน, แหล่งที่มา, ทรัพยากร",
+    "meaning_th": "ทรัพยากร, แหล่งที่มา, ปฏิภาณ",
     "example": "That free website is a great resource for learning Thai.",
     "example_th": "เว็บไซต์ฟรีอันนั้นเป็นแหล่งเรียนรู้ภาษาไทยที่ดีมากเลยนะ",
     "extra_examples": [
@@ -44587,7 +44587,7 @@
     "pos": "noun",
     "meaning_th": "ความมั่นคง, หลักทรัพย์, ผู้ค้ำประกัน",
     "example": "Airport security made me throw away my full bottle of water.",
-    "example_th": "จุดตรวจความปลอดภัยสนามบินให้ฉันทิ้งขวดน้ำที่เพิ่งเปิดไปเลย",
+    "example_th": "จุดตรวจความปลอดภัยสนามบินให้ฉันทิ้งขวดน้ำที่ยังเต็มขวดไปเลย",
     "extra_examples": [
       {
         "en": "Ask the security guard downstairs where the visitor parking is.",
@@ -44705,7 +44705,7 @@
     "reading_th": "เซ้ะ ถิ่ง",
     "phonetic": "/ˈsetɪŋ/",
     "pos": "noun",
-    "meaning_th": "สถานที่ติดตั้ง",
+    "meaning_th": "ฉาก, สภาพแวดล้อม, การตั้งค่า, สถานที่",
     "example": "That riverside café has such a peaceful setting for reading.",
     "example_th": "คาเฟ่ริมน้ำร้านนั้นบรรยากาศเงียบสงบเหมาะกับการนั่งอ่านหนังสือมากเลย",
     "extra_examples": [
@@ -44905,7 +44905,7 @@
     "reading_th": "ชาย",
     "phonetic": "/ʃaɪ/",
     "pos": "adjective",
-    "meaning_th": "ขาดแคลน, ไม่ไว้ใจ, ขว้างทิ้ง",
+    "meaning_th": "ขี้อาย, เขินอาย, เกรงใจ",
     "example": "Our new rescue puppy is still a bit shy around strangers.",
     "example_th": "ลูกหมาที่เราเพิ่งรับมาเลี้ยงยังขี้อายเวลาเจอคนแปลกหน้าอยู่นิดหน่อย",
     "extra_examples": [
@@ -45285,12 +45285,12 @@
     "reading_th": "สึ โป๊ว เขิ่น",
     "phonetic": "/ˈspəʊkən/",
     "pos": "adjective",
-    "meaning_th": "กริยาช่อง 3 ของ speak",
+    "meaning_th": "ที่เป็นคำพูด, ที่พูดออกมา, กริยาช่อง 3 ของ speak",
     "example": "Your spoken English sounds so much more natural lately!",
     "example_th": "ช่วงนี้ภาษาอังกฤษที่พูดออกมาของคุณฟังดูเป็นธรรมชาติขึ้นเยอะเลยนะ!",
     "extra_examples": [
       {
-        "en": "There is an unspoken—no, actually a spoken—rule about cleaning your mug.",
+        "en": "There is an explicit spoken rule about cleaning your mug.",
         "th": "มันมีกฎที่พูดตกลงกันไว้ชัดๆ เลยเรื่องต้องล้างแก้วกาแฟของตัวเอง"
       },
       {
@@ -45405,7 +45405,7 @@
     "reading_th": "สึ เตอะ ทิส (สึ) ติค (ขึ)",
     "phonetic": "/stəˈtɪstɪk/",
     "pos": "noun",
-    "meaning_th": "ซึ่งเป็นสถิติ",
+    "meaning_th": "ข้อมูลสถิติ, ตัวเลขสถิติ",
     "example": "That statistic about how much plastic we use daily is shocking.",
     "example_th": "สถิติเรื่องปริมาณพลาสติกที่เราใช้กันในแต่ละวันนี่น่าตกใจเหมือนกันนะ",
     "extra_examples": [
@@ -45475,7 +45475,7 @@
       },
       {
         "en": "Never share your home address online with a total stranger.",
-        "th": "อย่าแชร์ที่อยู่บ้านในเน็ตให้คนแปลกหน้าสนิทๆ รู้เด็ดขาดนะ"
+        "th": "อย่าแชร์ที่อยู่บ้านในเน็ตให้คนแปลกหน้าโดยสิ้นเชิงรู้เด็ดขาดนะ"
       }
     ]
   },
@@ -45725,7 +45725,7 @@
     "reading_th": "เสอะ พล้าย",
     "phonetic": "/səˈplaɪ/",
     "pos": "noun",
-    "meaning_th": "จัดหาให้, ชดเชย (คำทางการ), ทำหน้าที่แทน (คำทางการ)",
+    "meaning_th": "เสบียง, สิ่งของสำรอง, การจัดหา",
     "example": "We keep an emergency supply of candles and batteries in the drawer.",
     "example_th": "เรามีเทียนกับถ่านไฟฉายสำรองฉุกเฉินเก็บไว้ในลิ้นชักตลอด",
     "extra_examples": [
@@ -46167,7 +46167,7 @@
     "pos": "adverb",
     "meaning_th": "โดยตลอด, ทุกขณะ, ตั้งแต่ต้นจนจบ",
     "example": "The movie was slow at first, yet I stayed awake throughout.",
-    "example_th": "ตอนแรกหนังเดินเรื่องช้านะ แต่ฉันก็นั่งดูตื่นตาตลอดตั้งแต่ต้นจนจบเลย",
+    "example_th": "ตอนแรกหนังเดินเรื่องช้านะ แต่ฉันก็ยังตื่นอยู่ตลอดตั้งแต่ต้นจนจบเลย",
     "extra_examples": [
       {
         "en": "Even when traffic got terrible, our driver remained calm throughout.",
@@ -47245,7 +47245,7 @@
     "reading_th": "เว้ะ เฎ่อ (ร)",
     "phonetic": "/ˈweðər/",
     "pos": "conjunction",
-    "meaning_th": "ทั้งสอง, ไม่ว่าจะ...หรือไม่",
+    "meaning_th": "ไม่ว่าจะ...หรือไม่, ว่า...หรือไม่",
     "example": "I am not sure whether we should take the bus or walk.",
     "example_th": "ฉันไม่แน่ใจเลยว่าพวกเราควรขึ้นรถเมล์หรือเดินไปดี",
     "extra_examples": [
@@ -47385,7 +47385,7 @@
     "reading_th": "ริ เถิ่น",
     "phonetic": "/ˈrɪtn/",
     "pos": "adjective",
-    "meaning_th": "กิริยาช่องที่ 2 และ 3 ของ write, ซึ่งเป็นลายลักษณ์อักษร (มักใช้วางหน้าคำนามมากกว่าหลังกริยา be)",
+    "meaning_th": "กริยาช่องที่ 3 ของ write, ซึ่งเป็นลายลักษณ์อักษร (มักใช้วางหน้าคำนามมากกว่าหลังกริยา be)",
     "example": "You will need written permission from a parent before joining the camp.",
     "example_th": "ต้องมีหนังสืออนุญาตเป็นลายลักษณ์อักษรจากผู้ปกครองก่อนเข้าร่วมค่ายนะคะ",
     "extra_examples": [
@@ -47545,7 +47545,7 @@
     "reading_th": "แอ่ค (ขึ) เซ้พ (ผึ) เถอะ เบิ่ล",
     "phonetic": "/əkˈseptəbl/",
     "pos": "adjective",
-    "meaning_th": "ี่น่าพอใจ, ที่ยอมรับได้, ซึ่งได้รับการเห็นชอบ",
+    "meaning_th": "ที่ยอมรับได้, ที่น่าพอใจ, ซึ่งได้รับการเห็นชอบ",
     "example": "Is paying by QR transfer acceptable at this street food stall?",
     "example_th": "ร้านอาหารริมทางร้านนี้สแกนจ่ายผ่านคิวอาร์โค้ดได้ไหมคะ",
     "extra_examples": [
@@ -48535,7 +48535,7 @@
       },
       {
         "en": "Apparently, it is supposed to snow again tomorrow night.",
-        "th": "ดูเหมือนว่าพรุ่งนี้คืนหิมะจะตกอีกรอบนะ"
+        "th": "ดูเหมือนว่าคืนพรุ่งนี้หิมะจะตกอีกรอบนะ"
       }
     ]
   },
@@ -49505,7 +49505,7 @@
     "reading_th": "เบ็ก (กึ)",
     "phonetic": "/beɡ/",
     "pos": "verb",
-    "meaning_th": "ขอร้อง, หลบหลีก, ขอความกรุณา",
+    "meaning_th": "ขอร้อง, วิงวอน, ขอความกรุณา",
     "example": "My dog always sits and begs whenever I eat bacon.",
     "example_th": "หมาฉันมานั่งทำตาอ้อนขอทุกทีเวลาฉันกินเบคอน",
     "extra_examples": [
@@ -49885,7 +49885,7 @@
     "reading_th": "บูส (สึ) (ถึ)",
     "phonetic": "/buːst/",
     "pos": "noun",
-    "meaning_th": "ส่งเสริม",
+    "meaning_th": "การส่งเสริม, การกระตุ้น, แรงผลักดัน",
     "example": "I really need a quick caffeine boost before this afternoon call.",
     "example_th": "ฉันต้องการกาแฟมาช่วยปลุกพลังด่วนเลยก่อนประชุมบ่ายนี้",
     "extra_examples": [
@@ -49945,7 +49945,7 @@
     "reading_th": "บริค (ขึ)",
     "phonetic": "/brɪk/",
     "pos": "noun",
-    "meaning_th": "ิอิฐ, คนดี, ทำด้วยอิฐ",
+    "meaning_th": "อิฐ, ก้อนอิฐ",
     "example": "I love the old red brick walls in this loft.",
     "example_th": "ฉันชอบผนังอิฐสีแดงเก่าๆ ในห้องลอฟต์นี้มากเลย",
     "extra_examples": [
@@ -50165,7 +50165,7 @@
     "reading_th": "บุช (ฉึ)",
     "phonetic": "/bʊʃ/",
     "pos": "noun",
-    "meaning_th": "พุ่มไม้, ช่องคลอด",
+    "meaning_th": "พุ่มไม้",
     "example": "I think our cat is hiding inside that rose bush again.",
     "example_th": "ฉันว่าแมวเราไปแอบซ่อนอยู่ในพุ่มกุหลาบตรงนั้นอีกแล้วแน่เลย",
     "extra_examples": [
@@ -50235,7 +50235,7 @@
       },
       {
         "en": "Watch your step getting onto the canal boat.",
-        "th": "ระวังก้าวขาตอนลงเรือคลองแสนแสบด้วยนะ"
+        "th": "ระวังก้าวขาตอนลงเรือโดยสารในคลองด้วยนะ"
       }
     ]
   },
@@ -50345,7 +50345,7 @@
     "reading_th": "แค้พ (ผึ) เฉ่อ (ร)",
     "phonetic": "/ˈkæptʃər/",
     "pos": "noun",
-    "meaning_th": "จับกุม, เข้าครอบครองที่ดิน",
+    "meaning_th": "การจับกุม, การยึด, การบันทึกภาพ",
     "example": "Everyone felt relieved after the safe capture of the escaped bear.",
     "example_th": "ทุกคนโล่งใจกันหมดเลยหลังจากจับหมีที่หลุดออกมาได้อย่างปลอดภัย",
     "extra_examples": [
@@ -50505,7 +50505,7 @@
     "reading_th": "แช้ (ร) เหมิ่น",
     "phonetic": "/ˈtʃermən/",
     "pos": "noun",
-    "meaning_th": "ประธาน, คนลากรถลาก, เป็นประธาน",
+    "meaning_th": "ประธาน, ประธานกรรมการ",
     "example": "The chairman thanked everyone for coming to the annual meeting.",
     "example_th": "ท่านประธานกล่าวขอบคุณทุกคนที่มาร่วมประชุมประจำปี",
     "extra_examples": [
@@ -50585,7 +50585,7 @@
     "reading_th": "ช้า (ร) หมิ่ง",
     "phonetic": "/ˈtʃɑːrmɪŋ/",
     "pos": "adjective",
-    "meaning_th": "มีเสน่ห์, ที่ใช้เวทย์มนตร์",
+    "meaning_th": "มีเสน่ห์, ที่ใช้เวทมนตร์",
     "example": "We stayed at a charming little guesthouse near the river.",
     "example_th": "พวกเราไปพักเกสต์เฮาส์เล็กๆ สุดน่ารักมีเสน่ห์แถวริมแม่น้ำมาล่ะ",
     "extra_examples": [
@@ -50931,7 +50931,7 @@
     "extra_examples": [
       {
         "en": "I have to take our cat to the vet clinic for shots.",
-        "th": "ฉันต้องพาแมวไปคลินิกสัตว์แพทย์เพื่อฉีดวัคซีนหน่อย"
+        "th": "ฉันต้องพาแมวไปคลินิกสัตวแพทย์เพื่อฉีดวัคซีนหน่อย"
       },
       {
         "en": "The dental clinic called to confirm your appointment tomorrow.",
@@ -51145,7 +51145,7 @@
     "reading_th": "เขอะ แม้น เด่อ (ร)",
     "phonetic": "/kəˈmændər/",
     "pos": "noun",
-    "meaning_th": "นาวิกโยธิน, ผู้บังคับบัญชา",
+    "meaning_th": "ผู้บังคับบัญชา, ผู้บัญชาการ",
     "example": "The space shuttle commander gave a quick interview after landing.",
     "example_th": "ผู้บัญชาการกระสวยอวกาศให้สัมภาษณ์สั้นๆ หลังลงจอดด้วย",
     "extra_examples": [
@@ -51847,7 +51847,7 @@
     "pos": "verb",
     "meaning_th": "สร้าง, ผูกเรื่อง",
     "example": "They are going to construct a new pedestrian bridge over this road.",
-    "example_th": "เขากำลังจะสร้างสะพานลอยคนข้ามใหม่ตรงข้ามถนนเส้นนี้",
+    "example_th": "เขากำลังจะสร้างสะพานลอยคนข้ามใหม่ข้ามถนนเส้นนี้",
     "extra_examples": [
       {
         "en": "Help me construct a clear outline before we start writing.",
@@ -51945,7 +51945,7 @@
     "reading_th": "เขิ่น เท้ม เผ่อ (ร) แร หรี่",
     "phonetic": "/kənˈtempəreri/",
     "pos": "adjective",
-    "meaning_th": "ทันสมัย, ซึ่งที่เกิดขึ้นพร้อมกัน, ซึ่งกำลังมีชีวิตอยู่",
+    "meaning_th": "ทันสมัย, ซึ่งเกิดขึ้นพร้อมกัน, ซึ่งกำลังมีชีวิตอยู่",
     "example": "They renovated the old warehouse into a cool contemporary gallery.",
     "example_th": "เขารีโนเวทโกดังเก่าให้กลายเป็นแกลเลอรี่ศิลปะร่วมสมัยสุดเท่เลย",
     "extra_examples": [
@@ -52045,7 +52045,7 @@
     "reading_th": "คอน เถรอะ เฟ้อ (ร) เฉิ่ล",
     "phonetic": "/ˌkɑːntrəˈvɜːrʃl/",
     "pos": "adjective",
-    "meaning_th": "ซึ่งก่อให้เกิดการโต้แย้ง, ซึ่งชอบโต้แย้ง",
+    "meaning_th": "ซึ่งก่อให้เกิดการโต้แย้ง, เป็นที่ถกเถียง",
     "example": "That new parking fee policy has become super controversial at work.",
     "example_th": "นโยบายเก็บค่าจอดรถใหม่นั่นกลายเป็นประเด็นถกเถียงหนักมากที่ทำงานเลย",
     "extra_examples": [
@@ -52725,7 +52725,7 @@
     "reading_th": "ครู้ เฉิ่ล",
     "phonetic": "/ˈkruːʃl/",
     "pos": "adjective",
-    "meaning_th": "สำคัญมาก, โหดร้าย, ดีมาก",
+    "meaning_th": "สำคัญมาก, วิกฤต, ชี้ขาด",
     "example": "Getting a good night's sleep is crucial before a long drive.",
     "example_th": "การนอนหลับให้เต็มอิ่มสำคัญมากก่อนต้องขับรถทางไกล",
     "extra_examples": [
@@ -52765,7 +52765,7 @@
     "reading_th": "ขึ ยู",
     "phonetic": "/kjuː/",
     "pos": "noun",
-    "meaning_th": "แถว, ไม้คิว, อักษรคิว",
+    "meaning_th": "สัญญาณ (คิว), ไม้คิว, อักษรคิว",
     "example": "Wait, I think I missed my cue to bring out the birthday cake!",
     "example_th": "เดี๋ยวนะ ฉันว่าฉันพลาดคิวที่ต้องยกเค้กวันเกิดออกมาแล้วแน่เลย!",
     "extra_examples": [
@@ -53091,7 +53091,7 @@
     "extra_examples": [
       {
         "en": "The judge is ready to declare the winner of the chili cook-off.",
-        "th": "กรรมการพร้อมประกาศผลผู้ชนะแข่งทำพริกแกงแล้วนะ"
+        "th": "กรรมการพร้อมประกาศผลผู้ชนะแข่งทำสตูว์พริก (ชิลี) แล้วนะ"
       },
       {
         "en": "I hereby declare this weekend officially dedicated to doing nothing!",
@@ -53345,7 +53345,7 @@
     "reading_th": "ดิ ล้าย เถิด (ดึ)",
     "phonetic": "/dɪˈlaɪtɪd/",
     "pos": "adjective",
-    "meaning_th": "น่าชื่นชมยินดี",
+    "meaning_th": "ดีใจมาก, ยินดีปรีดา",
     "example": "Mom was absolutely delighted with the framed family photo we got her.",
     "example_th": "แม่ดีใจมากเลยกับรูปครอบครัวใส่กรอบที่พวกเราซื้อให้",
     "extra_examples": [
@@ -53885,7 +53885,7 @@
     "reading_th": "ดิ เซ้ เบิ่ล (ดึ)",
     "phonetic": "/dɪsˈeɪbld/",
     "pos": "adjective",
-    "meaning_th": "พิการ, ทำให้หายเข้าใจผิด, คนพิการ",
+    "meaning_th": "พิการ, ทุพพลภาพ",
     "example": "Please leave those front parking spaces open for disabled drivers.",
     "example_th": "กรุณาเว้นที่จอดรถด้านหน้าไว้ให้ผู้พิการด้วยนะครับ",
     "extra_examples": [
@@ -53905,7 +53905,7 @@
     "reading_th": "ดิ เสอะ กรี๊ เหมิ่น (ถึ)",
     "phonetic": "/ˌdɪsəˈɡriːmənt/",
     "pos": "noun",
-    "meaning_th": "ความขัดแย้งกัน, ทำให้กระจ่าง",
+    "meaning_th": "ความขัดแย้งกัน, ความเห็นไม่ตรงกัน",
     "example": "We had a tiny disagreement over which color to paint the hallway.",
     "example_th": "พวกเราเถียงกันนิดหน่อยเรื่องว่าจะทาสีโถงทางเดินเป็นสีอะไรดี",
     "extra_examples": [
@@ -53965,7 +53965,7 @@
     "reading_th": "ดิส (สึ) (ขึ)",
     "phonetic": "/dɪsk/",
     "pos": "noun",
-    "meaning_th": "สิ่งของที่มีลักษณะกลมแบน, แผ่นดิสค์ (ทางคอมพิวเตอร์), แผ่นเสียง (คำเก่า)",
+    "meaning_th": "สิ่งของที่มีลักษณะกลมแบน, แผ่นดิสก์ (ทางคอมพิวเตอร์), แผ่นเสียง (คำเก่า)",
     "example": "I found an old music disc tucked inside my dad's glove box.",
     "example_th": "ฉันเจอแผ่นซีดีเพลงเก่าๆ ซุกอยู่ในช่องเก็บของหน้ารถพ่อด้วย",
     "extra_examples": [
@@ -54015,7 +54015,7 @@
       },
       {
         "en": "We try to discourage the kids from eating candy right before bed.",
-        "th": "พวกเราพยายามห้ามไม่ให้เด็กๆ กินลูกอมก่อนนอนตรงๆ เลย"
+        "th": "พวกเราพยายามห้ามไม่ให้เด็กๆ กินลูกอมก่อนเข้านอนทันที"
       }
     ]
   },
@@ -55006,7 +55006,7 @@
     "phonetic": "/ˌelsˈwer/",
     "pos": "adverb",
     "meaning_th": "ที่อื่น",
-    "example": "This cafe is packed—let's grab iced matcha somewhere elsewhere.",
+    "example": "This cafe is packed—let's grab iced matcha elsewhere.",
     "example_th": "ร้านนี้คนแน่นมาก ไปหาชาเขียวมัทฉะกินร้านอื่นกันเถอะ",
     "extra_examples": [
       {
@@ -55265,7 +55265,7 @@
     "reading_th": "เอ็น จ๊อย เหยอะ เบิ่ล",
     "phonetic": "/ɪnˈdʒɔɪəbl/",
     "pos": "adjective",
-    "meaning_th": "ที่พอใจ",
+    "meaning_th": "ที่น่าเพลิดเพลิน, ที่สนุกสนาน",
     "example": "Thanks for dinner—this was honestly the most enjoyable evening all month!",
     "example_th": "ขอบคุณสำหรับมื้อเย็นนะ เย็นวันนี้สนุกและแฮปปี้ที่สุดในรอบเดือนเลย!",
     "extra_examples": [
@@ -57087,7 +57087,7 @@
     "pos": "verb",
     "meaning_th": "สร้าง, หลอม, กริยาช่องที่ 2 และ 3 ของ find",
     "example": "Guess what—I finally found my lost AirPods inside my winter coat!",
-    "example_th": "ทายสิ ฉันเจอ AirPods ที่หายไปสักที อยู่ในกระเป๋าเสื้อโค้ทกันหนาวยี่เอง!",
+    "example_th": "ทายสิ ฉันเจอ AirPods ที่หายไปสักที อยู่ในกระเป๋าเสื้อโค้ทกันหนาวนี่เอง!",
     "extra_examples": [
       {
         "en": "Two college friends decided to found a coffee roastery in their garage.",
@@ -57645,7 +57645,7 @@
     "reading_th": "กิก (กึ)",
     "phonetic": "/ɡɪɡ/",
     "pos": "noun",
-    "meaning_th": "อาชีพชั่วครวว, ตะขอ, ข้อบกพร่อง",
+    "meaning_th": "งานชั่วคราว, อาชีพชั่วคราว, การแสดงดนตรีสด",
     "example": "My friend's indie band finally booked a Saturday night gig downtown.",
     "example_th": "วงดนตรีอินดี้ของเพื่อนฉันได้คิวเล่นคืนวันเสาร์ในเมืองสักทีนะ",
     "extra_examples": [
@@ -58355,7 +58355,7 @@
       },
       {
         "en": "Try carrying the laundry basket on one hip to keep a hand free.",
-        "th": "ลองเอาตะกร้าผ้าเข้าเอวสะโพกข้างหนึ่งดูสิ จะได้เหลือมืออีกข้างไว้เปิดประตู"
+        "th": "ลองเอาตะกร้าผ้าเข้าสะโพกข้างหนึ่งดูสิ จะได้เหลือมืออีกข้างไว้เปิดประตู"
       }
     ]
   },
@@ -58471,7 +58471,7 @@
     "extra_examples": [
       {
         "en": "They're throwing a surprise dinner in honour of Mom's retirement.",
-        "th": "พวกเรากำลังจัดดินเนอร์เซอร์ไพรส์เพื่อเป็นเกียรติให้วันเกษียณของแม่"
+        "th": "พวกเขากำลังจัดดินเนอร์เซอร์ไพรส์เพื่อเป็นเกียรติให้วันเกษียณของแม่"
       },
       {
         "en": "Wait—how did you make the honour roll while working two jobs?",
@@ -58565,7 +58565,7 @@
     "reading_th": "หึ ยู้ เหม่อ (ร) เหริส (สึ)",
     "phonetic": "/ˈhjuːmərəs/",
     "pos": "adjective",
-    "meaning_th": "น่าขบขัน, เปียกชื้น",
+    "meaning_th": "น่าขบขัน, ตลกขบขัน",
     "example": "I love how she adds little humorous stories to every work presentation.",
     "example_th": "ชอบมากเลยเวลาเธอแทรกเรื่องเล่าตลกๆ นิดหน่อยลงไปในพรีเซนเทชันงานทุกครั้ง",
     "extra_examples": [
@@ -58685,7 +58685,7 @@
     "reading_th": "อิด (ดึ)",
     "phonetic": "/ˌaɪ ˈdiː/",
     "pos": "noun",
-    "meaning_th": "ต้นกำเนิดของตัณหา (ทางจิตวิทยา)",
+    "meaning_th": "บัตรประจำตัว, เอกสารยืนยันตัวตน",
     "example": "In psych class today, we learned how the id drives instant cravings.",
     "example_th": "ในคาบจิตวิทยาวันนี้เรียนเรื่อง id ที่เป็นตัวกระตุ้นความอยากแบบฉับพลันของคนเรา",
     "extra_examples": [
@@ -59465,7 +59465,7 @@
     "reading_th": "อิ เหนอะ เฟ้ เฉิ่น",
     "phonetic": "/ˌɪnəˈveɪʃn/",
     "pos": "noun",
-    "meaning_th": "่นวัตกรรม",
+    "meaning_th": "นวัตกรรม",
     "example": "Self-cleaning litter boxes might be the greatest innovation for cat owners.",
     "example_th": "กระบะทรายแมวอัตโนมัติอาจจะเป็นนวัตกรรมที่ยิ่งใหญ่ที่สุดสำหรับทาสแมวเลยนะ",
     "extra_examples": [
@@ -59805,7 +59805,7 @@
     "reading_th": "อิน เท้น ดิด (ดึ)",
     "phonetic": "/ɪnˈtendɪd/",
     "pos": "adjective",
-    "meaning_th": "ซึ่งวางแผนเอาไว้, ี่ซึ่งมีเจตนา, ี่ซึ่งกระทำ / พูดอย่างตั้งใจและระมัดระวัง",
+    "meaning_th": "ซึ่งวางแผนเอาไว้, ซึ่งมีเจตนา, ซึ่งกระทำอย่างตั้งใจ",
     "example": "Wait, who is the intended audience for this super technical manual?",
     "example_th": "เดี๋ยวนะ คู่มือที่ศัพท์เทคนิคเยอะขนาดนี้เขาตั้งใจทำมาให้ใครอ่านกันแน่เนี่ย",
     "extra_examples": [
@@ -59871,7 +59871,7 @@
     "extra_examples": [
       {
         "en": "Ask your pharmacist about any weird interaction between those two pills.",
-        "th": "ถามเภสัชด้วยนะว่ายาพารากับยาตัวนั้นกินคู่กันแล้วมีผลตีกันไหม"
+        "th": "ถามเภสัชด้วยนะว่ายาสองตัวนั้นกินคู่กันแล้วมีผลตีกันไหม"
       },
       {
         "en": "Social interaction drains my battery fast, so I need quiet weekends.",
@@ -60087,7 +60087,7 @@
     "pos": "verb",
     "meaning_th": "แยกตัวออกจากสังคมหรือกลุ่มคน, แยกสารตัวหนึ่งออกจากสารตัวอื่นๆ เพื่อใช้ในการศึกษา, แยก (ความคิด, ปัญหา, สถานการณ์)",
     "example": "You should isolate yourself in the guest room until your fever breaks.",
-    "example_th": "เธอควรแยกตัวไปอยู่ห้องรับแขกก่อนนะจนกว่าไข้จะลด",
+    "example_th": "เธอควรแยกตัวไปอยู่ห้องพักแขกก่อนนะจนกว่าไข้จะลด",
     "extra_examples": [
       {
         "en": "Let's isolate the main bug first before touching the rest of the code.",
@@ -60271,7 +60271,7 @@
     "extra_examples": [
       {
         "en": "The jury took less than two hours to reach a final verdict.",
-        "th": "คณะลูกขุนใช้เวลาไม่ถึงสองชั่วโมงก็ตัดสินคดีได้เป็นเอกฉันท์แล้ว"
+        "th": "คณะลูกขุนใช้เวลาไม่ถึงสองชั่วโมงก็ได้คำตัดสินขั้นสุดท้ายแล้ว"
       },
       {
         "en": "Honestly, the jury is still out on whether this new diet works.",
@@ -60385,7 +60385,7 @@
     "reading_th": "แล้น ดิ่ง",
     "phonetic": "/ˈlændɪŋ/",
     "pos": "noun",
-    "meaning_th": "การเทียบเท่า, ท่าเรือ, การนำเครื่องบินลงจอด",
+    "meaning_th": "การเทียบท่า, ท่าเรือ, การนำเครื่องบินลงจอด",
     "example": "That was honestly the smoothest landing I've ever felt on a flight.",
     "example_th": "นั่นเป็นการลงจอดของเครื่องบินที่นิ่มนวลที่สุดเท่าที่ฉันเคยนั่งมาเลยจริงๆ",
     "extra_examples": [
@@ -61125,7 +61125,7 @@
     "reading_th": "เหมอะ โจ๊ เหรอะ ถี่",
     "phonetic": "/məˈdʒɔːrəti/",
     "pos": "noun",
-    "meaning_th": "ส่วนใหญ่, เสียงข้างมาก, พลตรี (ยศ)",
+    "meaning_th": "ส่วนใหญ่, เสียงข้างมาก",
     "example": "The majority of people in our office commute by train.",
     "example_th": "คนส่วนใหญ่ในออฟฟิศเราเดินทางมาทำงานด้วยรถไฟ",
     "extra_examples": [
@@ -61275,7 +61275,7 @@
       },
       {
         "en": "We just passed the fifty-mile marker on the highway.",
-        "th": "เราเพิ่งขับผ่านหลักกิโลที่ห้าสิบไมล์บนทางด่วนมาเมื่อกี้เอง"
+        "th": "เราเพิ่งขับผ่านหลักไมล์ที่ห้าสิบบนทางด่วนมาเมื่อกี้เอง"
       }
     ]
   },
@@ -61565,7 +61565,7 @@
     "reading_th": "เม็ล (ถึ)",
     "phonetic": "/melt/",
     "pos": "verb",
-    "meaning_th": "ละลาย, ้ละลาย, เลือนหาย",
+    "meaning_th": "ละลาย, เลือนหาย",
     "example": "Eat your ice cream quickly before it starts to melt everywhere!",
     "example_th": "รีบกินไอศกรีมเร็วเข้า ก่อนที่มันจะละลายเลอะเทอะไปหมด!",
     "extra_examples": [
@@ -61915,7 +61915,7 @@
       },
       {
         "en": "My desk monitor keeps flickering whenever I bump the cable.",
-        "th": "จอคอมบนโต๊ะฉันชอบกระพริบทุกทีเวลาไปโดนสายไฟเข้า"
+        "th": "จอคอมบนโต๊ะฉันชอบกะพริบทุกทีเวลาไปโดนสายไฟเข้า"
       }
     ]
   },
@@ -62370,7 +62370,7 @@
     "example_th": "แถวนี้ช่วงเดือนเมษา แอร์ไม่ใช่ของฟุ่มเฟือยนะ แต่เป็นสิ่งจำเป็นสุดๆ เลย!",
     "extra_examples": [
       {
-        "en": "Pack only each essential necessity so your backpack stays light.",
+        "en": "Pack only essential necessities so your backpack stays light.",
         "th": "จัดเฉพาะของใช้จำเป็นจริงๆ ไปนะ เป้จะได้ไม่หนักเกินไป"
       },
       {
@@ -63245,7 +63245,7 @@
     "reading_th": "โอ๊ (ร) เกิ่น",
     "phonetic": "/ˈɔːrɡən/",
     "pos": "noun",
-    "meaning_th": "หีบเพลงปาก, อวัยวะ",
+    "meaning_th": "อวัยวะ, ออร์แกน",
     "example": "The skin is actually the largest organ in the human body.",
     "example_th": "จริงๆ แล้วผิวหนังเป็นอวัยวะที่ใหญ่ที่สุดในร่างกายมนุษย์เลยนะ",
     "extra_examples": [
@@ -63645,7 +63645,7 @@
     "reading_th": "แพ้ เหนิ่ล",
     "phonetic": "/ˈpænl/",
     "pos": "noun",
-    "meaning_th": "แผงควบคุมไฟฟ้า, คณะลุกขุน, เบาะรองอานม้า",
+    "meaning_th": "แผงควบคุมไฟฟ้า, คณะกรรมการ, คณะลูกขุน",
     "example": "We installed a solar panel on the shed roof last spring.",
     "example_th": "ฤดูใบไม้ผลิที่แล้วเราติดแผงโซลาร์เซลล์ไว้บนหลังคาโรงเก็บของด้วย",
     "extra_examples": [
@@ -63655,7 +63655,7 @@
       },
       {
         "en": "A panel of three judges tasted every chili recipe at the fair.",
-        "th": "คณะกรรมการสามท่านชิมพริกแกงทุกสูตรในงานเทศกาลเลย"
+        "th": "คณะกรรมการสามท่านชิมสตูว์พริก (ชิลี) ทุกสูตรในงานเทศกาลเลย"
       }
     ]
   },
@@ -63745,7 +63745,7 @@
     "reading_th": "พ้า (ร) ท (ถึ) ท้าย (หมึ)",
     "phonetic": "/ˌpɑːrt ˈtaɪm/",
     "pos": "adjective",
-    "meaning_th": "นอกเวลา (คำย่อคือ PT), นอกเวลา",
+    "meaning_th": "นอกเวลา, พาร์ตไทม์ (คำย่อคือ PT)",
     "example": "She got a part-time barista job at a café near campus.",
     "example_th": "เธอได้งานพาร์ตไทม์เป็นบาริสต้าที่คาเฟ่ใกล้มหาลัยด้วย",
     "extra_examples": [
@@ -64105,7 +64105,7 @@
     "reading_th": "เฟซ (สึ)",
     "phonetic": "/feɪz/",
     "pos": "noun",
-    "meaning_th": "มุมมอง, ขั้นตอน, ระยะของโรค",
+    "meaning_th": "ระยะ, ช่วง, ขั้นตอน, ระยะของโรค",
     "example": "Don't stress too much, picky eating is just a toddler phase.",
     "example_th": "อย่าเครียดมากเลย เรื่องเลือกกินเป็นแค่ช่วงวัยนึงของเด็กเล็กเท่านั้นแหละ",
     "extra_examples": [
@@ -64185,7 +64185,7 @@
     "reading_th": "พิล",
     "phonetic": "/pɪl/",
     "pos": "noun",
-    "meaning_th": "ยาเม็ด, ปอกเปลือก",
+    "meaning_th": "ยาเม็ด",
     "example": "I always have to drink plenty of water to swallow big pills.",
     "example_th": "ฉันต้องดื่มน้ำตามเยอะๆ ทุกทีเวลาต้องกลืนยาเม็ดใหญ่ๆ",
     "extra_examples": [
@@ -65185,7 +65185,7 @@
     "reading_th": "พั้ง (ขึ)",
     "phonetic": "/pʌŋk/",
     "pos": "noun",
-    "meaning_th": "วัสดุสำหรับจุดไฟ",
+    "meaning_th": "ดนตรีพังก์, สไตล์พังก์, เด็กเกเร",
     "example": "My dad still blasts nineties punk rock while washing the car.",
     "example_th": "พ่อฉันยังเปิดเพลงพังก์ร็อกยุคเก้าศูนย์ดังลั่นตอนล้างรถอยู่เลย",
     "extra_examples": [
@@ -65405,7 +65405,7 @@
     "reading_th": "เร้ สิส (สึ) (ถึ)",
     "phonetic": "/ˈreɪsɪst/",
     "pos": "adjective",
-    "meaning_th": "ผู้เหยียดผิว",
+    "meaning_th": "ที่เหยียดผิว, ที่เหยียดเชื้อชาติ",
     "example": "Everyone left the table after he made that racist joke.",
     "example_th": "ทุกคนลุกออกจากโต๊ะกันหมดเลยหลังจากเขาเล่นมุกเหยียดผิวนั้น",
     "extra_examples": [
@@ -65451,7 +65451,7 @@
     "extra_examples": [
       {
         "en": "We took a scenic rail trip right through the Swiss Alps.",
-        "th": "เรานั่งรถไฟชมวิวสวยๆ ทะลุเทือกเขาแอลป์สวิสเซอร์แลนด์มา"
+        "th": "เรานั่งรถไฟชมวิวสวยๆ ทะลุเทือกเขาแอลป์สวิตเซอร์แลนด์มา"
       },
       {
         "en": "Hang your wet towels over the balcony rail to dry.",
@@ -65745,7 +65745,7 @@
     "reading_th": "หริ คะ เฝ่อ (ร)",
     "phonetic": "/rɪˈkʌvər/",
     "pos": "verb",
-    "meaning_th": "ชดใช้, ได้คืน, ทำให้ใช้ได้อีก",
+    "meaning_th": "ฟื้นตัว, หายป่วย, ได้คืน, กู้คืน",
     "example": "Hope you recover quickly from that awful summer cold!",
     "example_th": "ขอให้หายไวๆ จากหวัดหน้าร้อนตัวร้ายนี้นะ!",
     "extra_examples": [
@@ -66307,7 +66307,7 @@
     "pos": "noun",
     "meaning_th": "การช่วยชีวิต, ช่วยชีวิต",
     "example": "We adopted our sweet rescue dog from the shelter last spring.",
-    "example_th": "เรารับเลี้ยงหมาช่วยชีวิตสุดน่ารักตัวนี้มาจากศูนย์พักพิงเมื่อฤดูใบไม้ผลิที่แล้ว",
+    "example_th": "เรารับเลี้ยงหมาที่ถูกช่วยเหลือมาสุดน่ารักตัวนี้มาจากศูนย์พักพิงเมื่อฤดูใบไม้ผลิที่แล้ว",
     "extra_examples": [
       {
         "en": "Thanks for coming to my rescue with that spare phone charger!",
@@ -66345,7 +66345,7 @@
     "reading_th": "เร้ะ สิ เดิ่น (ถึ)",
     "phonetic": "/ˈrezɪdənt/",
     "pos": "adjective",
-    "meaning_th": "ผู้พักอาศัย",
+    "meaning_th": "ที่พักอาศัยอยู่, ประจำ",
     "example": "Ask Jake—he's our resident tech expert whenever printers break.",
     "example_th": "ถามเจคเลย รายนั้นเป็นผู้เชี่ยวชาญด้านไอทีประจำออฟฟิศเวลาเครื่องปรินต์พัง",
     "extra_examples": [
@@ -66845,7 +66845,7 @@
     "reading_th": "โหร่ว แม้น (สึ)",
     "phonetic": "/ˈrəʊmæns/",
     "pos": "noun",
-    "meaning_th": "การผจญภัย, เรื่องรักใคร่, กลุ่มภาษาที่ลืบทอดมาจากภาษาละติน",
+    "meaning_th": "เรื่องรักใคร่, โรแมนติก, กลุ่มภาษาที่สืบทอดมาจากภาษาละติน",
     "example": "I'm definitely in the mood for a cheesy romance movie tonight.",
     "example_th": "คืนนี้ฉันอยากดูหนังรักโรแมนติกซึ้งๆ หวานๆ สักเรื่องจัง",
     "extra_examples": [
@@ -66925,7 +66925,7 @@
     "reading_th": "ระ เบ่อ (ร)",
     "phonetic": "/ˈrʌbər/",
     "pos": "adjective",
-    "meaning_th": "ถุงยางอนามัย, ยาง, รองเท้าหุ้มกันน้ำ",
+    "meaning_th": "ที่ทำจากยาง, เกี่ยวกับยาง",
     "example": "Put on rubber boots before walking through that muddy trail.",
     "example_th": "ใส่รองเท้าบูทยางก่อนเดินลุยทางโคลนนั้นนะ",
     "extra_examples": [
@@ -67065,7 +67065,7 @@
     "reading_th": "แซ้ เถิส (สึ) ฟาย",
     "phonetic": "/ˈsætɪsfaɪ/",
     "pos": "verb",
-    "meaning_th": "ทำให้พอใจ, ้ตอบสนองความต้องการ, ทำให้แน่ใจ",
+    "meaning_th": "ทำให้พอใจ, ตอบสนองความต้องการ, ทำให้แน่ใจ",
     "example": "One tiny cookie won't satisfy my sweet tooth tonight!",
     "example_th": "คุกกี้ชิ้นจิ๋วแค่อันเดียวเอาความอยากของหวานฉันคืนนี้ไม่อยู่หรอก!",
     "extra_examples": [
@@ -67185,7 +67185,7 @@
     "reading_th": "สคีม",
     "phonetic": "/skiːm/",
     "pos": "noun",
-    "meaning_th": "รายการ",
+    "meaning_th": "แผนการ, โครงการ, ผัง, กลอุบาย",
     "example": "I love the bright blue and yellow color scheme in your kitchen.",
     "example_th": "ฉันชอบโทนสีฟ้าเหลืองสดใสในห้องครัวเธอจัง",
     "extra_examples": [
@@ -67565,9 +67565,9 @@
     "reading_th": "เซ้ะ เถอะ เหล่อ (ร)",
     "phonetic": "/ˈsetlər/",
     "pos": "noun",
-    "meaning_th": "ผู้จัดการ",
+    "meaning_th": "ผู้ตั้งถิ่นฐาน, ผู้บุกเบิก",
     "example": "Every new settler in our town gets invited to the block party.",
-    "example_th": "คนที่เพิ่งย้ายมาอยู่ใหม่ในเมืองเราทุกคนจะได้เชิญไปงานปาร์ตี้ประจำซอย",
+    "example_th": "คนที่เพิ่งย้ายมาอยู่ใหม่ในเมืองเราทุกคนจะได้รับเชิญไปงานปาร์ตี้ประจำซอย",
     "extra_examples": [
       {
         "en": "Early settlers built those stone walls along the hiking trail.",
@@ -67765,7 +67765,7 @@
     "reading_th": "ช้อ ขิ่ง",
     "phonetic": "/ˈʃɑːkɪŋ/",
     "pos": "adjective",
-    "meaning_th": "ซึ่งตกใจสุดขีด",
+    "meaning_th": "ที่น่าตกใจสุดขีด, ซึ่งทำให้ตกใจสุดขีด",
     "example": "Honestly, that plot twist in the season finale was totally shocking!",
     "example_th": "พูดจริงๆ นะ จุดหักมุมในตอนจบซีซั่นนั้นช็อกคนดูสุดๆ ไปเลย!",
     "extra_examples": [
@@ -68005,7 +68005,7 @@
     "reading_th": "ซิล (ขึ)",
     "phonetic": "/sɪlk/",
     "pos": "noun",
-    "meaning_th": "ผ้าไหม, เส้นไหม, ซังข้าวโพด",
+    "meaning_th": "ผ้าไหม, เส้นไหม, ไหมข้าวโพด",
     "example": "This silk pillowcase feels so soft on my face.",
     "example_th": "ปลอกหมอนผ้าไหมใบนี้สัมผัสนุ่มสบายหน้ามากเลย",
     "extra_examples": [
@@ -68025,7 +68025,7 @@
     "reading_th": "สิ่น เซี้ย (ร)",
     "phonetic": "/sɪnˈsɪr/",
     "pos": "adjective",
-    "meaning_th": "จริงใจ, บริสุทธ์, แท้จริง",
+    "meaning_th": "จริงใจ, บริสุทธิ์, แท้จริง",
     "example": "He gave a really sincere apology after the argument.",
     "example_th": "เขาขอโทษอย่างจริงใจมากหลังจากที่ทะเลาะกันไป",
     "extra_examples": [
@@ -68094,7 +68094,7 @@
         "th": "ช่วงนี้ฉันรู้สึกเหมือนตกเป็นทาสกล่องข้อความอีเมลตัวเองเลย!"
       },
       {
-        "en": "Nobody should have to work like a slave everyday.",
+        "en": "Nobody should have to work like a slave every day.",
         "th": "ไม่ควรมีใครต้องทำงานหนักเยี่ยงทาสทุกวี่ทุกวันแบบนี้เลย"
       }
     ]
@@ -68205,7 +68205,7 @@
     "reading_th": "โซ้ว ค้อล (ดึ)",
     "phonetic": "/ˌsəʊ ˈkɔːld/",
     "pos": "adjective",
-    "meaning_th": "เรียกไม่ถูก, เป็นที่รู้จักแพร่หลาย",
+    "meaning_th": "ที่เรียกว่า, ที่อ้างว่าเป็น",
     "example": "That so-called expert didn't even know the basics!",
     "example_th": "คนที่เรียกตัวเองว่าผู้เชี่ยวชาญคนนั้นไม่รู้แม้กระทั่งเรื่องพื้นฐานเลย!",
     "extra_examples": [
@@ -68785,7 +68785,7 @@
     "reading_th": "สึ แตน (สึ)",
     "phonetic": "/stæns/",
     "pos": "noun",
-    "meaning_th": "ท่าตีลูกกอล์ฟ",
+    "meaning_th": "จุดยืน, ท่าทาง, ท่ายืน",
     "example": "What's your stance on working from home full-time?",
     "example_th": "เธอมีความเห็นยังไงเรื่องการทำงานจากที่บ้านแบบเต็มเวลา?",
     "extra_examples": [
@@ -68965,7 +68965,7 @@
     "reading_th": "สึ ติฟ (ฝึ)",
     "phonetic": "/stɪf/",
     "pos": "adjective",
-    "meaning_th": "ศพ (ใช้เกี่ยวกับอาชญากรรม)",
+    "meaning_th": "แข็ง, ตึง, ปวดเมื่อย",
     "example": "My shoulders feel so stiff after sitting all day.",
     "example_th": "นั่งทำงานทั้งวันทำเอาไหล่ฉันตึงแข็งไปหมดเลย",
     "extra_examples": [
@@ -69445,7 +69445,7 @@
     "reading_th": "เส่อ (ร) ร้าว (หนึ) ดิ่ง",
     "phonetic": "/səˈraʊndɪŋ/",
     "pos": "adjective",
-    "meaning_th": "ี่ซึ่งล้อมรอบ",
+    "meaning_th": "ที่ล้อมรอบ, โดยรอบ",
     "example": "We hiked through the surrounding hills all afternoon.",
     "example_th": "เราเดินป่าชมวิวตามเนินเขารอบๆ ตลอดทั้งบ่ายเลย",
     "extra_examples": [
@@ -71105,7 +71105,7 @@
     "reading_th": "ยู เหนอะ เฟ้อ (ร) เสิ่ล",
     "phonetic": "/ˌjuːnɪˈvɜːrsl/",
     "pos": "adjective",
-    "meaning_th": "ี่เป็นสากล, ข้อต่อเอนกประสงค์",
+    "meaning_th": "ที่เป็นสากล, ทั่วไป, อเนกประสงค์",
     "example": "Music is basically a universal language we all feel.",
     "example_th": "ดนตรีก็เหมือนภาษาสากลที่พวกเราทุกคนสัมผัสได้เหมือนกันหมดแหละ",
     "extra_examples": [
@@ -71145,7 +71145,7 @@
     "reading_th": "เอิ่น โน้ว (หนึ)",
     "phonetic": "/ˌʌnˈnəʊn/",
     "pos": "adjective",
-    "meaning_th": "ที่ไม่รู้, ที่ไม่เป็นเป็นรู้จัก, สิ่งที่ไม่รู้จัก",
+    "meaning_th": "ที่ไม่รู้, ที่ไม่เป็นที่รู้จัก, สิ่งที่ไม่รู้จัก",
     "example": "Don't answer calls from an unknown phone number.",
     "example_th": "อย่ารับสายจากเบอร์โทรศัพท์ที่ไม่รู้จักนะ",
     "extra_examples": [
@@ -71185,7 +71185,7 @@
     "reading_th": "อ๊ะ เผว่อ (ร) ด (ดึ) (สึ)",
     "phonetic": "/ˈʌpwərdz/",
     "pos": "adverb",
-    "meaning_th": "ทางเหนือขึ้นไป",
+    "meaning_th": "ขึ้นไปข้างบน, สูงขึ้น",
     "example": "Look upwards—did you just see that shooting star?",
     "example_th": "มองขึ้นไปข้างบนสิ เมื่อกี้เธอเห็นดาวตกดวงนั้นไหม?",
     "extra_examples": [
@@ -71505,7 +71505,7 @@
     "reading_th": "เฟ้อ (ร) ฉู่ เหวิ่ล",
     "phonetic": "/ˈvɜːrtʃuəl/",
     "pos": "adjective",
-    "meaning_th": "โดยแท้จริง",
+    "meaning_th": "เสมือนจริง, จำลอง",
     "example": "We're having a virtual team meeting over Zoom today.",
     "example_th": "วันนี้พวกเรามีประชุมทีมออนไลน์ผ่าน Zoom นะ",
     "extra_examples": [
@@ -71985,7 +71985,7 @@
     "reading_th": "ฮูม",
     "phonetic": "/huːm/",
     "pos": "pronoun",
-    "meaning_th": "ใคร  (ทำหน้าที่เป็นกรรมของ who)",
+    "meaning_th": "ใคร (ทำหน้าที่เป็นกรรมของ who)",
     "example": "To whom should I address this thank-you email today?",
     "example_th": "วันนี้ฉันควรจ่าหน้าอีเมลขอบคุณฉบับนี้ถึงใครดีเหรอ?",
     "extra_examples": [
@@ -72125,7 +72125,7 @@
     "reading_th": "ไวซ",
     "phonetic": "/waɪz/",
     "pos": "adjective",
-    "meaning_th": "เฉลียวฉลาด, ท่าทาง, วิธี",
+    "meaning_th": "เฉลียวฉลาด, รอบรู้",
     "example": "Leaving early to beat rush hour was definitely a wise move.",
     "example_th": "ออกเดินทางแต่เช้าเพื่อหนีรถติดนี่คิดถูกมากๆ เลย",
     "extra_examples": [
@@ -72625,7 +72625,7 @@
     "reading_th": "เออะ ค้าว (หนึ) เถอะ เบิ่ล",
     "phonetic": "/əˈkaʊntəbl/",
     "pos": "adjective",
-    "meaning_th": "ที่สามารถอธิบายได้",
+    "meaning_th": "ที่ต้องรับผิดชอบ, มีความรับผิดชอบ",
     "example": "Everyone on the team needs to be held accountable for deadlines.",
     "example_th": "ทุกคนในทีมต้องรับผิดชอบต่อกำหนดส่งงานร่วมกันนะ",
     "extra_examples": [
@@ -73065,7 +73065,7 @@
     "reading_th": "เออะ เฟ้ค (ขึ) เฉิ่น",
     "phonetic": "/əˈfekʃn/",
     "pos": "noun",
-    "meaning_th": "ความรัก, โรค, อารมณ์",
+    "meaning_th": "ความรัก, ความผูกพัน, ความเอ็นดู",
     "example": "That golden retriever shows affection by leaning right against your legs.",
     "example_th": "น้องโกลเด้นตัวนั้นแสดงความรักด้วยการเดินมาพิงขาเราตลอดเลย",
     "extra_examples": [
@@ -73105,7 +73105,7 @@
     "reading_th": "เออะ เกร๊ะ เฉิ่น",
     "phonetic": "/əˈɡreʃn/",
     "pos": "noun",
-    "meaning_th": "การบุกรุก",
+    "meaning_th": "ความก้าวร้าว, การรุกราน",
     "example": "Some dogs show aggression only when they feel cornered or scared.",
     "example_th": "หมาบางตัวจะก้าวร้าวก็ต่อเมื่อมันรู้สึกจนมุมหรือกลัวเท่านั้นแหละ",
     "extra_examples": [
@@ -73305,7 +73305,7 @@
     "reading_th": "เออะ เล้ะ เจอะ ดลี่",
     "phonetic": "/əˈledʒɪdli/",
     "pos": "adverb",
-    "meaning_th": "ถูกกล่าวหา",
+    "meaning_th": "ตามที่ถูกกล่าวหา, ว่ากันว่า",
     "example": "The driver allegedly ran a red light right before the crash.",
     "example_th": "เห็นว่าคนขับน่าจะฝ่าไฟแดงก่อนเกิดอุบัติเหตุชนกัน",
     "extra_examples": [
@@ -73325,7 +73325,7 @@
     "reading_th": "เออะ ล้าย เหยิ่น (สึ)",
     "phonetic": "/əˈlaɪəns/",
     "pos": "noun",
-    "meaning_th": "สหพันธ์, สมาชิก, ความสัมพันธ์ใกล้ชิด",
+    "meaning_th": "พันธมิตร, สหพันธ์, ความสัมพันธ์ใกล้ชิด",
     "example": "The two local coffee shops formed an alliance to share delivery costs.",
     "example_th": "ร้านกาแฟแถวนี้สองร้านจับมือเป็นพันธมิตรกันเพื่อช่วยแชร์ค่าส่งของ",
     "extra_examples": [
@@ -73394,7 +73394,7 @@
         "th": "เช็กน้ำหนักกระเป๋าที่สายการบินให้ก่อนยัดรองเท้าเพิ่มลงไปนะ"
       },
       {
-        "en": "The company gives us a monthly internet allowance for working home.",
+        "en": "The company gives us a monthly internet allowance for working from home.",
         "th": "บริษัทให้ค่าเน็ตเป็นเบี้ยเลี้ยงรายเดือนสำหรับคนทำงานที่บ้านด้วย"
       }
     ]
@@ -73405,7 +73405,7 @@
     "reading_th": "แอ๊ หล่าย",
     "phonetic": "/ˈælaɪ/",
     "pos": "noun",
-    "meaning_th": "อวัยวะที่สัมพันธ์กัน, คนหรือประเทศที่อยู่ในกลุ่มเดียวกัน, ทำให้รวมตัวกัน",
+    "meaning_th": "พันธมิตร, คนหรือประเทศที่อยู่ในกลุ่มเดียวกัน",
     "example": "Having a supportive manager is a huge ally in your career.",
     "example_th": "การมีหัวหน้าที่คอยสนับสนุนเป็นกำลังเสริมที่สำคัญมากในหน้าที่การงานเลย",
     "extra_examples": [
@@ -73425,7 +73425,7 @@
     "reading_th": "เออะ ลู้ หมิ เหนิ่ม",
     "phonetic": "/ˌæljəˈmɪniəm/",
     "pos": "noun",
-    "meaning_th": "อลูมิเนียม",
+    "meaning_th": "อะลูมิเนียม",
     "example": "Please toss those empty aluminium cans into the blue recycling bin.",
     "example_th": "ช่วยทิ้งกระป๋องอะลูมิเนียมเปล่าๆ พวกนั้นลงถังรีไซเคิลสีฟ้าทีนะ",
     "extra_examples": [
@@ -73705,7 +73705,7 @@
     "reading_th": "แอ๊ เผลอะ เขอะ เบิ่ล",
     "phonetic": "/ˈæplɪkəbl/",
     "pos": "adjective",
-    "meaning_th": "ที่สามารถนับไปปรับใช้ได้",
+    "meaning_th": "ที่สามารถนำไปปรับใช้ได้, ที่ใช้บังคับได้",
     "example": "Just skip that section if it isn't applicable to your situation.",
     "example_th": "ถ้าข้อไหนไม่ตรงกับกรณีของเธอก็ข้ามส่วนนั้นไปได้เลยนะ",
     "extra_examples": [
@@ -73825,7 +73825,7 @@
     "reading_th": "เอ่อ (ร) เร้",
     "phonetic": "/əˈreɪ/",
     "pos": "noun",
-    "meaning_th": "เครื่องแต่งกาย, การจัดเรียงตามลำดับ, แต่งกาย",
+    "meaning_th": "ชุด, การจัดเรียงตามลำดับ, ความหลากหลาย",
     "example": "The bakery has an incredible array of fresh pastries this morning.",
     "example_th": "เช้านี้ร้านเบเกอรี่มีขนมอบสดใหม่วางเรียงรายให้เลือกเยอะมากเลย",
     "extra_examples": [
@@ -74325,7 +74325,7 @@
     "reading_th": "แบ๊ คัพ (ผึ)",
     "phonetic": "/ˈbækʌp/",
     "pos": "noun",
-    "meaning_th": "สนับสนุน, สำรอง",
+    "meaning_th": "การสำรอง, ตัวสำรอง, สิ่งสำรอง",
     "example": "Always keep a backup of your photos on an external drive.",
     "example_th": "สำรองรูปถ่ายเก็บไว้ในฮาร์ดดิสก์พกพาเสมอเถอะนะ",
     "extra_examples": [
@@ -74365,7 +74365,7 @@
     "reading_th": "แบ๊ เหลิท (ถึ)",
     "phonetic": "/ˈbælət/",
     "pos": "noun",
-    "meaning_th": "วิธีลงคะแนนเสียงแบบลับ, ลงคะแนน",
+    "meaning_th": "บัตรลงคะแนน, การลงคะแนนเสียงแบบลับ",
     "example": "Did you mail in your ballot yet, or are you going?",
     "example_th": "เธอส่งบัตรลงคะแนนทางไปรษณีย์ไปหรือยัง หรือว่าจะไปเลือกตั้งเอง",
     "extra_examples": [
@@ -74385,7 +74385,7 @@
     "reading_th": "แบ๊ เหน่อ (ร)",
     "phonetic": "/ˈbænər/",
     "pos": "noun",
-    "meaning_th": "ธง, พาดหัวข่าว, ที่ดีหรือเด่นเป็นพิเศษ",
+    "meaning_th": "ป้ายผ้า, ธง, พาดหัวข่าว",
     "example": "We hung a giant welcome banner right across the living room.",
     "example_th": "เราแขวนป้ายผ้าต้อนรับอันเบ้อเริ่มพาดกลางห้องนั่งเล่นเลย",
     "extra_examples": [
@@ -74407,7 +74407,7 @@
     "pos": "adjective",
     "meaning_th": "เปลือยเปล่า, โกร๋น, น้อยมาก",
     "example": "The apartment walls look pretty bare without any framed posters yet.",
-    "example_th": "ผนังห้องดูโล่งจังเลยพอที่ยังไม่ได้ติดโปสเตอร์ใส่กรอบ",
+    "example_th": "ผนังห้องดูโล่งจังเลยตอนที่ยังไม่ได้ติดโปสเตอร์ใส่กรอบ",
     "extra_examples": [
       {
         "en": "Don't walk out on the hot pavement in bare feet!",
@@ -74431,7 +74431,7 @@
     "extra_examples": [
       {
         "en": "Oil prices per barrel jumped again on the morning news.",
-        "th": "ข่าวเมื่อเช้าบอกว่าความคืบหน้าราคาน้ำมันต่อบาร์เรลพุ่งขึ้นอีกแล้ว"
+        "th": "ข่าวเมื่อเช้าบอกว่าราคาน้ำมันต่อบาร์เรลพุ่งขึ้นอีกแล้ว"
       },
       {
         "en": "That old oak barrel in the yard makes a cool table.",
@@ -74525,7 +74525,7 @@
     "reading_th": "บีส (สึ) (ถึ)",
     "phonetic": "/biːst/",
     "pos": "noun",
-    "meaning_th": "สัตว์, คนเลวทราม, ผู้หญิงที่น่าเกลียด",
+    "meaning_th": "สัตว์ร้าย, สัตว์, คนเลวทราม",
     "example": "Their new guard dog looks like a giant beast, yet he's sweet.",
     "example_th": "หมาเฝ้าบ้านตัวใหม่ของเขาตัวใหญ่ยังกับสัตว์ประหลาด แต่จริงๆ ขี้อ้อนมาก",
     "extra_examples": [
@@ -74705,7 +74705,7 @@
     "reading_th": "บ่าย ย้อ เกรอะ ฝี่",
     "phonetic": "/baɪˈɑːɡrəfi/",
     "pos": "noun",
-    "meaning_th": "อัตชีวประวัติ",
+    "meaning_th": "ชีวประวัติ",
     "example": "I'm reading a super interesting biography about a famous chef right now.",
     "example_th": "ตอนนี้ฉันกำลังอ่านหนังสือชีวประวัติของเชฟชื่อดังคนหนึ่ง สนุกมากเลย",
     "extra_examples": [
@@ -75005,7 +75005,7 @@
     "reading_th": "บรีช (ฉึ)",
     "phonetic": "/briːtʃ/",
     "pos": "noun",
-    "meaning_th": "รอยแตก, ทำให้แตก",
+    "meaning_th": "การละเมิด, รอยแตก",
     "example": "Sharing customer emails without asking is a serious privacy breach.",
     "example_th": "การเอาอีเมลลูกค้าไปแชร์โดยไม่ขออนุญาตเป็นการละเมิดความเป็นส่วนตัวร้ายแรงเลยนะ",
     "extra_examples": [
@@ -75085,7 +75085,7 @@
     "reading_th": "บร๊าว เส่อ (ร)",
     "phonetic": "/ˈbraʊzər/",
     "pos": "noun",
-    "meaning_th": "โปรแกรมที่ช่วยค้นหาหรืออ่านเอกสารบนอินเตอร์เนต",
+    "meaning_th": "เว็บเบราว์เซอร์, โปรแกรมที่ช่วยค้นหาหรืออ่านเอกสารบนอินเทอร์เน็ต",
     "example": "Try clearing your browser cache if the payment page freezes.",
     "example_th": "ลองล้างแคชในเบราว์เซอร์ดูสิ ถ้าหน้าจ่ายเงินมันค้าง",
     "extra_examples": [
@@ -75125,7 +75125,7 @@
     "reading_th": "บัค (ขึ)",
     "phonetic": "/bʌk/",
     "pos": "noun",
-    "meaning_th": "หนังสัตว์, สัตว์ตัวผู้, สิ่งที่ทำจากหนังสัตว์",
+    "meaning_th": "สัตว์ตัวผู้ (เช่น กวางตัวผู้), ดอลลาร์ (ไม่เป็นทางการ)",
     "example": "Hey, can I borrow five bucks until I hit an ATM?",
     "example_th": "เฮ้ ขอยืมเงินสักห้าเหรียญก่อนได้ไหม เดี๋ยวแวะกดเอทีเอ็มคืนให้",
     "extra_examples": [
@@ -75185,7 +75185,7 @@
     "reading_th": "บั่ล (ขึ)",
     "phonetic": "/bʌlk/",
     "pos": "noun",
-    "meaning_th": "ความจุ",
+    "meaning_th": "ปริมาณมาก, ขนาดใหญ่, ส่วนใหญ่",
     "example": "Buying toilet paper and detergent in bulk saves so much money.",
     "example_th": "ซื้อทิชชูกับน้ำยาซักผ้าแพ็กใหญ่ยกลังทีเดียวประหยัดเงินไปได้เยอะเลยนะ",
     "extra_examples": [
@@ -75385,7 +75385,7 @@
     "reading_th": "แค้ เผอะ เถอะ หลิส (สึ) (ถึ)",
     "phonetic": "/ˈkæpɪtəlɪst/",
     "pos": "adjective",
-    "meaning_th": "คนร่ำรวย, ผู้ลงทุน",
+    "meaning_th": "เกี่ยวกับระบบทุนนิยม, แบบทุนนิยม",
     "example": "We live in a super competitive capitalist economy these days.",
     "example_th": "ทุกวันนี้เราใช้ชีวิตอยู่ในระบบเศรษฐกิจทุนนิยมที่แข่งขันกันสูงมาก",
     "extra_examples": [
@@ -75435,7 +75435,7 @@
       },
       {
         "en": "Oops, I left my umbrella in the second train carriage.",
-        "th": "อุ๊ย ฉันลืมร่มไว้ในตู้รถไฟขบวนที่สองซะแล้ว"
+        "th": "อุ๊ย ฉันลืมร่มไว้ในรถไฟตู้ที่สองซะแล้ว"
       }
     ]
   },
@@ -75685,7 +75685,7 @@
     "reading_th": "แค้ เหริค (ขึ) เถ่อ (ร) ราย (สึ)",
     "phonetic": "/ˈkærəktəraɪz/",
     "pos": "verb",
-    "meaning_th": "แสดงลักษณะพิเศษ, ชื่นชมกับลักษณะพิเศษ",
+    "meaning_th": "แสดงลักษณะพิเศษ, อธิบายลักษณะ",
     "example": "How would you characterize the team's mood after yesterday's big win?",
     "example_th": "เธอจะอธิบายบรรยากาศของทีมหลังชนะนัดใหญ่เมื่อวานว่ายังไงดี",
     "extra_examples": [
@@ -75705,7 +75705,7 @@
     "reading_th": "ชา (ร) ม",
     "phonetic": "/tʃɑːrm/",
     "pos": "noun",
-    "meaning_th": "เสน่ห์, เวทย์มนตร์, เครื่องรางของขลัง",
+    "meaning_th": "เสน่ห์, เวทมนตร์, เครื่องรางของขลัง",
     "example": "That tiny wooden café has so much cozy old-town charm.",
     "example_th": "คาเฟ่ไม้หลังเล็กๆ นั้นมีเสน่ห์แบบย่านเมืองเก่าอบอุ่นมากเลย",
     "extra_examples": [
@@ -75885,7 +75885,7 @@
     "reading_th": "แคลช (ฉึ)",
     "phonetic": "/klæʃ/",
     "pos": "noun",
-    "meaning_th": "ขัดแย้ง, ตัดกัน (สี)",
+    "meaning_th": "การปะทะ, ความขัดแย้ง, การตัดกัน (สี)",
     "example": "Sorry, I have a schedule clash with my dentist appointment.",
     "example_th": "ขอโทษนะ เวลาชนกับนัดหมอฟันของฉันพอดีเลย",
     "extra_examples": [
@@ -75925,7 +75925,7 @@
     "reading_th": "คลิง",
     "phonetic": "/klɪŋ/",
     "pos": "verb",
-    "meaning_th": "ทำให้ติดแน่น",
+    "meaning_th": "เกาะติด, ยึดติด, แนบติด",
     "example": "Wet shirts always cling to your back in this humid weather.",
     "example_th": "อากาศชื้นๆ แบบนี้เสื้อเปียกเหงื่อชอบแนบติดหลังทุกทีเลย",
     "extra_examples": [
@@ -75945,7 +75945,7 @@
     "reading_th": "คลิ เหนอะ เขิ่ล",
     "phonetic": "/ˈklɪnɪkl/",
     "pos": "adjective",
-    "meaning_th": "ที่เกี่ยวกับคลินิค",
+    "meaning_th": "ที่เกี่ยวกับคลินิก, ทางคลินิก",
     "example": "Every new medicine goes through strict clinical trials before approval.",
     "example_th": "ยาใหม่ทุกตัวต้องผ่านการทดลองทางคลินิกอย่างเข้มงวดก่อนได้รับการอนุมัติ",
     "extra_examples": [
@@ -76045,7 +76045,7 @@
     "reading_th": "ค้อค (ขึ) เทล",
     "phonetic": "/ˈkɑːkteɪl/",
     "pos": "noun",
-    "meaning_th": "อาหารเรียกน้ำย่อย, เครื่องดื่มเหล้าผสมผลไม้, เล็กๆ",
+    "meaning_th": "เครื่องดื่มค็อกเทล, อาหารเรียกน้ำย่อย",
     "example": "Do you want to grab a quick cocktail at that rooftop bar after work?",
     "example_th": "หลังเลิกงานแวะไปจิบค็อกเทลที่รูฟท็อปบาร์ร้านนั้นสักแก้วไหม",
     "extra_examples": [
@@ -77685,7 +77685,7 @@
     "reading_th": "ค้อ ผี่ ราย (ถึ)",
     "phonetic": "/ˈkɑːpiraɪt/",
     "pos": "noun",
-    "meaning_th": "ีลิขสิทธิ์, ซึ่งมีการคุ้มครองลิขสิทธิ์, ปกป้องลิขสิทธิ์",
+    "meaning_th": "ลิขสิทธิ์",
     "example": "Make sure we only use copyright-free music in the background of our promo video.",
     "example_th": "ดูให้ดีนะว่าเพลงแบ็กกราวด์ในวิดีโอโปรโมตของเราใช้เพลงที่ไม่มีลิขสิทธิ์",
     "extra_examples": [
@@ -78031,7 +78031,7 @@
     "extra_examples": [
       {
         "en": "My baby nephew just learned how to crawl across the living room rug!",
-        "th": "หลานชายตัวเล็กเพิ่งหัดคลานข้ามพรหมห้องนั่งเล่นได้แล้วนะ!"
+        "th": "หลานชายตัวเล็กเพิ่งหัดคลานข้ามพรมห้องนั่งเล่นได้แล้วนะ!"
       },
       {
         "en": "I just want to crawl back into bed and sleep until noon today.",
@@ -78185,7 +78185,7 @@
     "reading_th": "คริส (สึ) เติ่ล",
     "phonetic": "/ˈkrɪstl/",
     "pos": "noun",
-    "meaning_th": "คริสตัล, ผลึก, หน้าปัทม์นาฬิกา",
+    "meaning_th": "คริสตัล, ผลึก, หน้าปัดนาฬิกา",
     "example": "My sister collects shiny purple crystal stones and keeps them on her windowsill.",
     "example_th": "น้องสาวฉันสะสมหินคริสตัลสีม่วงวาวๆ แล้ววางเรียงไว้ตรงขอบหน้าต่างเต็มเลย",
     "extra_examples": [
@@ -78211,7 +78211,7 @@
     "extra_examples": [
       {
         "en": "There's a cult favorite bakery hidden down that alley that sells out before ten.",
-        "th": "มีร้านเบเกอรี่ขวัญใจสายลับซ่อนอยู่ในซอยนั้น ขายหมดตั้งแต่ก่อนสิบโมงทุกวันเลย"
+        "th": "มีร้านเบเกอรี่ขวัญใจคนเฉพาะกลุ่มซ่อนอยู่ในซอยนั้น ขายหมดตั้งแต่ก่อนสิบโมงทุกวันเลย"
       },
       {
         "en": "The show got canceled after one season, yet gained a massive cult following.",
@@ -78365,7 +78365,7 @@
     "reading_th": "เดอะ บรี๊",
     "phonetic": "/dəˈbriː/",
     "pos": "noun",
-    "meaning_th": "ซากสลักหักพัง",
+    "meaning_th": "ซากปรักหักพัง, เศษซาก",
     "example": "Watch your tires on the highway—there's still storm debris scattered near the shoulder.",
     "example_th": "ขับบนทางด่วนระวังยางรถหน่อยนะ ยังมีเศษซากกิ่งไม้จากพายุเกลื่อนอยู่ตรงไหล่ทางอยู่เลย",
     "extra_examples": [
@@ -78385,7 +78385,7 @@
     "reading_th": "เด่บ (บึ) ยู้",
     "phonetic": "/deɪˈbjuː/",
     "pos": "noun",
-    "meaning_th": "การปรากฏตัวเป็นครั้งแรกต่อสาธารณะชนหรือวงสังคม, การวางตลาดหรือเปิดตัวสินค้า, เปิดตัว",
+    "meaning_th": "การเปิดตัว, การปรากฏตัวเป็นครั้งแรกต่อสาธารณชน",
     "example": "Our neighborhood bakery is making its big debut at the weekend street market!",
     "example_th": "ร้านเบเกอรี่แถวบ้านเราจะไปเปิดตัวออกบูธครั้งแรกที่ตลาดนัดสุดสัปดาห์นี้ด้วยนะ!",
     "extra_examples": [
@@ -78715,7 +78715,7 @@
       },
       {
         "en": "Procrastination is my biggest inner demon whenever I have taxes to file.",
-        "th": "ความขี้เกียจผัดวันประกันพรุ่งนี่แหละมารร้ายตัวใหญ่สุดในใจฉันเวลาต้องยื่นภาษี"
+        "th": "ความขี้เกียจผลัดวันประกันพรุ่งนี่แหละมารร้ายตัวใหญ่สุดในใจฉันเวลาต้องยื่นภาษี"
       }
     ]
   },
@@ -78725,7 +78725,7 @@
     "reading_th": "ดิ น้าย เหยิ่ล",
     "phonetic": "/dɪˈnaɪəl/",
     "pos": "noun",
-    "meaning_th": "การปฎิเสธ",
+    "meaning_th": "การปฏิเสธ",
     "example": "He's still in total denial about needing reading glasses, even though he squints constantly!",
     "example_th": "เขายังปฏิเสธหัวชนฝาอยู่เลยว่าไม่ต้องใส่แว่นสายตา ทั้งที่หรี่ตาเพ่งตลอดเวลา!",
     "extra_examples": [

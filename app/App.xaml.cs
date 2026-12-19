@@ -79,10 +79,31 @@ public partial class App : System.Windows.Application
             var vocabFile = Path.Combine(baseDir, "vocab.json");
             using (var stream = typeof(App).Assembly.GetManifestResourceStream("vocab.json"))
             {
-                if (stream is not null && (!File.Exists(vocabFile) || new FileInfo(vocabFile).Length != stream.Length))
+                if (stream is not null)
                 {
-                    using var fs = File.Create(vocabFile);
-                    stream.CopyTo(fs);
+                    using var ms = new MemoryStream();
+                    stream.CopyTo(ms);
+                    var embeddedBytes = ms.ToArray();
+                    bool needsWrite = !File.Exists(vocabFile);
+                    if (!needsWrite)
+                    {
+                        var diskInfo = new FileInfo(vocabFile);
+                        if (diskInfo.Length != embeddedBytes.Length)
+                        {
+                            needsWrite = true;
+                        }
+                        else
+                        {
+                            var embeddedHash = System.Security.Cryptography.SHA256.HashData(embeddedBytes);
+                            using var existing = File.OpenRead(vocabFile);
+                            var diskHash = System.Security.Cryptography.SHA256.HashData(existing);
+                            needsWrite = !embeddedHash.AsSpan().SequenceEqual(diskHash);
+                        }
+                    }
+                    if (needsWrite)
+                    {
+                        File.WriteAllBytes(vocabFile, embeddedBytes);
+                    }
                 }
             }
 

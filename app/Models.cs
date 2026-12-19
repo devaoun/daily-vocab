@@ -204,7 +204,8 @@ public sealed class DataStore
                     foreach (var kv in loaded)
                     {
                         _transCache[kv.Key] = kv.Value;
-                        if (VocabById.TryGetValue(kv.Key, out var v))
+                        if (VocabById.TryGetValue(kv.Key, out var v) &&
+                            (string.IsNullOrWhiteSpace(v.ExampleTh) || v.ExampleTh.StartsWith("ความหมายอังกฤษ:")))
                         {
                             v.ExampleTh = kv.Value;
                         }
