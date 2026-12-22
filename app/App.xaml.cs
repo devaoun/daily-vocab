@@ -15,6 +15,7 @@ public partial class App : System.Windows.Application
     private RegisteredWaitHandle? _showWindowWait;
     private Forms.NotifyIcon? _tray;
     private DispatcherTimer? _timer;
+    private DispatcherTimer? _updateTimer;
     private DataStore? _store;
     private MainPopup? _mainPopup;
     private SettingsWindow? _settingsWindow;
@@ -139,6 +140,10 @@ public partial class App : System.Windows.Application
 
             _ = Task.Delay(3000).ContinueWith(_ =>
                 Dispatcher.BeginInvoke(() => _ = Updater.CheckForUpdateAsync(silent: true)));
+
+            _updateTimer = new DispatcherTimer { Interval = TimeSpan.FromMinutes(2) };
+            _updateTimer.Tick += (_, _) => _ = Updater.CheckForUpdateAsync(silent: true);
+            _updateTimer.Start();
         }
         catch (Exception ex)
         {
@@ -225,6 +230,8 @@ public partial class App : System.Windows.Application
             : st.IsRead;
         if (onlyIfUnread && shouldSkip) return;
 
+        _ = Updater.CheckForUpdateAsync(silent: true);
+
         bool shouldPromptQuiz = onlyIfUnread && settings.RemindUntilQuizDone && st.IsRead && !st.BatchQuizDone;
 
         if (_settingsWindow is not null)
@@ -305,6 +312,7 @@ public partial class App : System.Windows.Application
         try { _quizWindow?.Close(); } catch { }
         try { _mainPopup?.Close(); } catch { }
         _timer?.Stop();
+        _updateTimer?.Stop();
         if (_tray is not null) { _tray.Visible = false; _tray.Dispose(); }
         try { _showWindowWait?.Unregister(null); _showWindowWait = null; } catch { }
         try { _showWindowEvent?.Dispose(); _showWindowEvent = null; } catch { }
@@ -320,6 +328,7 @@ public partial class App : System.Windows.Application
     private void ExitApp()
     {
         _timer?.Stop();
+        _updateTimer?.Stop();
         if (_tray is not null) { _tray.Visible = false; _tray.Dispose(); }
         try { _showWindowWait?.Unregister(null); _showWindowWait = null; } catch { }
         try { _showWindowEvent?.Dispose(); _showWindowEvent = null; } catch { }

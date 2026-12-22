@@ -17,6 +17,9 @@ public static class Updater
 
     public static ReleaseUpdateInfo? AvailableUpdate { get; private set; }
     public static event Action? UpdateAvailableChanged;
+    private static string? _lastETag;
+    private static DateTime _lastSilentCheckUtc = DateTime.MinValue;
+    private static int _checking;
 
     private static HttpClient CreateHttpClient()
     {
@@ -44,10 +47,32 @@ public static class Updater
             return null;
         }
 
+        if (silent && (DateTime.UtcNow - _lastSilentCheckUtc) < TimeSpan.FromSeconds(45))
+            return AvailableUpdate;
+
+        if (Interlocked.CompareExchange(ref _checking, 1, 0) != 0)
+            return AvailableUpdate;
+
         try
         {
             var url = $"https://api.github.com/repos/{GitHubRepo.Trim()}/releases/latest";
-            var json = await Http.GetStringAsync(url);
+            using var req = new HttpRequestMessage(HttpMethod.Get, url);
+            if (silent && !string.IsNullOrWhiteSpace(_lastETag))
+                req.Headers.TryAddWithoutValidation("If-None-Match", _lastETag);
+
+            using var resp = await Http.SendAsync(req);
+            if (resp.StatusCode == System.Net.HttpStatusCode.NotModified)
+            {
+                _lastSilentCheckUtc = DateTime.UtcNow;
+                return AvailableUpdate;
+            }
+
+            resp.EnsureSuccessStatusCode();
+            if (resp.Headers.TryGetValues("ETag", out var etags))
+                _lastETag = etags.FirstOrDefault();
+            _lastSilentCheckUtc = DateTime.UtcNow;
+
+            var json = await resp.Content.ReadAsStringAsync();
             using var doc = JsonDocument.Parse(json);
             var root = doc.RootElement;
 
@@ -119,6 +144,10 @@ public static class Updater
             if (silent) return null;
             AppModal.ShowInfo(null, "ตรวจสอบอัปเดต", $"ไม่สามารถเชื่อมต่อเพื่อตรวจสอบอัปเดตได้:\n{ex.Message}", AppModal.ModalKind.Warning);
             return null;
+        }
+        finally
+        {
+            Interlocked.Exchange(ref _checking, 0);
         }
     }
 
