@@ -27,11 +27,11 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <Border x:Name="IconBadge" Width="28" Height="28" CornerRadius="8" Background="{DynamicResource ThemeCardBrush}" Margin="0,0,10,0" VerticalAlignment="Center">
-                    <TextBlock x:Name="IconGlyph" Text="i" Foreground="{DynamicResource ThemeAccentBrush}" FontSize="14" FontWeight="Bold" FontFamily="Segoe UI"
+                    <TextBlock x:Name="IconGlyph" Text="i" Foreground="{DynamicResource ThemeAccentBrush}" FontSize="14" FontWeight="Bold" FontFamily="{DynamicResource ThemeAppFont}"
                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
                 <TextBlock x:Name="TitleText" Grid.Column="1" Text="แจ้งเตือน" Foreground="{DynamicResource ThemeTextBrush}" FontSize="17" FontWeight="Bold"
-                           FontFamily="Segoe UI" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                           FontFamily="{DynamicResource ThemeAppFont}" VerticalAlignment="Center" TextWrapping="Wrap"/>
                 <Button Grid.Column="2" Content="✕" Width="30" Height="30" VerticalAlignment="Center"
                         Background="{DynamicResource ThemeCardBrush}" Foreground="{DynamicResource ThemeMutedBrush}" BorderThickness="0"
                         FontSize="13" FontWeight="Bold" Cursor="Hand" Click="CancelBtn_Click"/>
@@ -40,7 +40,7 @@
             <Border Background="{DynamicResource ThemeCardBrush}" CornerRadius="10" Padding="14,12" Margin="0,0,0,16">
                 <ScrollViewer MaxHeight="320" VerticalScrollBarVisibility="Auto">
                     <StackPanel>
-                        <TextBlock x:Name="MessageText" Foreground="{DynamicResource ThemeTextBrush}" FontSize="14" FontFamily="Segoe UI"
+                        <TextBlock x:Name="MessageText" Foreground="{DynamicResource ThemeTextBrush}" FontSize="14" FontFamily="{DynamicResource ThemeAppFont}"
                                    TextWrapping="Wrap" LineHeight="22"/>
                         <StackPanel x:Name="StatsPanel" Visibility="Collapsed"/>
                     </StackPanel>
@@ -48,7 +48,7 @@
             </Border>
 
             <CheckBox x:Name="OptionCheck" Visibility="Collapsed" Margin="0,-2,0,14" Cursor="Hand">
-                <TextBlock x:Name="OptionCheckText" Foreground="{DynamicResource ThemeTextBrush}" FontSize="13.5" FontFamily="Segoe UI"
+                <TextBlock x:Name="OptionCheckText" Foreground="{DynamicResource ThemeTextBrush}" FontSize="13.5" FontFamily="{DynamicResource ThemeAppFont}"
                            TextWrapping="Wrap" Margin="4,0,0,0"/>
             </CheckBox>
 
@@ -60,11 +60,11 @@
                 </Grid.ColumnDefinitions>
                 <Button x:Name="CancelBtn" Grid.Column="1" Content="ยกเลิก" Padding="16,8" Margin="0,0,8,0"
                         Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0"
-                        FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand"
+                        FontSize="14" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" Cursor="Hand"
                         Visibility="Collapsed" Click="CancelBtn_Click"/>
                 <Button x:Name="OkBtn" Grid.Column="2" Content="ตกลง" Padding="20,8"
                         Background="{DynamicResource ThemeAccentBrush}" Foreground="{DynamicResource ThemeAccentFgBrush}" BorderThickness="0"
-                        FontSize="14" FontWeight="Bold" FontFamily="Segoe UI" Cursor="Hand" Click="OkBtn_Click"/>
+                        FontSize="14" FontWeight="Bold" FontFamily="{DynamicResource ThemeAppFont}" Cursor="Hand" Click="OkBtn_Click"/>
             </Grid>
         </StackPanel>
     </Border>

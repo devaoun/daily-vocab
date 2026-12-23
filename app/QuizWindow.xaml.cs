@@ -174,7 +174,7 @@ public partial class QuizWindow : Window
                     Margin = new Thickness(0, 0, 0, 10)
                 };
                 var sp = new StackPanel();
-                var font = new System.Windows.Media.FontFamily("Segoe UI");
+                var font = DataStore.GetStyleFontFamily(DataStore.CurrentUiStyle);
 
                 sp.Children.Add(new TextBlock
                 {

@@ -11,9 +11,11 @@ public partial class SettingsWindow : Window
     private readonly DataStore _store;
     private readonly App _app;
     private string _selectedThemeId;
+    private string _selectedUiStyle;
+    private bool _showingLightThemes;
     private readonly Dictionary<string, Border> _presetCards = [];
     private readonly System.Windows.Controls.Button[] _navBtns;
-    private readonly StackPanel[] _panels;
+    private readonly UIElement[] _panels;
 
     public SettingsWindow(DataStore store, App app)
     {
@@ -23,6 +25,8 @@ public partial class SettingsWindow : Window
 
         var s = _store.GetSettings();
         _selectedThemeId = ThemePresets.Get(s.ThemeId).Id;
+        _showingLightThemes = ThemePresets.Get(_selectedThemeId).IsLight;
+        _selectedUiStyle = s.UiStyle is "modern" or "book" or "notebook" or "flashcard" or "newspaper" or "minimal" or "terminal" ? s.UiStyle : "modern";
         Topmost = s.Topmost;
 
         IntervalBox.Text = s.IntervalMinutes.ToString();
@@ -43,7 +47,11 @@ public partial class SettingsWindow : Window
         _navBtns = [NavGeneralBtn, NavThemeBtn];
         _panels = [PanelGeneral, PanelTheme];
 
+        DarkModeTabText.Text = $"Dark Mode ({ThemePresets.All.Count(p => !p.IsLight)})";
+        LightModeTabText.Text = $"Light Mode ({ThemePresets.All.Count(p => p.IsLight)})";
+        RefreshThemeModeTabs();
         BuildPresetCards();
+        RefreshStyleSelection();
         UpdatePreview();
         SelectSection("general");
         DataStore.ApplyDialogScale(this);
@@ -84,13 +92,42 @@ public partial class SettingsWindow : Window
             SelectSection(key);
     }
 
+    private void ThemeModeTab_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is System.Windows.Controls.Button btn && btn.Tag is string tag)
+        {
+            _showingLightThemes = tag == "light";
+            RefreshThemeModeTabs();
+            BuildPresetCards();
+            PresetScroll.ScrollToTop();
+        }
+    }
+
+    private void RefreshThemeModeTabs()
+    {
+        var t = DataStore.CurrentTheme;
+        var accent = DataStore.MakeBrush(t.Accent);
+        var accentFg = DataStore.MakeBrush(t.AccentFg);
+        var idleBg = DataStore.MakeBrush(t.Card);
+        var idleFg = DataStore.MakeBrush(t.Muted);
+        var border = DataStore.MakeBrush(t.Border);
+
+        DarkModeTabBtn.Background = !_showingLightThemes ? accent : idleBg;
+        DarkModeTabBtn.Foreground = !_showingLightThemes ? accentFg : idleFg;
+        DarkModeTabBtn.BorderBrush = !_showingLightThemes ? accent : border;
+
+        LightModeTabBtn.Background = _showingLightThemes ? accent : idleBg;
+        LightModeTabBtn.Foreground = _showingLightThemes ? accentFg : idleFg;
+        LightModeTabBtn.BorderBrush = _showingLightThemes ? accent : border;
+    }
+
     private void BuildPresetCards()
     {
         PresetPanel.Children.Clear();
         _presetCards.Clear();
         var font = new System.Windows.Media.FontFamily("Segoe UI");
 
-        foreach (var p in ThemePresets.All)
+        foreach (var p in ThemePresets.All.Where(p => p.IsLight == _showingLightThemes))
         {
             var card = new Border
             {
@@ -98,8 +135,8 @@ public partial class SettingsWindow : Window
                 BorderBrush = DataStore.MakeBrush(p.Border),
                 BorderThickness = new Thickness(1.5),
                 CornerRadius = new CornerRadius(10),
-                Padding = new Thickness(12, 9, 12, 9),
-                Margin = new Thickness(0, 0, 0, 8),
+                Padding = new Thickness(11, 7, 11, 7),
+                Margin = new Thickness(0, 0, 0, 6),
                 Cursor = System.Windows.Input.Cursors.Hand
             };
 
@@ -114,7 +151,7 @@ public partial class SettingsWindow : Window
 
             var info = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             info.Children.Add(new TextBlock { Text = p.Name, Foreground = DataStore.MakeBrush(p.Text), FontSize = 13, FontWeight = FontWeights.Bold, FontFamily = font });
-            info.Children.Add(new TextBlock { Text = p.Desc, Foreground = DataStore.MakeBrush(p.Muted), FontSize = 11, FontFamily = font });
+            info.Children.Add(new TextBlock { Text = p.Desc, Foreground = DataStore.MakeBrush(p.Muted), FontSize = 11, FontFamily = font, TextTrimming = TextTrimming.CharacterEllipsis });
             Grid.SetColumn(info, 1);
             grid.Children.Add(info);
 
@@ -132,6 +169,34 @@ public partial class SettingsWindow : Window
             PresetPanel.Children.Add(card);
         }
         RefreshPresetSelection();
+    }
+
+    private void StyleBtn_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is System.Windows.Controls.Button btn && btn.Tag is string style)
+        {
+            _selectedUiStyle = style;
+            RefreshStyleSelection();
+            UpdatePreview();
+        }
+    }
+
+    private void RefreshStyleSelection()
+    {
+        var t = DataStore.CurrentTheme;
+        var accent = DataStore.MakeBrush(t.Accent);
+        var accentFg = DataStore.MakeBrush(t.AccentFg);
+        var btnBg = DataStore.MakeBrush(t.Card);
+        var btnFg = DataStore.MakeBrush(t.Text);
+        var border = DataStore.MakeBrush(t.Border);
+
+        foreach (var btn in new[] { StyleModernBtn, StyleBookBtn, StyleNotebookBtn, StyleFlashcardBtn, StyleNewspaperBtn, StyleMinimalBtn, StyleTerminalBtn })
+        {
+            bool active = (btn.Tag?.ToString() ?? "") == _selectedUiStyle;
+            btn.Background = active ? accent : btnBg;
+            btn.Foreground = active ? accentFg : btnFg;
+            btn.BorderBrush = active ? accent : border;
+        }
     }
 
     private void RefreshPresetSelection()
@@ -162,7 +227,131 @@ public partial class SettingsWindow : Window
         var highlight = DataStore.MakeBrush(t.Highlight);
 
         PreviewOuter.Background = bg;
-        PreviewOuter.BorderBrush = border;
+        PreviewOuter.BorderBrush = _selectedUiStyle == "flashcard" ? accent : border;
+        PreviewOuter.CornerRadius = _selectedUiStyle switch
+        {
+            "book" => new CornerRadius(3, 12, 12, 3),
+            "notebook" => new CornerRadius(4, 10, 10, 4),
+            "flashcard" => new CornerRadius(8),
+            "newspaper" => new CornerRadius(2),
+            "minimal" => new CornerRadius(16),
+            "terminal" => new CornerRadius(6),
+            _ => new CornerRadius(12)
+        };
+        PreviewOrnamentLayer.Children.Clear();
+        if (_selectedUiStyle == "book")
+        {
+            PreviewContentStack.Margin = new Thickness(16, 10, 11, 10);
+            PreviewOrnamentLayer.Children.Add(new Border
+            {
+                Width = 9,
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                Background = new System.Windows.Media.LinearGradientBrush(
+                    DataStore.ColorWithAlpha(t.Border, 150),
+                    DataStore.ColorWithAlpha(t.Border, 0), 0)
+            });
+            PreviewOrnamentLayer.Children.Add(new System.Windows.Shapes.Path
+            {
+                Data = System.Windows.Media.Geometry.Parse("M 0,0 L 10,0 L 10,17 L 5,12 L 0,17 Z"),
+                Fill = accent,
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                VerticalAlignment = System.Windows.VerticalAlignment.Top,
+                Margin = new Thickness(58, 0, 0, 0)
+            });
+        }
+        else if (_selectedUiStyle == "notebook")
+        {
+            PreviewContentStack.Margin = new Thickness(22, 10, 11, 10);
+            PreviewOrnamentLayer.Children.Add(new Border
+            {
+                Width = 12,
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                Background = new System.Windows.Media.SolidColorBrush(DataStore.ColorWithAlpha(t.Border, 70)),
+                BorderBrush = border,
+                BorderThickness = new Thickness(0, 0, 1, 0)
+            });
+            var rings = new System.Windows.Controls.Primitives.UniformGrid
+            {
+                Rows = 9, Columns = 1, Width = 14,
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                Margin = new Thickness(0, 12, 0, 12)
+            };
+            var holeBrush = new System.Windows.Media.SolidColorBrush(DataStore.ColorWithAlpha(t.Muted, 130));
+            for (int i = 0; i < 9; i++)
+            {
+                var slot = new Grid();
+                slot.Children.Add(new System.Windows.Shapes.Ellipse { Width = 4.5, Height = 4.5, Fill = holeBrush, HorizontalAlignment = System.Windows.HorizontalAlignment.Right, VerticalAlignment = System.Windows.VerticalAlignment.Center, Margin = new Thickness(0, 0, 3, 0) });
+                slot.Children.Add(new Border { Width = 9, Height = 2, CornerRadius = new CornerRadius(1), Background = muted, HorizontalAlignment = System.Windows.HorizontalAlignment.Left, VerticalAlignment = System.Windows.VerticalAlignment.Center });
+                rings.Children.Add(slot);
+            }
+            PreviewOrnamentLayer.Children.Add(rings);
+            PreviewOrnamentLayer.Children.Add(new Border
+            {
+                Width = 1,
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                Margin = new Thickness(17, 0, 0, 0),
+                Background = new System.Windows.Media.SolidColorBrush(DataStore.ColorWithAlpha("#EF4444", t.IsLight ? (byte)110 : (byte)85))
+            });
+        }
+        else if (_selectedUiStyle == "flashcard")
+        {
+            PreviewContentStack.Margin = new Thickness(11, 12, 11, 10);
+            PreviewOrnamentLayer.Children.Add(new Border { Height = 4, VerticalAlignment = System.Windows.VerticalAlignment.Top, Background = accent });
+        }
+        else if (_selectedUiStyle == "newspaper")
+        {
+            PreviewContentStack.Margin = new Thickness(11, 14, 11, 10);
+            PreviewOrnamentLayer.Children.Add(new TextBlock
+            {
+                Text = "DAILY VOCAB  •  EDITORIAL",
+                FontFamily = new System.Windows.Media.FontFamily("Georgia"),
+                FontSize = 5.5, FontWeight = FontWeights.Bold, Foreground = muted,
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Center,
+                VerticalAlignment = System.Windows.VerticalAlignment.Top,
+                Margin = new Thickness(0, 3, 0, 0)
+            });
+            PreviewOrnamentLayer.Children.Add(new Border
+            {
+                Height = 1,
+                Background = new System.Windows.Media.SolidColorBrush(DataStore.ColorWithAlpha(t.Text, 140)),
+                VerticalAlignment = System.Windows.VerticalAlignment.Top,
+                Margin = new Thickness(11, 11, 11, 0)
+            });
+        }
+        else if (_selectedUiStyle == "minimal")
+        {
+            PreviewContentStack.Margin = new Thickness(13, 11, 13, 11);
+        }
+        else if (_selectedUiStyle == "terminal")
+        {
+            PreviewContentStack.Margin = new Thickness(11, 14, 11, 10);
+            var dots = new StackPanel
+            {
+                Orientation = System.Windows.Controls.Orientation.Horizontal,
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                VerticalAlignment = System.Windows.VerticalAlignment.Top,
+                Margin = new Thickness(8, 4, 0, 0)
+            };
+            foreach (var hex in new[] { "#EF4444", "#F59E0B", "#10B981" })
+                dots.Children.Add(new System.Windows.Shapes.Ellipse { Width = 4.5, Height = 4.5, Fill = DataStore.MakeBrush(hex), Margin = new Thickness(0, 0, 3, 0) });
+            dots.Children.Add(new TextBlock { Text = "daily-vocab.sh", FontFamily = new System.Windows.Media.FontFamily("Consolas"), FontSize = 5.5, Foreground = muted, Margin = new Thickness(2, -1, 0, 0) });
+            PreviewOrnamentLayer.Children.Add(dots);
+        }
+        else
+        {
+            PreviewContentStack.Margin = new Thickness(11, 10, 11, 10);
+        }
+        var styleFont = DataStore.GetStyleFontFamily(_selectedUiStyle);
+        foreach (var tb in new[]
+        {
+            PreviewIndex, PreviewSettingsBtnText, PreviewTabActiveText, PreviewTabIdleText,
+            PreviewFilterActiveText, PreviewFilterIdleText1, PreviewFilterIdleText2,
+            PreviewWord, PreviewBadgeText, PreviewReading, PreviewPhonetic, PreviewPos,
+            PreviewLabel1, PreviewMeaning, PreviewLabel2, PreviewMoreBtnText, PreviewExSpkBtnText,
+            PreviewExEn, PreviewExTh, PreviewReadCheckText, PreviewIgnoreCheckText, PreviewSpeakBtnText,
+            PreviewPrevBtnText, PreviewNextBtnText, PreviewPriBtnText
+        })
+            tb.FontFamily = styleFont;
 
         PreviewIndex.Foreground = muted;
         PreviewSettingsBtn.Background = btnBg;
@@ -191,11 +380,25 @@ public partial class SettingsWindow : Window
         PreviewPhonetic.Foreground = muted;
         PreviewPos.Foreground = accent;
 
-        PreviewCard1.Background = card;
+        MediaBrush? ruledPreviewBrush = _selectedUiStyle == "notebook"
+            ? DataStore.MakeRuledPaperBrush(t.Card, DataStore.ColorWithAlpha(t.Border, t.IsLight ? (byte)170 : (byte)100), 14)
+            : null;
+        var previewCardBg = _selectedUiStyle == "minimal" ? bg : (ruledPreviewBrush ?? card);
+        var previewBorderThickness = _selectedUiStyle switch
+        {
+            "modern" => new Thickness(0),
+            "minimal" or "newspaper" => new Thickness(0, 1, 0, 1),
+            _ => new Thickness(1)
+        };
+        PreviewCard1.Background = previewCardBg;
+        PreviewCard1.BorderBrush = border;
+        PreviewCard1.BorderThickness = previewBorderThickness;
         PreviewLabel1.Foreground = muted;
         PreviewMeaning.Foreground = text;
 
-        PreviewCard2.Background = card;
+        PreviewCard2.Background = previewCardBg;
+        PreviewCard2.BorderBrush = border;
+        PreviewCard2.BorderThickness = previewBorderThickness;
         PreviewLabel2.Foreground = muted;
         PreviewMoreBtn.Background = bg;
         PreviewMoreBtnText.Foreground = accent;
@@ -237,7 +440,11 @@ public partial class SettingsWindow : Window
         SelectByTag(PositionCombo, def.WindowPosition);
         SelectByTag(SpeechRateCombo, def.SpeechRate.ToString());
         _selectedThemeId = def.ThemeId;
-        RefreshPresetSelection();
+        _selectedUiStyle = def.UiStyle;
+        _showingLightThemes = ThemePresets.Get(_selectedThemeId).IsLight;
+        RefreshThemeModeTabs();
+        BuildPresetCards();
+        RefreshStyleSelection();
         UpdatePreview();
     }
 
@@ -353,7 +560,8 @@ public partial class SettingsWindow : Window
             FontScale = (FontScaleCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "Large",
             Topmost = TopmostCheck.IsChecked == true,
             RemindUntilQuizDone = RemindQuizCheck.IsChecked == true,
-            ThemeId = _selectedThemeId
+            ThemeId = _selectedThemeId,
+            UiStyle = _selectedUiStyle
         };
 
         _store.SaveSettings(next);

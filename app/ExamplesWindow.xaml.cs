@@ -28,13 +28,23 @@ public partial class ExamplesWindow : Window
 
         WordTitleText.Text = word.Word;
         ReadingText.Text = string.IsNullOrWhiteSpace(word.ReadingTh) ? "" : word.ReadingTh;
+        MeaningHeaderText.Text = word.MeaningTh;
 
         var all = new List<(string En, string Th)> { (word.Example, word.ExampleTh) };
         foreach (var ex in extras.Take(2))
             all.Add((ex.En, ex.Th));
 
+        var cards = new List<Border>();
         for (int i = 0; i < all.Count; i++)
-            SentencesPanel.Children.Add(BuildSentenceCard(i + 1, all[i].En, all[i].Th, word.Word));
+        {
+            var card = BuildSentenceCard(i + 1, all[i].En, all[i].Th, word.Word);
+            cards.Add(card);
+            SentencesPanel.Children.Add(card);
+        }
+
+        DataStore.ApplyStyleToSurface(
+            RootBorder, MainContentGrid, ThemeOrnamentLayer,
+            cards.ToArray(), "DAILY VOCAB  •  EXAMPLES", "examples.sh");
 
         MouseLeftButtonDown += (_, e) =>
         {
@@ -52,7 +62,7 @@ public partial class ExamplesWindow : Window
 
     private Border BuildSentenceCard(int index, string en, string th, string targetWord)
     {
-        var font = new System.Windows.Media.FontFamily("Segoe UI");
+        var font = DataStore.GetStyleFontFamily(DataStore.CurrentUiStyle);
         var res = System.Windows.Application.Current?.Resources;
         var cardBrush = res?["ThemeCardBrush"] as MediaBrush ?? Hex("#0F172A");
         var bgBrush = res?["ThemeBgBrush"] as MediaBrush ?? Hex("#1E293B");
@@ -143,6 +153,8 @@ public partial class ExamplesWindow : Window
                 Foreground = mutedBrush,
                 FontSize = 14.5,
                 FontFamily = font,
+                Padding = new Thickness(0, 3, 0, 3),
+                LineHeight = 24,
                 TextWrapping = TextWrapping.Wrap,
                 Margin = new Thickness(0, 4, 0, 0)
             });

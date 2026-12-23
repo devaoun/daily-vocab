@@ -128,7 +128,7 @@ public partial class App : System.Windows.Application
             SetupTray();
 
             var settings = _store.GetSettings();
-            DataStore.ApplyThemeToResources(settings.ThemeId);
+            DataStore.ApplyThemeToResources(settings.ThemeId, settings.UiStyle);
             _timer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromMinutes(Math.Max(1, settings.IntervalMinutes))

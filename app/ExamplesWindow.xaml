@@ -9,16 +9,18 @@
         Background="Transparent"
         WindowStartupLocation="CenterOwner"
         ShowInTaskbar="False">
-    <Border Background="{DynamicResource ThemeBgBrush}"
+    <Border x:Name="RootBorder"
+            Background="{DynamicResource ThemeBgBrush}"
             BorderBrush="{DynamicResource ThemeBorderBrush}"
             BorderThickness="1.5"
             CornerRadius="16"
-            Padding="24,20"
             Margin="12">
         <Border.Effect>
             <DropShadowEffect Color="#000000" BlurRadius="22" ShadowDepth="5" Opacity="0.55"/>
         </Border.Effect>
-        <Grid>
+        <Grid ClipToBounds="True">
+            <Grid x:Name="ThemeOrnamentLayer" IsHitTestVisible="False"/>
+            <Grid x:Name="MainContentGrid" Margin="24,20">
             <StackPanel>
                 <Grid Margin="0,0,0,16">
                     <Grid.ColumnDefinitions>
@@ -30,11 +32,13 @@
                            Margin="0,0,10,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock x:Name="WordTitleText" Text="word" Foreground="{DynamicResource ThemeTextBrush}" FontSize="20" FontWeight="Bold" FontFamily="Segoe UI"/>
-                            <TextBlock x:Name="ReadingText" Text="" Foreground="{DynamicResource ThemeHighlightBrush}" FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI"
+                            <TextBlock x:Name="WordTitleText" Text="word" Foreground="{DynamicResource ThemeTextBrush}" FontSize="20" FontWeight="Bold" FontFamily="{DynamicResource ThemeAppFont}"/>
+                            <TextBlock x:Name="ReadingText" Text="" Foreground="{DynamicResource ThemeHighlightBrush}" FontSize="14" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}"
                                        VerticalAlignment="Bottom" Margin="10,0,0,2"/>
                         </StackPanel>
-                        <TextBlock Text="ตัวอย่างประโยคสนทนาทั้งหมด (คลิกที่คำศัพท์เพื่อดูคำแปล)" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="12" FontFamily="Segoe UI" Margin="0,2,0,0"/>
+                        <TextBlock x:Name="MeaningHeaderText" Text="" Foreground="{DynamicResource ThemeTextBrush}" FontSize="14.5" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}"
+                                   TextWrapping="Wrap" Padding="0,2,0,2" LineHeight="22" Margin="0,2,0,0"/>
+                        <TextBlock Text="ตัวอย่างประโยคสนทนาทั้งหมด (คลิกที่คำศัพท์เพื่อดูคำแปล)" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="11.5" FontFamily="{DynamicResource ThemeAppFont}" Margin="0,2,0,0"/>
                     </StackPanel>
                     <Button Grid.Column="2" Content="✕" Width="30" Height="30" VerticalAlignment="Top"
                             Background="{DynamicResource ThemeCardBrush}" Foreground="{DynamicResource ThemeMutedBrush}" BorderThickness="0"
@@ -45,7 +49,7 @@
 
                 <Button Content="ปิด" HorizontalAlignment="Right" Padding="22,8" Margin="0,6,0,0"
                         Background="{DynamicResource ThemeBorderBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderThickness="0"
-                        FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="CloseBtn_Click"/>
+                        FontSize="14" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" Cursor="Hand" Click="CloseBtn_Click"/>
             </StackPanel>
 
             <!-- Inline Word Translation Popover -->
@@ -73,11 +77,11 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock x:Name="PopoverWordText" Text="word" Foreground="{DynamicResource ThemeAccentBrush}" FontSize="20" FontWeight="Bold" FontFamily="Segoe UI" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="PopoverReadingText" Text="" Foreground="{DynamicResource ThemeHighlightBrush}" FontSize="15" FontWeight="SemiBold" FontFamily="Segoe UI" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                <TextBlock x:Name="PopoverWordText" Text="word" Foreground="{DynamicResource ThemeAccentBrush}" FontSize="20" FontWeight="Bold" FontFamily="{DynamicResource ThemeAppFont}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="PopoverReadingText" Text="" Foreground="{DynamicResource ThemeHighlightBrush}" FontSize="15" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" VerticalAlignment="Center" Margin="10,0,0,0"/>
                             </StackPanel>
                             <Button Grid.Column="1" Padding="10,5" Margin="0,0,8,0"
-                                    Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="PopoverSpeak_Click">
+                                    Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0" FontSize="13" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" Cursor="Hand" Click="PopoverSpeak_Click">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <Viewbox Width="14" Height="14" Margin="0,0,5,0">
                                         <Canvas Width="24" Height="24">
@@ -90,10 +94,11 @@
                             <Button Grid.Column="2" Content="✕" Width="28" Height="28"
                                     Background="{DynamicResource ThemeBgBrush}" Foreground="{DynamicResource ThemeMutedBrush}" BorderThickness="0" FontSize="13" FontWeight="Bold" Cursor="Hand" Click="CloseWordPopover_Click"/>
                         </Grid>
-                        <TextBlock x:Name="PopoverMeaningText" Grid.Row="1" Text="ความหมาย" Foreground="{DynamicResource ThemeTextBrush}" FontSize="16" FontFamily="Segoe UI" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="PopoverMeaningText" Grid.Row="1" Text="ความหมาย" Foreground="{DynamicResource ThemeTextBrush}" FontSize="16" FontFamily="{DynamicResource ThemeAppFont}" TextWrapping="Wrap"/>
                     </Grid>
                 </Border>
             </Grid>
+        </Grid>
         </Grid>
     </Border>
 </Window>

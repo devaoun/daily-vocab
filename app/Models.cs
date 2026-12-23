@@ -32,7 +32,10 @@ public sealed record ThemeSpec(
     string SuccessBg, string SuccessFg,
     string WarnBg, string WarnFg,
     string DangerBg, string DangerFg,
-    string HoverBg);
+    string HoverBg)
+{
+    public bool IsLight => DataStore.IsLightHex(Bg);
+}
 
 public static class ThemePresets
 {
@@ -65,6 +68,15 @@ public static class ThemePresets
             "#78350F", "#FDE68A",
             "#2D1116", "#FCA5A5",
             "#064E3B"),
+        new("teal", "Deep Teal", "โทนเขียวอมฟ้า สุขุม สบายตา",
+            "#0F2429", "#08171B", "#1D4048",
+            "#16363E", "#F0FDFA",
+            "#0D9488", "#FFFFFF",
+            "#F0FDFA", "#81B3B0", "#FDE68A",
+            "#064E3B", "#6EE7B7",
+            "#78350F", "#FDE68A",
+            "#2D1116", "#FCA5A5",
+            "#134E4A"),
         new("indigo", "Royal Indigo", "โทนม่วงคราม นุ่มนวล ดูพรีเมียม",
             "#1B192B", "#11101C", "#312E4A",
             "#312E4A", "#F5F3FF",
@@ -74,7 +86,25 @@ public static class ThemePresets
             "#78350F", "#FDE68A",
             "#2D1116", "#FCA5A5",
             "#4C1D95"),
-        new("light", "Clean Light", "โทนสว่างสะอาดตา อ่านง่ายตอนกลางวัน",
+        new("crimson", "Velvet Crimson", "โทนแดงเบอร์กันดี เข้มขรึม มีพลัง",
+            "#241418", "#160B0E", "#45232B",
+            "#381C23", "#FFF1F2",
+            "#E11D48", "#FFFFFF",
+            "#FFF1F2", "#C99DA6", "#FDE68A",
+            "#064E3B", "#6EE7B7",
+            "#78350F", "#FDE68A",
+            "#4C0519", "#FDA4AF",
+            "#881337"),
+        new("amber", "Warm Espresso", "โทนน้ำตาล-อำพัน อบอุ่น ลดแสงจ้า",
+            "#231A14", "#16100C", "#443328",
+            "#36281F", "#FEF3C7",
+            "#D97706", "#FFFFFF",
+            "#FFFBEB", "#C4A88B", "#FCD34D",
+            "#064E3B", "#6EE7B7",
+            "#78350F", "#FDE68A",
+            "#2D1116", "#FCA5A5",
+            "#78350F"),
+        new("light", "Clean Light", "โทนขาวสว่างสะอาดตา อ่านง่ายตอนกลางวัน",
             "#F1F5F9", "#FFFFFF", "#CBD5E1",
             "#E2E8F0", "#1E293B",
             "#0284C7", "#FFFFFF",
@@ -82,7 +112,61 @@ public static class ThemePresets
             "#DCFCE7", "#166534",
             "#FEF3C7", "#92400E",
             "#FEE2E2", "#991B1B",
-            "#DBEAFE")
+            "#DBEAFE"),
+        new("cream_note", "Warm Paper", "สีกระดาษสมุดโน้ตครีมนวล ถนอมสายตา",
+            "#F4EBD5", "#FCF7EA", "#D3C2A3",
+            "#E6DAC0", "#3A2618",
+            "#8B2635", "#FFFDF8",
+            "#2A1C11", "#7A634E", "#9A3412",
+            "#DCECE0", "#1E5631",
+            "#F3E2C0", "#7C4A03",
+            "#F5D6D3", "#8B1E1E",
+            "#EDE0C8"),
+        new("sticky_note", "Sticky Note", "สีกระดาษโน้ตเหลืองพาสเทล สดใสเหมือนสมุดจด",
+            "#FEF9C3", "#FEFCE8", "#E2D48B",
+            "#F3E8A6", "#3F3412",
+            "#CA8A04", "#FFFFFF",
+            "#2E2408", "#786730", "#9A3412",
+            "#DCFCE7", "#166534",
+            "#FFEDD5", "#9A3412",
+            "#FEE2E2", "#991B1B",
+            "#FEF08A"),
+        new("nord", "Nordic Frost", "โทนฟ้าเทาหม่นสไตล์นอร์ดิก นุ่มนวล อ่านนานไม่ล้าตา",
+            "#2E3440", "#242933", "#434C5E",
+            "#3B4252", "#ECEFF4",
+            "#5E81AC", "#FFFFFF",
+            "#ECEFF4", "#A5B1C2", "#EBCB8B",
+            "#1E3A2F", "#A3BE8C",
+            "#4C3A1E", "#EBCB8B",
+            "#3B1D22", "#FCA5A5",
+            "#4C566A"),
+        new("plum", "Twilight Plum", "โทนม่วงพลัมเข้มละมุนตา ดูทันสมัย",
+            "#1E1B2E", "#151221", "#363052",
+            "#2C2644", "#F3E8FF",
+            "#A855F7", "#FFFFFF",
+            "#F5F3FF", "#B5A8D5", "#FDE68A",
+            "#064E3B", "#6EE7B7",
+            "#78350F", "#FDE68A",
+            "#3B1124", "#FDA4AF",
+            "#4C1D95"),
+        new("sakura", "Sakura Pastel", "โทนชมพูซากุระพาสเทล น่ารัก สดใส อ่านสบาย",
+            "#FDF2F8", "#FFFFFF", "#FBCFE8",
+            "#FCE7F3", "#500724",
+            "#DB2777", "#FFFFFF",
+            "#3B0722", "#9D174D", "#B45309",
+            "#DCFCE7", "#166534",
+            "#FEF3C7", "#92400E",
+            "#FFE4E6", "#9F1239",
+            "#FCE7F3"),
+        new("matcha", "Matcha Latte", "โทนเขียวมัทฉะอ่อนสบายตา สไตล์สมุดโน้ตญี่ปุ่น",
+            "#ECF3EB", "#F8FBF7", "#BDD2BC",
+            "#DCE8DA", "#1A2E1C",
+            "#2F6B3F", "#FFFFFF",
+            "#172819", "#4E6B52", "#9A3412",
+            "#D1FAE5", "#065F46",
+            "#FEF3C7", "#92400E",
+            "#FEE2E2", "#991B1B",
+            "#D7E8D5")
     ];
 
     public static ThemeSpec Get(string? id) =>
@@ -99,7 +183,8 @@ public sealed class AppSettings
     [JsonPropertyName("font_scale")] public string FontScale { get; set; } = "Large";
     [JsonPropertyName("topmost")] public bool Topmost { get; set; } = true;
     [JsonPropertyName("remind_until_quiz_done")] public bool RemindUntilQuizDone { get; set; } = true;
-    [JsonPropertyName("theme_id")] public string ThemeId { get; set; } = "ocean";
+    [JsonPropertyName("theme_id")] public string ThemeId { get; set; } = "sticky_note";
+    [JsonPropertyName("ui_style")] public string UiStyle { get; set; } = "notebook";
 }
 
 public sealed class AppState
@@ -251,6 +336,8 @@ public sealed class DataStore
                     s.RemindUntilQuizDone = loaded.RemindUntilQuizDone;
                     if (!string.IsNullOrWhiteSpace(loaded.ThemeId))
                         s.ThemeId = ThemePresets.Get(loaded.ThemeId).Id;
+                    if (loaded.UiStyle is "modern" or "book" or "notebook" or "flashcard" or "newspaper" or "minimal" or "terminal")
+                        s.UiStyle = loaded.UiStyle;
                 }
             }
             catch { }
@@ -261,11 +348,13 @@ public sealed class DataStore
         }
         _cachedSettings = s;
         CurrentFontScale = s.FontScale;
+        CurrentUiStyle = s.UiStyle;
         return s;
     }
 
-    public static ThemeSpec CurrentTheme { get; private set; } = ThemePresets.All[0];
+    public static ThemeSpec CurrentTheme { get; private set; } = ThemePresets.Get("sticky_note");
     public static string CurrentFontScale { get; private set; } = "Large";
+    public static string CurrentUiStyle { get; private set; } = "notebook";
 
     public static double GetFontScaleFactor(string? fontScale) =>
         fontScale switch { "Normal" => 0.85, "ExtraLarge" => 1.2, _ => 1.0 };
@@ -293,17 +382,298 @@ public sealed class DataStore
     {
         _cachedSettings = s;
         CurrentFontScale = s.FontScale;
+        CurrentUiStyle = s.UiStyle;
         File.WriteAllText(SettingsPath, JsonSerializer.Serialize(s, JsonOpts), Utf8NoBom);
-        ApplyThemeToResources(s.ThemeId);
+        ApplyThemeToResources(s.ThemeId, s.UiStyle);
+    }
+
+    public static bool IsLightHex(string hex)
+    {
+        var c = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(hex);
+        return (0.299 * c.R + 0.587 * c.G + 0.114 * c.B) > 150;
+    }
+
+    public static System.Windows.Media.Color ColorWithAlpha(string hex, byte alpha)
+    {
+        var c = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(hex);
+        return System.Windows.Media.Color.FromArgb(alpha, c.R, c.G, c.B);
     }
 
     public static System.Windows.Media.SolidColorBrush MakeBrush(string hex) =>
         new((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(hex));
 
-    public static void ApplyThemeToResources(string? themeId)
+    public static System.Windows.Media.DrawingBrush MakeRuledPaperBrush(string paperHex, System.Windows.Media.Color lineColor, double lineSpacing = 26)
+    {
+        var group = new System.Windows.Media.DrawingGroup();
+        group.Children.Add(new System.Windows.Media.GeometryDrawing(
+            MakeBrush(paperHex), null, new System.Windows.Media.RectangleGeometry(new System.Windows.Rect(0, 0, 10, lineSpacing))));
+        group.Children.Add(new System.Windows.Media.GeometryDrawing(
+            null, new System.Windows.Media.Pen(new System.Windows.Media.SolidColorBrush(lineColor), 1.0),
+            new System.Windows.Media.LineGeometry(new System.Windows.Point(0, lineSpacing - 0.5), new System.Windows.Point(10, lineSpacing - 0.5))));
+        return new System.Windows.Media.DrawingBrush(group)
+        {
+            TileMode = System.Windows.Media.TileMode.Tile,
+            Viewport = new System.Windows.Rect(0, 0, 10, lineSpacing),
+            ViewportUnits = System.Windows.Media.BrushMappingMode.Absolute
+        };
+    }
+
+    public static void ApplyStyleToSurface(
+        System.Windows.Controls.Border rootBorder,
+        System.Windows.FrameworkElement contentHost,
+        System.Windows.Controls.Grid ornamentLayer,
+        System.Windows.Controls.Border[] cards,
+        string editorialLabel = "DAILY VOCAB  •  EDITORIAL EDITION",
+        string terminalTag = "daily-vocab.sh")
+    {
+        var t = CurrentTheme;
+        string style = CurrentUiStyle;
+        ornamentLayer.Children.Clear();
+
+        if (style == "book")
+        {
+            rootBorder.CornerRadius = new System.Windows.CornerRadius(4, 14, 14, 4);
+            contentHost.Margin = new System.Windows.Thickness(32, 18, 24, 18);
+
+            ornamentLayer.Children.Add(new System.Windows.Controls.Border
+            {
+                Width = 18,
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                Background = new System.Windows.Media.LinearGradientBrush(
+                    ColorWithAlpha(t.Border, 150),
+                    ColorWithAlpha(t.Border, 0),
+                    0)
+            });
+            ornamentLayer.Children.Add(new System.Windows.Shapes.Path
+            {
+                Data = System.Windows.Media.Geometry.Parse("M 0,0 L 20,0 L 20,34 L 10,25 L 0,34 Z"),
+                Fill = MakeBrush(t.Accent),
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                VerticalAlignment = System.Windows.VerticalAlignment.Top,
+                Margin = new System.Windows.Thickness(126, 0, 0, 0)
+            });
+
+            var cardBrush = MakeBrush(t.Card);
+            var borderBrush = MakeBrush(t.Border);
+            foreach (var card in cards)
+            {
+                card.CornerRadius = new System.Windows.CornerRadius(6);
+                card.BorderThickness = new System.Windows.Thickness(1);
+                card.BorderBrush = borderBrush;
+                card.Background = cardBrush;
+            }
+        }
+        else if (style == "notebook")
+        {
+            rootBorder.CornerRadius = new System.Windows.CornerRadius(6, 12, 12, 6);
+            contentHost.Margin = new System.Windows.Thickness(44, 18, 24, 18);
+
+            ornamentLayer.Children.Add(new System.Windows.Controls.Border
+            {
+                Width = 24,
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                Background = new System.Windows.Media.SolidColorBrush(ColorWithAlpha(t.Border, 70)),
+                BorderBrush = MakeBrush(t.Border),
+                BorderThickness = new System.Windows.Thickness(0, 0, 1, 0)
+            });
+
+            var rings = new System.Windows.Controls.Primitives.UniformGrid
+            {
+                Rows = 10,
+                Columns = 1,
+                Width = 28,
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                Margin = new System.Windows.Thickness(0, 22, 0, 22)
+            };
+            var holeBrush = new System.Windows.Media.SolidColorBrush(ColorWithAlpha(t.Muted, 130));
+            var ringBrush = MakeBrush(t.Muted);
+            for (int i = 0; i < 10; i++)
+            {
+                var slot = new System.Windows.Controls.Grid();
+                slot.Children.Add(new System.Windows.Shapes.Ellipse
+                {
+                    Width = 9,
+                    Height = 9,
+                    Fill = holeBrush,
+                    HorizontalAlignment = System.Windows.HorizontalAlignment.Right,
+                    VerticalAlignment = System.Windows.VerticalAlignment.Center,
+                    Margin = new System.Windows.Thickness(0, 0, 6, 0)
+                });
+                slot.Children.Add(new System.Windows.Controls.Border
+                {
+                    Width = 18,
+                    Height = 4,
+                    CornerRadius = new System.Windows.CornerRadius(2),
+                    Background = ringBrush,
+                    HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                    VerticalAlignment = System.Windows.VerticalAlignment.Center
+                });
+                rings.Children.Add(slot);
+            }
+            ornamentLayer.Children.Add(rings);
+
+            ornamentLayer.Children.Add(new System.Windows.Controls.Border
+            {
+                Width = 1.5,
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                Margin = new System.Windows.Thickness(36, 0, 0, 0),
+                Background = new System.Windows.Media.SolidColorBrush(ColorWithAlpha("#EF4444", t.IsLight ? (byte)110 : (byte)85))
+            });
+
+            var ruledBrush = MakeRuledPaperBrush(t.Card, ColorWithAlpha(t.Border, t.IsLight ? (byte)170 : (byte)100), 26);
+            var borderBrush = MakeBrush(t.Border);
+            foreach (var card in cards)
+            {
+                card.CornerRadius = new System.Windows.CornerRadius(6);
+                card.BorderThickness = new System.Windows.Thickness(1);
+                card.BorderBrush = borderBrush;
+                card.Background = ruledBrush;
+            }
+        }
+        else if (style == "flashcard")
+        {
+            rootBorder.CornerRadius = new System.Windows.CornerRadius(10);
+            contentHost.Margin = new System.Windows.Thickness(24, 22, 24, 18);
+
+            ornamentLayer.Children.Add(new System.Windows.Controls.Border
+            {
+                Height = 6,
+                VerticalAlignment = System.Windows.VerticalAlignment.Top,
+                Background = MakeBrush(t.Accent)
+            });
+
+            var cardBrush = MakeBrush(t.Card);
+            var borderBrush = MakeBrush(t.Border);
+            foreach (var card in cards)
+            {
+                card.CornerRadius = new System.Windows.CornerRadius(8);
+                card.BorderThickness = new System.Windows.Thickness(1.5);
+                card.BorderBrush = borderBrush;
+                card.Background = cardBrush;
+            }
+        }
+        else if (style == "newspaper")
+        {
+            rootBorder.CornerRadius = new System.Windows.CornerRadius(2);
+            contentHost.Margin = new System.Windows.Thickness(24, 24, 24, 18);
+
+            ornamentLayer.Children.Add(new System.Windows.Controls.TextBlock
+            {
+                Text = editorialLabel,
+                FontFamily = new System.Windows.Media.FontFamily("Georgia"),
+                FontSize = 9,
+                FontWeight = System.Windows.FontWeights.Bold,
+                Foreground = MakeBrush(t.Muted),
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Center,
+                VerticalAlignment = System.Windows.VerticalAlignment.Top,
+                Margin = new System.Windows.Thickness(0, 5, 0, 0)
+            });
+            ornamentLayer.Children.Add(new System.Windows.Controls.Border
+            {
+                Height = 1.5,
+                Background = new System.Windows.Media.SolidColorBrush(ColorWithAlpha(t.Text, 140)),
+                VerticalAlignment = System.Windows.VerticalAlignment.Top,
+                Margin = new System.Windows.Thickness(24, 18, 24, 0)
+            });
+
+            var cardBrush = MakeBrush(t.Card);
+            var borderBrush = MakeBrush(t.Border);
+            foreach (var card in cards)
+            {
+                card.CornerRadius = new System.Windows.CornerRadius(2);
+                card.BorderThickness = new System.Windows.Thickness(0, 1, 0, 1);
+                card.BorderBrush = borderBrush;
+                card.Background = cardBrush;
+            }
+        }
+        else if (style == "minimal")
+        {
+            rootBorder.CornerRadius = new System.Windows.CornerRadius(20);
+            contentHost.Margin = new System.Windows.Thickness(28, 20, 28, 20);
+
+            var flatBrush = MakeBrush(t.Bg);
+            var lineBrush = new System.Windows.Media.SolidColorBrush(ColorWithAlpha(t.Border, 120));
+            for (int i = 0; i < cards.Length; i++)
+            {
+                cards[i].CornerRadius = new System.Windows.CornerRadius(0);
+                cards[i].BorderThickness = new System.Windows.Thickness(0, i == 0 ? 1 : 0, 0, 1);
+                cards[i].BorderBrush = lineBrush;
+                cards[i].Background = flatBrush;
+            }
+        }
+        else if (style == "terminal")
+        {
+            rootBorder.CornerRadius = new System.Windows.CornerRadius(8);
+            contentHost.Margin = new System.Windows.Thickness(24, 24, 24, 18);
+
+            var dots = new System.Windows.Controls.StackPanel
+            {
+                Orientation = System.Windows.Controls.Orientation.Horizontal,
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+                VerticalAlignment = System.Windows.VerticalAlignment.Top,
+                Margin = new System.Windows.Thickness(14, 7, 0, 0)
+            };
+            foreach (var hex in new[] { "#EF4444", "#F59E0B", "#10B981" })
+            {
+                dots.Children.Add(new System.Windows.Shapes.Ellipse
+                {
+                    Width = 8,
+                    Height = 8,
+                    Fill = MakeBrush(hex),
+                    Margin = new System.Windows.Thickness(0, 0, 5, 0)
+                });
+            }
+            dots.Children.Add(new System.Windows.Controls.TextBlock
+            {
+                Text = terminalTag,
+                FontFamily = new System.Windows.Media.FontFamily("Consolas"),
+                FontSize = 9.5,
+                Foreground = MakeBrush(t.Muted),
+                Margin = new System.Windows.Thickness(4, -1, 0, 0)
+            });
+            ornamentLayer.Children.Add(dots);
+
+            var cardBrush = MakeBrush(t.Card);
+            var borderBrush = MakeBrush(t.Border);
+            foreach (var card in cards)
+            {
+                card.CornerRadius = new System.Windows.CornerRadius(4);
+                card.BorderThickness = new System.Windows.Thickness(1);
+                card.BorderBrush = borderBrush;
+                card.Background = cardBrush;
+            }
+        }
+        else
+        {
+            rootBorder.CornerRadius = new System.Windows.CornerRadius(16);
+            contentHost.Margin = new System.Windows.Thickness(24, 18, 24, 18);
+            var cardBrush = MakeBrush(t.Card);
+            foreach (var card in cards)
+            {
+                card.CornerRadius = new System.Windows.CornerRadius(12);
+                card.BorderThickness = new System.Windows.Thickness(0);
+                card.BorderBrush = null;
+                card.Background = cardBrush;
+            }
+        }
+    }
+
+    public static System.Windows.Media.FontFamily GetStyleFontFamily(string? uiStyle) => uiStyle switch
+    {
+        "book" => new(new Uri("pack://application:,,,/"), "./Fonts/#Taviraj"),
+        "notebook" => new(new Uri("pack://application:,,,/"), "./Fonts/#Mali"),
+        "flashcard" => new(new Uri("pack://application:,,,/"), "./Fonts/#Mitr"),
+        "newspaper" => new(new Uri("pack://application:,,,/"), "./Fonts/#Sarabun"),
+        "minimal" => new(new Uri("pack://application:,,,/"), "./Fonts/#Prompt"),
+        "terminal" => new(new Uri("pack://application:,,,/"), "./Fonts/#IBM Plex Sans Thai"),
+        _ => new("Segoe UI")
+    };
+
+    public static void ApplyThemeToResources(string? themeId, string? uiStyle = null)
     {
         var t = ThemePresets.Get(themeId);
         CurrentTheme = t;
+        if (uiStyle is "modern" or "book" or "notebook" or "flashcard" or "newspaper" or "minimal" or "terminal") CurrentUiStyle = uiStyle;
         var app = System.Windows.Application.Current;
         if (app is null) return;
         app.Resources["ThemeBgBrush"] = MakeBrush(t.Bg);
@@ -324,6 +694,7 @@ public sealed class DataStore
         app.Resources["ThemeDangerFgBrush"] = MakeBrush(t.DangerFg);
         app.Resources["ThemeHoverBgBrush"] = MakeBrush(t.HoverBg);
         app.Resources["ThemePrimaryBtnFgBrush"] = MakeBrush(t.AccentFg);
+        app.Resources["ThemeAppFont"] = GetStyleFontFamily(CurrentUiStyle);
     }
 
     public bool IsStartupEnabled() => File.Exists(StartupShortcutPath);

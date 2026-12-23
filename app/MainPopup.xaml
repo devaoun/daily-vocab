@@ -10,21 +10,23 @@
         Topmost="True"
         ShowInTaskbar="True"
         Icon="pack://application:,,,/DailyVocabIcon.png">
-    <Border Background="{DynamicResource ThemeBgBrush}"
+    <Border x:Name="RootBorder"
+            Background="{DynamicResource ThemeBgBrush}"
             BorderBrush="{DynamicResource ThemeBorderBrush}"
             BorderThickness="1.5"
             CornerRadius="16"
-            Padding="24,18"
             Margin="14">
         <Border.Effect>
             <DropShadowEffect Color="#000000" BlurRadius="22" ShadowDepth="5" Opacity="0.5"/>
         </Border.Effect>
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
+        <Grid ClipToBounds="True">
+            <Grid x:Name="ThemeOrnamentLayer" IsHitTestVisible="False"/>
+            <Grid x:Name="MainContentGrid" Margin="24,18">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
 
             <Grid Grid.Row="0" Margin="0,0,0,18">
                 <Grid.ColumnDefinitions>
@@ -36,11 +38,11 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Image Source="pack://application:,,,/DailyVocabIcon.png" Width="28" Height="28"
                            RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"/>
-                    <TextBlock x:Name="IndexText" Text="1 / 10" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    <TextBlock x:Name="IndexText" Text="1 / 10" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="13" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" VerticalAlignment="Center" Margin="10,0,0,0"/>
                 </StackPanel>
                 <Button x:Name="UpdatePillBtn" Grid.Column="1" Visibility="Collapsed" Margin="0,0,8,0"
                         Background="#93C5FD" Foreground="#0F172A" BorderThickness="0"
-                        FontSize="12" FontWeight="Bold" FontFamily="Segoe UI" Cursor="Hand"
+                        FontSize="12" FontWeight="Bold" FontFamily="{DynamicResource ThemeAppFont}" Cursor="Hand"
                         ToolTip="มีเวอร์ชันใหม่ คลิกเพื่อดูรายละเอียดและอัปเดต" Click="UpdatePillBtn_Click">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
@@ -58,7 +60,7 @@
                 </Button>
                 <Button x:Name="SettingsBtn" Grid.Column="2" Padding="12,6" Margin="0,0,8,0"
                         Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0"
-                        FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="SettingsBtn_Click">
+                        FontSize="13" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" Cursor="Hand" Click="SettingsBtn_Click">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Viewbox Width="15" Height="15" Margin="0,0,6,0">
                             <Canvas Width="24" Height="24">
@@ -82,7 +84,7 @@
                     </Grid.ColumnDefinitions>
                     <Button x:Name="TabVocabBtn" Grid.Column="0" Padding="10,8"
                             Background="#0284C7" Foreground="#FFFFFF" BorderThickness="0"
-                            FontSize="14" FontWeight="Bold" FontFamily="Segoe UI" Cursor="Hand" Click="TabVocab_Click">
+                            FontSize="14" FontWeight="Bold" FontFamily="{DynamicResource ThemeAppFont}" Cursor="Hand" Click="TabVocab_Click">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Viewbox Width="15" Height="15" Margin="0,0,7,0">
                                 <Canvas Width="24" Height="24">
@@ -94,7 +96,7 @@
                     </Button>
                     <Button x:Name="TabSummaryBtn" Grid.Column="2" Padding="10,8"
                             Background="#0F172A" Foreground="#94A3B8" BorderThickness="0"
-                            FontSize="14" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="TabSummary_Click">
+                            FontSize="14" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" Cursor="Hand" Click="TabSummary_Click">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Viewbox Width="15" Height="15" Margin="0,0,7,0">
                                 <Canvas Width="24" Height="24">
@@ -121,13 +123,13 @@
                     <StackPanel Orientation="Horizontal">
                         <Button x:Name="FilterAllBtn" Content="ทั้งหมด" Padding="10,4" Margin="0,0,3,0"
                                 Background="#0284C7" Foreground="#FFFFFF" BorderThickness="0"
-                                FontSize="12" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="FilterAll_Click"/>
+                                FontSize="12" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" Cursor="Hand" Click="FilterAll_Click"/>
                         <Button x:Name="FilterUnreadBtn" Content="ยังไม่อ่าน" Padding="10,4" Margin="0,0,3,0"
                                 Background="#0F172A" Foreground="#94A3B8" BorderThickness="0"
-                                FontSize="12" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="FilterUnread_Click"/>
+                                FontSize="12" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" Cursor="Hand" Click="FilterUnread_Click"/>
                         <Button x:Name="FilterReadBtn" Content="อ่านแล้ว" Padding="10,4"
                                 Background="#0F172A" Foreground="#94A3B8" BorderThickness="0"
-                                FontSize="12" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="FilterRead_Click"/>
+                                FontSize="12" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" Cursor="Hand" Click="FilterRead_Click"/>
                     </StackPanel>
                 </Border>
 
@@ -138,14 +140,14 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <WrapPanel Grid.Column="0" Orientation="Horizontal">
-                            <TextBlock x:Name="WordText" Text="word" Foreground="{DynamicResource ThemeTextBrush}" FontSize="42" FontWeight="Bold" FontFamily="Segoe UI" TextWrapping="Wrap" VerticalAlignment="Bottom"/>
+                            <TextBlock x:Name="WordText" Text="word" Foreground="{DynamicResource ThemeTextBrush}" FontSize="42" FontWeight="Bold" FontFamily="{DynamicResource ThemeAppFont}" TextWrapping="Wrap" VerticalAlignment="Bottom"/>
                             <Border x:Name="StatusBadge" Background="#78350F" CornerRadius="8" Padding="10,5" Margin="10,0,0,8" VerticalAlignment="Bottom">
-                                <TextBlock x:Name="StatusText" Text="ยังไม่อ่าน" Foreground="#FDE68A" FontSize="12" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                                <TextBlock x:Name="StatusText" Text="ยังไม่อ่าน" Foreground="#FDE68A" FontSize="12" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}"/>
                             </Border>
                         </WrapPanel>
                         <Button x:Name="SpeakBtn" Grid.Column="1" Padding="14,8" Margin="12,0,0,6" VerticalAlignment="Bottom" HorizontalAlignment="Right"
                                 Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0"
-                                FontSize="16" FontFamily="Segoe UI" FontWeight="SemiBold" Cursor="Hand" Click="SpeakBtn_Click">
+                                FontSize="16" FontFamily="{DynamicResource ThemeAppFont}" FontWeight="SemiBold" Cursor="Hand" Click="SpeakBtn_Click">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <Viewbox Width="18" Height="18" Margin="0,0,8,0">
                                     <Canvas Width="24" Height="24">
@@ -157,10 +159,10 @@
                         </Button>
                     </Grid>
                     <StackPanel Orientation="Horizontal" Margin="0,6,0,14">
-                        <TextBlock x:Name="ReadingThText" Text="คำอ่าน" Foreground="{DynamicResource ThemeHighlightBrush}" FontSize="18" FontWeight="SemiBold" FontFamily="Segoe UI" Padding="0,3,0,4" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="PhoneticText" Text="  (/phonetic/)" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="16" FontFamily="Segoe UI" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="ReadingThText" Text="คำอ่าน" Foreground="{DynamicResource ThemeHighlightBrush}" FontSize="18" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" Padding="0,3,0,4" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="PhoneticText" Text="  (/phonetic/)" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="16" FontFamily="{DynamicResource ThemeAppFont}" VerticalAlignment="Center"/>
                         <TextBlock Text="  •  " Foreground="{DynamicResource ThemeBorderBrush}" FontSize="18" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="PosText" Text="pos" Foreground="{DynamicResource ThemeAccentBrush}" FontSize="16" FontStyle="Italic" FontFamily="Segoe UI" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="PosText" Text="pos" Foreground="{DynamicResource ThemeAccentBrush}" FontSize="16" FontStyle="Italic" FontFamily="{DynamicResource ThemeAppFont}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </StackPanel>
 
@@ -170,9 +172,9 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
-                        <TextBlock x:Name="MeaningLabel" Grid.Row="0" Text="ความหมาย" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="MeaningLabel" Grid.Row="0" Text="ความหมาย" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="13" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" Margin="0,0,0,4"/>
                         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-                            <TextBlock x:Name="MeaningText" Text="meaning" Foreground="{DynamicResource ThemeTextBrush}" FontSize="22" FontWeight="SemiBold" FontFamily="Segoe UI" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="MeaningText" Text="meaning" Foreground="{DynamicResource ThemeTextBrush}" FontSize="22" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" Padding="0,5,0,5" LineHeight="34" LineStackingStrategy="BlockLineHeight" TextWrapping="Wrap"/>
                         </ScrollViewer>
                     </Grid>
                 </Border>
@@ -189,14 +191,14 @@
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock x:Name="ExampleLabel" Text="ตัวอย่างประโยค" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="ExampleLabel" Text="ตัวอย่างประโยค" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="13" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" VerticalAlignment="Center"/>
                             <Button x:Name="MoreExamplesBtn" Grid.Column="1" Content="+2 ประโยค" Padding="10,4" Margin="0,0,6,0"
                                     Background="{DynamicResource ThemeBgBrush}" Foreground="{DynamicResource ThemeAccentBrush}" BorderThickness="0"
-                                    FontSize="12" FontFamily="Segoe UI" FontWeight="SemiBold" Cursor="Hand"
+                                    FontSize="12" FontFamily="{DynamicResource ThemeAppFont}" FontWeight="SemiBold" Cursor="Hand"
                                     ToolTip="ดูตัวอย่างประโยคเพิ่มเติม 2 ประโยค" Click="MoreExamplesBtn_Click"/>
                             <Button x:Name="SpeakExampleBtn" Grid.Column="2" Padding="10,4"
                                     Background="{DynamicResource ThemeBgBrush}" Foreground="{DynamicResource ThemeTextBrush}" BorderThickness="0"
-                                    FontSize="12" FontFamily="Segoe UI" FontWeight="SemiBold" Cursor="Hand"
+                                    FontSize="12" FontFamily="{DynamicResource ThemeAppFont}" FontWeight="SemiBold" Cursor="Hand"
                                     ToolTip="ฟังเสียงตัวอย่างประโยค" Click="SpeakExampleBtn_Click">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <Viewbox Width="13" Height="13" Margin="0,0,5,0">
@@ -210,8 +212,8 @@
                         </Grid>
                         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                             <StackPanel>
-                                <TextBlock x:Name="ExampleEnText" Foreground="{DynamicResource ThemeTextBrush}" FontSize="18" FontFamily="Segoe UI" TextWrapping="Wrap"/>
-                                <TextBlock x:Name="ExampleThText" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="16" FontFamily="Segoe UI" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                <TextBlock x:Name="ExampleEnText" Foreground="{DynamicResource ThemeTextBrush}" FontSize="18" FontFamily="{DynamicResource ThemeAppFont}" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="ExampleThText" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="16" FontFamily="{DynamicResource ThemeAppFont}" Padding="0,4,0,4" LineHeight="26" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                 <StackPanel x:Name="ExampleSkeleton" Visibility="Collapsed" Margin="0,10,0,0">
                                     <StackPanel.Triggers>
                                         <EventTrigger RoutedEvent="FrameworkElement.Loaded">
@@ -234,10 +236,10 @@
                         Background="{DynamicResource ThemeCardBrush}" CornerRadius="12" Padding="24" VerticalAlignment="Center" HorizontalAlignment="Center">
                     <StackPanel HorizontalAlignment="Center">
                         <TextBlock x:Name="EmptyFilterText" Text="ไม่มีคำศัพท์ในตัวกรองนี้" Foreground="{DynamicResource ThemeMutedBrush}"
-                                   FontSize="16" FontFamily="Segoe UI" HorizontalAlignment="Center" Margin="0,0,0,14"/>
+                                   FontSize="16" FontFamily="{DynamicResource ThemeAppFont}" HorizontalAlignment="Center" Margin="0,0,0,14"/>
                         <Button Content="แสดงทั้งหมด" Padding="16,8" HorizontalAlignment="Center"
                                 Background="{DynamicResource ThemeAccentBrush}" Foreground="{DynamicResource ThemePrimaryBtnFgBrush}" BorderThickness="0"
-                                FontSize="14" FontWeight="Bold" FontFamily="Segoe UI" Cursor="Hand" Click="FilterAll_Click"/>
+                                FontSize="14" FontWeight="Bold" FontFamily="{DynamicResource ThemeAppFont}" Cursor="Hand" Click="FilterAll_Click"/>
                     </StackPanel>
                 </Border>
 
@@ -246,11 +248,11 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <CheckBox x:Name="ReadCheckBox" HorizontalAlignment="Left" VerticalAlignment="Center" Cursor="Hand" Foreground="{DynamicResource ThemeTextBrush}" FontSize="16" FontFamily="Segoe UI" FontWeight="SemiBold" Checked="ReadCheckBox_Changed" Unchecked="ReadCheckBox_Changed">
+                    <CheckBox x:Name="ReadCheckBox" HorizontalAlignment="Left" VerticalAlignment="Center" Cursor="Hand" Foreground="{DynamicResource ThemeTextBrush}" FontSize="16" FontFamily="{DynamicResource ThemeAppFont}" FontWeight="SemiBold" Checked="ReadCheckBox_Changed" Unchecked="ReadCheckBox_Changed">
                         <TextBlock x:Name="ReadCheckLabel" Text="อ่านแล้ว (Mark as Read)" Foreground="{DynamicResource ThemeTextBrush}" FontSize="16" VerticalAlignment="Center"/>
                     </CheckBox>
                     <CheckBox x:Name="IgnoreCheckBox" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Cursor="Hand"
-                              Foreground="{DynamicResource ThemeMutedBrush}" FontSize="15" FontFamily="Segoe UI" FontWeight="SemiBold"
+                              Foreground="{DynamicResource ThemeMutedBrush}" FontSize="15" FontFamily="{DynamicResource ThemeAppFont}" FontWeight="SemiBold"
                               ToolTip="ติ๊กไว้เพื่อไม่แสดงคำนี้อีกในชุดถัดไปหลังทำแบบทดสอบเสร็จ"
                               Checked="IgnoreCheckBox_Changed" Unchecked="IgnoreCheckBox_Changed">
                         <TextBlock x:Name="IgnoreCheckLabel" Text="ไม่ต้องแสดงอีก" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="15" VerticalAlignment="Center"/>
@@ -267,13 +269,13 @@
                     </Grid.ColumnDefinitions>
                     <Button x:Name="PrevBtn" Grid.Column="0" Content="◀ ก่อนหน้า" Padding="14,9" Margin="0,0,8,0"
                             Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0"
-                            FontSize="16" FontFamily="Segoe UI" FontWeight="SemiBold" Cursor="Hand" Click="PrevBtn_Click"/>
+                            FontSize="16" FontFamily="{DynamicResource ThemeAppFont}" FontWeight="SemiBold" Cursor="Hand" Click="PrevBtn_Click"/>
                     <Button x:Name="NextBtn" Grid.Column="1" Content="ถัดไป ▶" Padding="14,9"
                             Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0"
-                            FontSize="16" FontFamily="Segoe UI" FontWeight="SemiBold" Cursor="Hand" Click="NextBtn_Click"/>
+                            FontSize="16" FontFamily="{DynamicResource ThemeAppFont}" FontWeight="SemiBold" Cursor="Hand" Click="NextBtn_Click"/>
                     <Button x:Name="VocabStartQuizBtn" Grid.Column="3" Padding="16,9" Margin="0,0,10,0" Visibility="Collapsed"
                             Background="#059669" Foreground="#FFFFFF" BorderThickness="0"
-                            FontSize="16" FontFamily="Segoe UI" FontWeight="Bold" Cursor="Hand" Click="StartQuizBtn_Click">
+                            FontSize="16" FontFamily="{DynamicResource ThemeAppFont}" FontWeight="Bold" Cursor="Hand" Click="StartQuizBtn_Click">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Viewbox Width="16" Height="16" Margin="0,0,7,0">
                                 <Canvas Width="24" Height="24">
@@ -285,7 +287,7 @@
                     </Button>
                     <Button x:Name="VocabNewBatchBtn" Grid.Column="3" Padding="16,9" Margin="0,0,10,0" Visibility="Collapsed"
                             Background="#059669" Foreground="#FFFFFF" BorderThickness="0"
-                            FontSize="16" FontFamily="Segoe UI" FontWeight="Bold" Cursor="Hand" Click="NewBatchBtn_Click">
+                            FontSize="16" FontFamily="{DynamicResource ThemeAppFont}" FontWeight="Bold" Cursor="Hand" Click="NewBatchBtn_Click">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Viewbox Width="16" Height="16" Margin="0,0,7,0">
                                 <Canvas Width="24" Height="24">
@@ -297,7 +299,7 @@
                     </Button>
                     <Button x:Name="CloseBtn" Grid.Column="4" Content="ปิด" Padding="24,9"
                             Background="{DynamicResource ThemeAccentBrush}" Foreground="{DynamicResource ThemePrimaryBtnFgBrush}" BorderThickness="0"
-                            FontSize="16" FontFamily="Segoe UI" FontWeight="Bold" Cursor="Hand" Click="CloseBtn_Click"/>
+                            FontSize="16" FontFamily="{DynamicResource ThemeAppFont}" FontWeight="Bold" Cursor="Hand" Click="CloseBtn_Click"/>
                 </Grid>
             </Grid>
 
@@ -305,26 +307,21 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <Grid Grid.Row="0" Margin="0,0,0,8">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock x:Name="SummaryHeaderText" Text="คำศัพท์ที่อ่านแล้ววันนี้ (0 คำ)" Foreground="{DynamicResource ThemeTextBrush}" FontSize="22" FontWeight="Bold" FontFamily="Segoe UI" VerticalAlignment="Center"/>
-                    <Button x:Name="TotalProgressBadge" Grid.Column="1" Background="{DynamicResource ThemeCardBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1" Padding="10,5" VerticalAlignment="Center" Cursor="Hand" Click="TotalProgressBadge_Click">
-                        <TextBlock x:Name="TotalProgressText" Text="สะสม 0 / 4,000 คำ (0.0%)" Foreground="{DynamicResource ThemeAccentBrush}" FontSize="12" FontWeight="SemiBold" FontFamily="Segoe UI"/>
-                    </Button>
-                </Grid>
-                <Border x:Name="QuizStatusBanner" Grid.Row="1" Background="#0F172A" CornerRadius="10" Padding="12,8" Margin="0,0,0,12">
-                    <TextBlock x:Name="QuizStatusText" Text="สถานะ: ยังอ่านไม่ครบเป้าหมาย" Foreground="#FDE68A" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" TextWrapping="Wrap"/>
+                <TextBlock x:Name="SummaryHeaderText" Grid.Row="0" Text="คำศัพท์ที่อ่านแล้ววันนี้ (0 คำ)" Foreground="{DynamicResource ThemeTextBrush}" FontSize="22" FontWeight="Bold" FontFamily="{DynamicResource ThemeAppFont}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                <Border x:Name="QuizStatusBanner" Grid.Row="1" Background="#0F172A" CornerRadius="10" Padding="12,8" Margin="0,0,0,8">
+                    <TextBlock x:Name="QuizStatusText" Text="สถานะ: ยังอ่านไม่ครบเป้าหมาย" Foreground="#FDE68A" FontSize="13" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" TextWrapping="Wrap"/>
                 </Border>
-                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,0,0,16">
+                <Button x:Name="TotalProgressBadge" Grid.Row="2" Background="{DynamicResource ThemeCardBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1" Padding="10,5" Margin="0,0,0,10" HorizontalAlignment="Right" Cursor="Hand" Click="TotalProgressBadge_Click">
+                    <TextBlock x:Name="TotalProgressText" Text="สะสม 0 / 4,000 คำ (0.0%)" Foreground="{DynamicResource ThemeAccentBrush}" FontSize="12" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}"/>
+                </Button>
+                <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" Margin="0,0,0,16">
                     <StackPanel x:Name="SummaryListPanel"/>
                 </ScrollViewer>
-                <Grid Grid.Row="3">
+                <Grid Grid.Row="4">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
@@ -333,7 +330,7 @@
                     </Grid.ColumnDefinitions>
                     <Button x:Name="NewBatchBtn" Grid.Column="0" Padding="16,9"
                             Background="#334155" Foreground="#94A3B8" BorderThickness="0"
-                            FontSize="16" FontFamily="Segoe UI" FontWeight="Bold" Cursor="Hand" Click="NewBatchBtn_Click">
+                            FontSize="16" FontFamily="{DynamicResource ThemeAppFont}" FontWeight="Bold" Cursor="Hand" Click="NewBatchBtn_Click">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Viewbox Width="16" Height="16" Margin="0,0,7,0">
                                 <Canvas Width="24" Height="24">
@@ -345,7 +342,7 @@
                     </Button>
                     <Button x:Name="StartQuizBtn" Grid.Column="2" Padding="16,9" Margin="0,0,10,0"
                             Background="#334155" Foreground="#F8FAFC" BorderThickness="0"
-                            FontSize="16" FontFamily="Segoe UI" FontWeight="SemiBold" Cursor="Hand" Click="StartQuizBtn_Click">
+                            FontSize="16" FontFamily="{DynamicResource ThemeAppFont}" FontWeight="SemiBold" Cursor="Hand" Click="StartQuizBtn_Click">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Viewbox Width="16" Height="16" Margin="0,0,7,0">
                                 <Canvas Width="24" Height="24">
@@ -357,7 +354,7 @@
                     </Button>
                     <Button x:Name="SummaryCloseBtn" Grid.Column="3" Content="ปิด" Padding="24,9"
                             Background="{DynamicResource ThemeAccentBrush}" Foreground="{DynamicResource ThemePrimaryBtnFgBrush}" BorderThickness="0"
-                            FontSize="16" FontFamily="Segoe UI" FontWeight="Bold" Cursor="Hand" Click="CloseBtn_Click"/>
+                            FontSize="16" FontFamily="{DynamicResource ThemeAppFont}" FontWeight="Bold" Cursor="Hand" Click="CloseBtn_Click"/>
                 </Grid>
             </Grid>
 
@@ -386,11 +383,11 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock x:Name="PopoverWordText" Text="word" Foreground="{DynamicResource ThemeAccentBrush}" FontSize="20" FontWeight="Bold" FontFamily="Segoe UI" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="PopoverReadingText" Text="" Foreground="{DynamicResource ThemeHighlightBrush}" FontSize="15" FontWeight="SemiBold" FontFamily="Segoe UI" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                <TextBlock x:Name="PopoverWordText" Text="word" Foreground="{DynamicResource ThemeAccentBrush}" FontSize="20" FontWeight="Bold" FontFamily="{DynamicResource ThemeAppFont}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="PopoverReadingText" Text="" Foreground="{DynamicResource ThemeHighlightBrush}" FontSize="15" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" VerticalAlignment="Center" Margin="10,0,0,0"/>
                             </StackPanel>
                             <Button Grid.Column="1" Padding="10,5" Margin="0,0,8,0"
-                                    Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="PopoverSpeak_Click">
+                                    Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0" FontSize="13" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" Cursor="Hand" Click="PopoverSpeak_Click">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <Viewbox Width="14" Height="14" Margin="0,0,5,0">
                                         <Canvas Width="24" Height="24">
@@ -403,10 +400,11 @@
                             <Button Grid.Column="2" Content="✕" Width="28" Height="28"
                                     Background="{DynamicResource ThemeBgBrush}" Foreground="{DynamicResource ThemeMutedBrush}" BorderThickness="0" FontSize="13" FontWeight="Bold" Cursor="Hand" Click="CloseWordPopover_Click"/>
                         </Grid>
-                        <TextBlock x:Name="PopoverMeaningText" Grid.Row="1" Text="ความหมาย" Foreground="{DynamicResource ThemeTextBrush}" FontSize="16" FontFamily="Segoe UI" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="PopoverMeaningText" Grid.Row="1" Text="ความหมาย" Foreground="{DynamicResource ThemeTextBrush}" FontSize="16" FontFamily="{DynamicResource ThemeAppFont}" TextWrapping="Wrap"/>
                     </Grid>
                 </Border>
             </Grid>
+        </Grid>
         </Grid>
     </Border>
 </Window>

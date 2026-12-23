@@ -22,7 +22,7 @@ public sealed class HoverWordTooltip
 
     public HoverWordTooltip()
     {
-        var font = new System.Windows.Media.FontFamily("Segoe UI");
+        var font = DataStore.GetStyleFontFamily(DataStore.CurrentUiStyle);
         _wordText = new TextBlock { Foreground = Hex("#38BDF8"), FontSize = 15, FontWeight = FontWeights.Bold, FontFamily = font };
         _readingText = new TextBlock { Foreground = Hex("#FDE68A"), FontSize = 12.5, FontWeight = FontWeights.SemiBold, FontFamily = font, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(7, 0, 0, 1) };
         _meaningText = new TextBlock { Foreground = Hex("#F1F5F9"), FontSize = 13.5, FontFamily = font, TextWrapping = TextWrapping.Wrap, MaxWidth = 280, Margin = new Thickness(0, 3, 0, 0) };

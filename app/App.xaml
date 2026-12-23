@@ -21,6 +21,7 @@
         <SolidColorBrush x:Key="ThemeDangerFgBrush" Color="#FCA5A5"/>
         <SolidColorBrush x:Key="ThemeHoverBgBrush" Color="#1E3A8A"/>
         <SolidColorBrush x:Key="ThemePrimaryBtnFgBrush" Color="#FFFFFF"/>
+        <FontFamily x:Key="ThemeAppFont">Segoe UI</FontFamily>
         <Style TargetType="Button">
             <Setter Property="Template">
                 <Setter.Value>

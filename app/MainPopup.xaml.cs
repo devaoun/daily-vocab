@@ -75,7 +75,7 @@ public partial class MainPopup : Window
 
         Width = Math.Round(620 * scale);
         Height = Math.Round(708 * scale);
-        MeaningRow.Height = new GridLength(Math.Round(124 * scale));
+        MeaningRow.Height = new GridLength(Math.Round(134 * scale));
         WordText.FontSize = Math.Round(42 * scale);
         ReadingThText.FontSize = Math.Round(18 * scale);
         PhoneticText.FontSize = Math.Round(16 * scale);
@@ -83,10 +83,12 @@ public partial class MainPopup : Window
         MeaningLabel.FontSize = Math.Round(13 * scale);
         ExampleLabel.FontSize = Math.Round(13 * scale);
         MeaningText.FontSize = Math.Round(22 * scale);
+        MeaningText.LineHeight = Math.Round(34 * scale);
         _exEnFontSize = Math.Round(18 * scale);
         _exThFontSize = Math.Round(16 * scale);
         ExampleEnText.FontSize = _exEnFontSize;
         ExampleThText.FontSize = _exThFontSize;
+        ExampleThText.LineHeight = Math.Round(26 * scale);
         double ctrlSize = Math.Round(16 * scale);
         ReadCheckBox.FontSize = ctrlSize;
         ReadCheckLabel.FontSize = ctrlSize;
@@ -103,7 +105,11 @@ public partial class MainPopup : Window
         Topmost = settings.Topmost;
         SwitchTab(SummaryPanel.Visibility == Visibility.Visible);
         UpdateFilterBar(_store.GetActiveState());
+        ApplyThemeStyle();
     }
+
+    private void ApplyThemeStyle() =>
+        DataStore.ApplyStyleToSurface(RootBorder, MainContentGrid, ThemeOrnamentLayer, [MeaningCard, ExampleCard]);
 
     private void LoadTodayWords(bool selectFirstUnread)
     {
@@ -550,7 +556,7 @@ public partial class MainPopup : Window
                 Text = "ยังไม่ได้กดอ่านคำศัพท์ในวันนี้เลยครับ",
                 Foreground = Hex(t.Muted),
                 FontSize = _exEnFontSize,
-                FontFamily = new System.Windows.Media.FontFamily("Segoe UI"),
+                FontFamily = DataStore.GetStyleFontFamily(DataStore.CurrentUiStyle),
                 Margin = new Thickness(0, 12, 0, 12)
             });
             return;
@@ -597,14 +603,14 @@ public partial class MainPopup : Window
                 Foreground = res?["ThemeTextBrush"] as MediaBrush ?? Hex("#F8FAFC"),
                 FontSize = _exEnFontSize,
                 FontWeight = FontWeights.Bold,
-                FontFamily = new System.Windows.Media.FontFamily("Segoe UI")
+                FontFamily = DataStore.GetStyleFontFamily(DataStore.CurrentUiStyle)
             });
             sp.Children.Add(new TextBlock
             {
                 Text = rw.MeaningTh,
                 Foreground = res?["ThemeMutedBrush"] as MediaBrush ?? Hex("#94A3B8"),
                 FontSize = _exThFontSize,
-                FontFamily = new System.Windows.Media.FontFamily("Segoe UI"),
+                FontFamily = DataStore.GetStyleFontFamily(DataStore.CurrentUiStyle),
                 TextWrapping = TextWrapping.Wrap
             });
             card.Child = sp;
@@ -770,7 +776,7 @@ public partial class MainPopup : Window
         double pct = totalVocab > 0 ? (double)doneTotal / totalVocab * 100.0 : 0;
 
         var t = DataStore.CurrentTheme;
-        bool isLight = t.Id == "light";
+        bool isLight = t.IsLight;
         double ratio = totalVocab > 0 ? (double)doneTotal / totalVocab : 0;
         var hero = new AppModal.StatHero(
             "สะสมรวมทั้งหมด",

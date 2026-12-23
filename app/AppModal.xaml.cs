@@ -122,7 +122,7 @@ public partial class AppModal : Window
                 Text = hero.Label,
                 FontSize = 12,
                 FontWeight = FontWeights.SemiBold,
-                FontFamily = new System.Windows.Media.FontFamily("Segoe UI")
+                FontFamily = DataStore.GetStyleFontFamily(DataStore.CurrentUiStyle)
             };
             lbl.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "ThemeMutedBrush");
 
@@ -130,7 +130,7 @@ public partial class AppModal : Window
             {
                 FontSize = 16.5,
                 FontWeight = FontWeights.Bold,
-                FontFamily = new System.Windows.Media.FontFamily("Segoe UI"),
+                FontFamily = DataStore.GetStyleFontFamily(DataStore.CurrentUiStyle),
                 Margin = new Thickness(0, 2, 0, 0),
                 TextWrapping = TextWrapping.Wrap
             };
@@ -166,7 +166,7 @@ public partial class AppModal : Window
                 Text = hero.BadgeText,
                 FontSize = 13,
                 FontWeight = FontWeights.Bold,
-                FontFamily = new System.Windows.Media.FontFamily("Segoe UI")
+                FontFamily = DataStore.GetStyleFontFamily(DataStore.CurrentUiStyle)
             };
             pctText.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "ThemeAccentFgBrush");
             pctBadge.Child = pctText;
@@ -229,7 +229,7 @@ public partial class AppModal : Window
                 Foreground = DataStore.MakeBrush(row.FgHex),
                 FontSize = 12.5,
                 FontWeight = FontWeights.SemiBold,
-                FontFamily = new System.Windows.Media.FontFamily("Segoe UI")
+                FontFamily = DataStore.GetStyleFontFamily(DataStore.CurrentUiStyle)
             };
             System.Windows.Controls.Grid.SetColumn(badge, 0);
 
@@ -238,7 +238,7 @@ public partial class AppModal : Window
                 Text = row.Value,
                 FontSize = 13.5,
                 FontWeight = FontWeights.SemiBold,
-                FontFamily = new System.Windows.Media.FontFamily("Segoe UI"),
+                FontFamily = DataStore.GetStyleFontFamily(DataStore.CurrentUiStyle),
                 VerticalAlignment = System.Windows.VerticalAlignment.Center,
                 HorizontalAlignment = System.Windows.HorizontalAlignment.Right,
                 Margin = new Thickness(12, 0, 0, 0)
