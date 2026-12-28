@@ -13,9 +13,12 @@ public partial class SettingsWindow : Window
     private string _selectedThemeId;
     private string _selectedUiStyle;
     private bool _showingLightThemes;
+    private readonly HashSet<string> _selectedLevels = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, (Border Card, System.Windows.Controls.CheckBox Check)> _levelControls = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, Border> _presetCards = [];
     private readonly System.Windows.Controls.Button[] _navBtns;
     private readonly UIElement[] _panels;
+    private bool _isSyncingLevels;
 
     public SettingsWindow(DataStore store, App app)
     {
@@ -27,6 +30,8 @@ public partial class SettingsWindow : Window
         _selectedThemeId = ThemePresets.Get(s.ThemeId).Id;
         _showingLightThemes = ThemePresets.Get(_selectedThemeId).IsLight;
         _selectedUiStyle = s.UiStyle is "modern" or "book" or "notebook" or "flashcard" or "newspaper" or "minimal" or "terminal" ? s.UiStyle : "modern";
+        foreach (var id in VocabLevels.Normalize(s.EnabledLevels)) _selectedLevels.Add(id);
+        ShowLevelBadgeCheck.IsChecked = s.ShowLevelBadge;
         Topmost = s.Topmost;
 
         IntervalBox.Text = s.IntervalMinutes.ToString();
@@ -44,11 +49,12 @@ public partial class SettingsWindow : Window
         System.Windows.DataObject.AddPastingHandler(IntervalBox, OnNumericPaste);
         System.Windows.DataObject.AddPastingHandler(WordsPerDayBox, OnNumericPaste);
 
-        _navBtns = [NavGeneralBtn, NavThemeBtn];
-        _panels = [PanelGeneral, PanelTheme];
+        _navBtns = [NavGeneralBtn, NavVocabBtn, NavThemeBtn];
+        _panels = [PanelGeneral, PanelVocab, PanelTheme];
 
         DarkModeTabText.Text = $"Dark Mode ({ThemePresets.All.Count(p => !p.IsLight)})";
         LightModeTabText.Text = $"Light Mode ({ThemePresets.All.Count(p => p.IsLight)})";
+        BuildLevelCards();
         RefreshThemeModeTabs();
         BuildPresetCards();
         RefreshStyleSelection();
@@ -68,6 +74,7 @@ public partial class SettingsWindow : Window
         var titles = new Dictionary<string, string>
         {
             ["general"] = "ระบบ",
+            ["vocab"] = "คำศัพท์",
             ["theme"] = "ธีม"
         };
         SectionTitleText.Text = titles.GetValueOrDefault(key, "ตั้งค่า");
@@ -85,6 +92,194 @@ public partial class SettingsWindow : Window
             _navBtns[i].Foreground = active ? activeFg : idleFg;
         }
     }
+
+    private void BuildLevelCards()
+    {
+        LevelCardsPanel.Children.Clear();
+        _levelControls.Clear();
+        var t = DataStore.CurrentTheme;
+        var st = _store.GetActiveState();
+        var doneSet = new HashSet<int>(st.ReadIds.Concat(st.IgnoredIds));
+        var font = new System.Windows.Media.FontFamily("Segoe UI");
+
+        foreach (var spec in VocabLevels.All)
+        {
+            var words = _store.VocabList.Where(v => v.Level == spec.Id).ToList();
+            int doneCount = words.Count(v => doneSet.Contains(v.Id));
+            bool isChecked = _selectedLevels.Contains(spec.Id);
+
+            var card = new Border
+            {
+                Background = DataStore.MakeBrush(t.Card),
+                BorderBrush = DataStore.MakeBrush(isChecked ? t.Accent : t.Border),
+                BorderThickness = new Thickness(isChecked ? 1.8 : 1.2),
+                CornerRadius = new CornerRadius(10),
+                Padding = new Thickness(12, 9, 12, 9),
+                Margin = new Thickness(0, 0, 0, 7),
+                Cursor = System.Windows.Input.Cursors.Hand,
+                Opacity = isChecked ? 1.0 : 0.62
+            };
+
+            var grid = new Grid();
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+            var cb = new System.Windows.Controls.CheckBox
+            {
+                IsChecked = isChecked,
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(0, 0, 10, 0),
+                Cursor = System.Windows.Input.Cursors.Hand
+            };
+            Grid.SetColumn(cb, 0);
+            grid.Children.Add(cb);
+
+            var info = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
+            var head = new StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal };
+            head.Children.Add(DataStore.CreateLevelBadge(spec.Id, 10.5, new Thickness(0, 0, 8, 0), words.Count, t));
+            head.Children.Add(new TextBlock
+            {
+                Text = spec.TitleTh,
+                Foreground = DataStore.MakeBrush(t.Text),
+                FontSize = 13,
+                FontWeight = FontWeights.Bold,
+                FontFamily = font,
+                VerticalAlignment = VerticalAlignment.Center
+            });
+            info.Children.Add(head);
+
+            info.Children.Add(new TextBlock
+            {
+                Text = $"ตัวอย่าง: {spec.Samples}",
+                Foreground = DataStore.MakeBrush(t.Muted),
+                FontSize = 11.5,
+                FontFamily = font,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                Margin = new Thickness(0, 4, 0, 0)
+            });
+            Grid.SetColumn(info, 1);
+            grid.Children.Add(info);
+
+            var right = new StackPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = System.Windows.HorizontalAlignment.Right, Margin = new Thickness(10, 0, 0, 0) };
+            right.Children.Add(new TextBlock
+            {
+                Text = $"{words.Count:N0} คำ",
+                Foreground = DataStore.MakeBrush(t.Text),
+                FontSize = 12,
+                FontWeight = FontWeights.SemiBold,
+                FontFamily = font,
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Right
+            });
+            right.Children.Add(new TextBlock
+            {
+                Text = doneCount > 0 ? $"สะสม {doneCount:N0} คำ" : "ยังไม่มีประวัติ",
+                Foreground = DataStore.MakeBrush(doneCount > 0 ? t.Accent : t.Muted),
+                FontSize = 10.5,
+                FontFamily = font,
+                HorizontalAlignment = System.Windows.HorizontalAlignment.Right
+            });
+            Grid.SetColumn(right, 2);
+            grid.Children.Add(right);
+
+            card.Child = grid;
+            string levelId = spec.Id;
+            cb.Checked += (_, _) => OnLevelToggled(levelId, true);
+            cb.Unchecked += (_, _) => OnLevelToggled(levelId, false);
+            card.MouseLeftButtonUp += (_, e) =>
+            {
+                if (!IsInsideCheckBox(e.OriginalSource as DependencyObject))
+                    cb.IsChecked = cb.IsChecked != true;
+                e.Handled = true;
+            };
+
+            _levelControls[levelId] = (card, cb);
+            LevelCardsPanel.Children.Add(card);
+        }
+
+        RefreshLevelSummary();
+    }
+
+    private static bool IsInsideCheckBox(DependencyObject? d)
+    {
+        while (d is not null)
+        {
+            if (d is System.Windows.Controls.CheckBox) return true;
+            d = System.Windows.Media.VisualTreeHelper.GetParent(d);
+        }
+        return false;
+    }
+
+    private void OnLevelToggled(string levelId, bool selected)
+    {
+        if (_isSyncingLevels) return;
+        if (selected) _selectedLevels.Add(levelId);
+        else _selectedLevels.Remove(levelId);
+        RefreshLevelCardsVisual();
+    }
+
+    private void ApplyLevelPreset(IEnumerable<string> levelIds)
+    {
+        _selectedLevels.Clear();
+        foreach (var id in levelIds) _selectedLevels.Add(id);
+        _isSyncingLevels = true;
+        try
+        {
+            foreach (var kv in _levelControls)
+                kv.Value.Check.IsChecked = _selectedLevels.Contains(kv.Key);
+        }
+        finally
+        {
+            _isSyncingLevels = false;
+        }
+        RefreshLevelCardsVisual();
+    }
+
+    private void RefreshLevelCardsVisual()
+    {
+        var t = DataStore.CurrentTheme;
+        foreach (var kv in _levelControls)
+        {
+            bool sel = _selectedLevels.Contains(kv.Key);
+            kv.Value.Card.BorderBrush = DataStore.MakeBrush(sel ? t.Accent : t.Border);
+            kv.Value.Card.BorderThickness = new Thickness(sel ? 1.8 : 1.2);
+            kv.Value.Card.Opacity = sel ? 1.0 : 0.62;
+        }
+        RefreshLevelSummary();
+    }
+
+    private void RefreshLevelSummary()
+    {
+        var t = DataStore.CurrentTheme;
+        int totalWords = _store.VocabList.Count;
+        int selectedWords = _store.VocabList.Count(v => _selectedLevels.Contains(v.Level));
+        if (_selectedLevels.Count == 0)
+        {
+            LevelSummaryBar.BorderBrush = DataStore.MakeBrush("#EF4444");
+            LevelSummaryText.Foreground = DataStore.MakeBrush(t.DangerFg);
+            LevelSummaryText.Text = "กรุณาเลือกชุดคำศัพท์อย่างน้อย 1 ระดับก่อนบันทึก";
+        }
+        else
+        {
+            var names = VocabLevels.All.Where(l => _selectedLevels.Contains(l.Id)).Select(l => l.Label).ToList();
+            string label = names.Count == VocabLevels.All.Length ? "ทุกระดับ" : string.Join(", ", names);
+            LevelSummaryBar.BorderBrush = DataStore.MakeBrush(t.Border);
+            LevelSummaryText.Foreground = DataStore.MakeBrush(t.Text);
+            LevelSummaryText.Text = $"คลังที่ใช้งาน: {selectedWords:N0} / {totalWords:N0} คำ  •  {label}";
+        }
+    }
+
+    private void LevelsSelectAll_Click(object sender, RoutedEventArgs e) =>
+        ApplyLevelPreset(VocabLevels.DefaultIds);
+
+    private void LevelsSkipA1_Click(object sender, RoutedEventArgs e) =>
+        ApplyLevelPreset(["CORE", "A2", "B1", "B2", "C1"]);
+
+    private void LevelsB1Plus_Click(object sender, RoutedEventArgs e) =>
+        ApplyLevelPreset(["CORE", "B1", "B2", "C1"]);
+
+    private void ShowLevelBadgeCheck_Changed(object sender, RoutedEventArgs e) =>
+        UpdatePreview();
 
     private void NavBtn_Click(object sender, RoutedEventArgs e)
     {
@@ -346,7 +541,7 @@ public partial class SettingsWindow : Window
         {
             PreviewIndex, PreviewSettingsBtnText, PreviewTabActiveText, PreviewTabIdleText,
             PreviewFilterActiveText, PreviewFilterIdleText1, PreviewFilterIdleText2,
-            PreviewWord, PreviewBadgeText, PreviewReading, PreviewPhonetic, PreviewPos,
+            PreviewWord, PreviewLevelBadgeText, PreviewBadgeText, PreviewReading, PreviewPhonetic, PreviewPos,
             PreviewLabel1, PreviewMeaning, PreviewLabel2, PreviewMoreBtnText, PreviewExSpkBtnText,
             PreviewExEn, PreviewExTh, PreviewReadCheckText, PreviewIgnoreCheckText, PreviewSpeakBtnText,
             PreviewPrevBtnText, PreviewNextBtnText, PreviewPriBtnText
@@ -374,6 +569,9 @@ public partial class SettingsWindow : Window
         PreviewFilterIdleText2.Foreground = muted;
 
         PreviewWord.Foreground = text;
+        DataStore.ApplyLevelBadge(PreviewLevelBadge, PreviewLevelBadgeText, "CORE",
+            ShowLevelBadgeCheck.IsChecked == true, _store.GetLevelCount("CORE"), t);
+        PreviewLevelBadgeText.FontFamily = styleFont;
         PreviewBadge.Background = DataStore.MakeBrush(t.SuccessBg);
         PreviewBadgeText.Foreground = DataStore.MakeBrush(t.SuccessFg);
         PreviewReading.Foreground = highlight;
@@ -442,6 +640,8 @@ public partial class SettingsWindow : Window
         _selectedThemeId = def.ThemeId;
         _selectedUiStyle = def.UiStyle;
         _showingLightThemes = ThemePresets.Get(_selectedThemeId).IsLight;
+        ShowLevelBadgeCheck.IsChecked = def.ShowLevelBadge;
+        ApplyLevelPreset(def.EnabledLevels);
         RefreshThemeModeTabs();
         BuildPresetCards();
         RefreshStyleSelection();
@@ -533,19 +733,35 @@ public partial class SettingsWindow : Window
             AppModal.ShowInfo(this, "ค่าไม่ถูกต้อง", "กรุณากรอกจำนวนคำต่อวันเป็นตัวเลขตั้งแต่ 1 ขึ้นไปครับ", AppModal.ModalKind.Warning);
             return;
         }
+        if (_selectedLevels.Count == 0)
+        {
+            SelectSection("vocab");
+            AppModal.ShowInfo(this, "ยังไม่ได้เลือกระดับคำศัพท์", "กรุณาเลือกชุดคำศัพท์อย่างน้อย 1 ระดับก่อนบันทึกครับ", AppModal.ModalKind.Warning);
+            return;
+        }
 
-        int oldWordsPerDay = _store.GetSettings().WordsPerDay;
+        var oldSettings = _store.GetSettings();
+        int oldWordsPerDay = oldSettings.WordsPerDay;
         bool wordsPerDayChanged = wordsPerDay != oldWordsPerDay;
+        var nextLevels = VocabLevels.Normalize(_selectedLevels);
+        var oldLevels = VocabLevels.Normalize(oldSettings.EnabledLevels);
+        bool enabledLevelsChanged = !nextLevels.ToHashSet(StringComparer.OrdinalIgnoreCase).SetEquals(oldLevels);
+        bool poolChanged = wordsPerDayChanged || enabledLevelsChanged;
 
-        if (wordsPerDayChanged)
+        if (poolChanged)
         {
             var st = _store.GetActiveState();
             bool hasProgress = st.TodayReadIds.Count > 0 || st.QuizPassedIds.Count > 0 || st.PendingIgnoreIds.Count > 0;
-            if (hasProgress)
+            bool hasDisallowedWord = enabledLevelsChanged && st.TodayWordIds.Any(id =>
+                _store.VocabById.TryGetValue(id, out var v) && !_selectedLevels.Contains(v.Level));
+            if (hasProgress || hasDisallowedWord)
             {
-                bool confirmed = AppModal.Confirm(this,
-                    "ยืนยันการเปลี่ยนจำนวนคำต่อวัน",
-                    "การเปลี่ยนจำนวนคำต่อวันจะล้างสถานะของชุดปัจจุบันและสุ่มคำศัพท์ชุดใหม่ ยืนยันหรือไม่?");
+                string msg = enabledLevelsChanged && wordsPerDayChanged
+                    ? "การเปลี่ยนระดับคำศัพท์และจำนวนคำต่อวันจะสุ่มคำศัพท์ชุดใหม่ตามที่เลือก ยืนยันหรือไม่?\n(ความคืบหน้าสะสมเดิมยังถูกเก็บไว้ครบ)"
+                    : enabledLevelsChanged
+                        ? "การเปลี่ยนระดับคำศัพท์จะสุ่มคำศัพท์ชุดใหม่ตามระดับที่เลือก ยืนยันหรือไม่?\n(ความคืบหน้าสะสมเดิมยังถูกเก็บไว้ครบ)"
+                        : "การเปลี่ยนจำนวนคำต่อวันจะล้างสถานะของชุดปัจจุบันและสุ่มคำศัพท์ชุดใหม่ ยืนยันหรือไม่?";
+                bool confirmed = AppModal.Confirm(this, "ยืนยันการเปลี่ยนชุดคำศัพท์", msg);
                 if (!confirmed) return;
             }
         }
@@ -561,17 +777,19 @@ public partial class SettingsWindow : Window
             Topmost = TopmostCheck.IsChecked == true,
             RemindUntilQuizDone = RemindQuizCheck.IsChecked == true,
             ThemeId = _selectedThemeId,
-            UiStyle = _selectedUiStyle
+            UiStyle = _selectedUiStyle,
+            EnabledLevels = nextLevels,
+            ShowLevelBadge = ShowLevelBadgeCheck.IsChecked == true
         };
 
         _store.SaveSettings(next);
         _store.SetStartupShortcut(StartupCheck.IsChecked == true);
         _app.UpdateTimerInterval(mins);
 
-        if (wordsPerDayChanged)
+        if (poolChanged)
             _store.StartNewDailyBatch();
 
         Close();
-        _app.RefreshMainPopup(selectFirstUnread: wordsPerDayChanged, applySettings: true);
+        _app.RefreshMainPopup(selectFirstUnread: poolChanged, applySettings: true);
     }
 }

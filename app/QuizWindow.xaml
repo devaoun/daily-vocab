@@ -57,7 +57,12 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock x:Name="QuizWordText" Text="word" Foreground="{DynamicResource ThemeTextBrush}" FontSize="36" FontWeight="Bold" FontFamily="{DynamicResource ThemeAppFont}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock x:Name="QuizWordText" Text="word" Foreground="{DynamicResource ThemeTextBrush}" FontSize="36" FontWeight="Bold" FontFamily="{DynamicResource ThemeAppFont}" TextWrapping="Wrap" VerticalAlignment="Bottom"/>
+                        <Border x:Name="QuizLevelBadge" Visibility="Collapsed" CornerRadius="6" Padding="8,3" Margin="10,0,0,7" VerticalAlignment="Bottom">
+                            <TextBlock x:Name="QuizLevelText" Text="B1" FontSize="11.5" FontWeight="Bold" FontFamily="{DynamicResource ThemeAppFont}"/>
+                        </Border>
+                    </WrapPanel>
                     <Button Grid.Column="1" Padding="14,8" VerticalAlignment="Center"
                             Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0" FontSize="14" FontWeight="SemiBold" FontFamily="{DynamicResource ThemeAppFont}" Cursor="Hand" Click="SpeakBtn_Click">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">

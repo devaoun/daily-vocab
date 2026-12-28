@@ -102,11 +102,11 @@ public partial class AppModal : Window
     }
 
     public sealed record StatHero(string Label, string MainValue, string BadgeText, double ProgressRatio, string? SubValue = null, string? SubValueColorHex = null);
-    public sealed record StatRow(string Label, string Value, string BgHex, string FgHex, bool DividerBefore = false);
+    public sealed record StatRow(string Label, string Value, string BgHex, string FgHex, bool DividerBefore = false, object? BadgeToolTip = null);
 
-    public static void ShowStats(Window? owner, string title, IReadOnlyList<StatRow> rows, StatHero? hero = null, string okText = "ตกลง")
+    public static void ShowStats(Window? owner, string title, IReadOnlyList<StatRow> rows, StatHero? hero = null, string okText = "ตกลง", string? footerNote = null)
     {
-        var modal = new AppModal(owner, title, string.Empty, ModalKind.Info, okText, "ยกเลิก") { Width = 460 };
+        var modal = new AppModal(owner, title, string.Empty, ModalKind.Info, okText, "ยกเลิก") { Width = 470 };
         modal.MessageText.Visibility = Visibility.Collapsed;
         modal.StatsPanel.Visibility = Visibility.Visible;
 
@@ -221,8 +221,11 @@ public partial class AppModal : Window
                 CornerRadius = new CornerRadius(6),
                 Padding = new Thickness(9, 3, 9, 3),
                 HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
-                VerticalAlignment = System.Windows.VerticalAlignment.Center
+                VerticalAlignment = System.Windows.VerticalAlignment.Center,
+                ToolTip = row.BadgeToolTip
             };
+            if (row.BadgeToolTip is not null)
+                badge.Cursor = System.Windows.Input.Cursors.Help;
             badge.Child = new System.Windows.Controls.TextBlock
             {
                 Text = row.Label,
@@ -249,6 +252,20 @@ public partial class AppModal : Window
             grid.Children.Add(badge);
             grid.Children.Add(val);
             modal.StatsPanel.Children.Add(grid);
+        }
+
+        if (!string.IsNullOrWhiteSpace(footerNote))
+        {
+            var note = new System.Windows.Controls.TextBlock
+            {
+                Text = footerNote,
+                FontSize = 11.5,
+                FontFamily = DataStore.GetStyleFontFamily(DataStore.CurrentUiStyle),
+                TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(0, 8, 0, 0)
+            };
+            note.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "ThemeMutedBrush");
+            modal.StatsPanel.Children.Add(note);
         }
 
         ShowWithBlur(modal, owner);

@@ -45,6 +45,8 @@
                     <StackPanel Grid.Row="1">
                         <Button x:Name="NavGeneralBtn" Tag="general" Content="ระบบ" HorizontalContentAlignment="Left" Padding="12,9" Margin="0,0,0,4"
                                 BorderThickness="0" FontSize="13.5" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="NavBtn_Click"/>
+                        <Button x:Name="NavVocabBtn" Tag="vocab" Content="คำศัพท์" HorizontalContentAlignment="Left" Padding="12,9" Margin="0,0,0,4"
+                                BorderThickness="0" FontSize="13.5" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="NavBtn_Click"/>
                         <Button x:Name="NavThemeBtn" Tag="theme" Content="ธีม" HorizontalContentAlignment="Left" Padding="12,9"
                                 BorderThickness="0" FontSize="13.5" FontWeight="SemiBold" FontFamily="Segoe UI" Cursor="Hand" Click="NavBtn_Click"/>
                     </StackPanel>
@@ -183,9 +185,12 @@
                                             <!-- Word + Badge + Speak -->
                                             <Grid Margin="0,0,0,2">
                                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
-                                                    <TextBlock x:Name="PreviewWord" Text="appreciate" FontSize="15" FontWeight="Bold" FontFamily="Segoe UI" VerticalAlignment="Bottom"/>
-                                                    <Border x:Name="PreviewBadge" VerticalAlignment="Bottom" CornerRadius="4" Padding="5,1.5" Margin="5,0,0,2">
-                                                        <TextBlock x:Name="PreviewBadgeText" Text="อ่านแล้ว ✓" FontSize="7.5" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                                                    <TextBlock x:Name="PreviewWord" Text="appreciate" FontSize="14.5" FontWeight="Bold" FontFamily="Segoe UI" VerticalAlignment="Bottom"/>
+                                                    <Border x:Name="PreviewLevelBadge" VerticalAlignment="Bottom" CornerRadius="3" Padding="4,1" Margin="4,0,0,2">
+                                                        <TextBlock x:Name="PreviewLevelBadgeText" Text="CORE" FontSize="6.5" FontWeight="Bold" FontFamily="Segoe UI"/>
+                                                    </Border>
+                                                    <Border x:Name="PreviewBadge" VerticalAlignment="Bottom" CornerRadius="4" Padding="4,1.5" Margin="3,0,0,2">
+                                                        <TextBlock x:Name="PreviewBadgeText" Text="อ่านแล้ว ✓" FontSize="7" FontWeight="SemiBold" FontFamily="Segoe UI"/>
                                                     </Border>
                                                 </StackPanel>
                                                 <Border x:Name="PreviewSpeakBtn" HorizontalAlignment="Right" VerticalAlignment="Bottom" CornerRadius="5" Padding="6,2.5">
@@ -259,7 +264,52 @@
                         </StackPanel>
                     </Grid>
 
-                    <!-- 2. General (All non-theme settings) -->
+                    <!-- 2. Vocabulary Levels & Badges -->
+                    <Grid x:Name="PanelVocab" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                            <Border Background="{DynamicResource ThemeCardBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="12,9" Margin="0,0,0,10">
+                                <CheckBox x:Name="ShowLevelBadgeCheck" Cursor="Hand" VerticalContentAlignment="Center"
+                                          Checked="ShowLevelBadgeCheck_Changed" Unchecked="ShowLevelBadgeCheck_Changed">
+                                    <StackPanel Margin="6,0,0,0">
+                                        <TextBlock Text="แสดงแท็กระดับคำศัพท์บนคำ (เช่น CORE, A1, B1)" Foreground="{DynamicResource ThemeTextBrush}" FontSize="13" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                                        <TextBlock Text="นำเมาส์ไปชี้ที่แท็กบนหน้าต่างหลัก แบบทดสอบ หรือประโยคตัวอย่าง เพื่อดูคำอธิบายระดับ" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="11" FontFamily="Segoe UI"/>
+                                    </StackPanel>
+                                </CheckBox>
+                            </Border>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="เลือกชุดคำศัพท์ตามระดับ" Foreground="{DynamicResource ThemeMutedBrush}" FontSize="12.5" FontWeight="SemiBold" FontFamily="Segoe UI" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                    <Button Content="ทั้งหมด" Padding="9,4" Margin="0,0,5,0" FontSize="11" FontWeight="SemiBold" FontFamily="Segoe UI"
+                                            Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0" Cursor="Hand" Click="LevelsSelectAll_Click"/>
+                                    <Button Content="ข้าม A1" Padding="9,4" Margin="0,0,5,0" FontSize="11" FontWeight="SemiBold" FontFamily="Segoe UI"
+                                            Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0" Cursor="Hand" Click="LevelsSkipA1_Click"/>
+                                    <Button Content="B1 ขึ้นไป" Padding="9,4" FontSize="11" FontWeight="SemiBold" FontFamily="Segoe UI"
+                                            Background="{DynamicResource ThemeBtnBgBrush}" Foreground="{DynamicResource ThemeBtnFgBrush}" BorderThickness="0" Cursor="Hand" Click="LevelsB1Plus_Click"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
+                            <StackPanel x:Name="LevelCardsPanel"/>
+                        </ScrollViewer>
+
+                        <Border x:Name="LevelSummaryBar" Grid.Row="2" Background="{DynamicResource ThemeCardBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,10,0,0">
+                            <TextBlock x:Name="LevelSummaryText" Text="คลังที่ใช้งาน: 4,000 / 4,000 คำ (เลือกอยู่ 6 ระดับ)" Foreground="{DynamicResource ThemeTextBrush}" FontSize="12.5" FontWeight="SemiBold" FontFamily="Segoe UI"/>
+                        </Border>
+                    </Grid>
+
+                    <!-- 3. General (All non-theme settings) -->
                     <ScrollViewer x:Name="PanelGeneral" Visibility="Visible" VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
                         <StackPanel>
                             <Grid Margin="0,0,0,14">

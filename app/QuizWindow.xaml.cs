@@ -69,6 +69,8 @@ public partial class QuizWindow : Window
         _selectedIndex = -1;
         QuizProgressText.Text = $"ข้อ {_index + 1} / {_questions.Count}";
         QuizWordText.Text = q.Word;
+        DataStore.ApplyLevelBadge(QuizLevelBadge, QuizLevelText, q.Level,
+            _store.GetSettings().ShowLevelBadge, _store.GetLevelCount(q.Level));
         var t = DataStore.CurrentTheme;
         QuizFeedbackText.Text = "คลิกเลือกคำตอบ แล้วกดส่งคำตอบ";
         QuizFeedbackText.Foreground = Hex(t.Muted);
@@ -176,15 +178,20 @@ public partial class QuizWindow : Window
                 var sp = new StackPanel();
                 var font = DataStore.GetStyleFontFamily(DataStore.CurrentUiStyle);
 
-                sp.Children.Add(new TextBlock
+                var wordRow = new WrapPanel { Orientation = System.Windows.Controls.Orientation.Horizontal };
+                wordRow.Children.Add(new TextBlock
                 {
                     Text = mw.Word,
                     Foreground = Hex(t.Text),
                     FontSize = 22,
                     FontWeight = FontWeights.Bold,
                     FontFamily = font,
-                    TextWrapping = TextWrapping.Wrap
+                    TextWrapping = TextWrapping.Wrap,
+                    VerticalAlignment = VerticalAlignment.Bottom
                 });
+                if (_store.GetSettings().ShowLevelBadge && !string.IsNullOrWhiteSpace(mw.Level))
+                    wordRow.Children.Add(DataStore.CreateLevelBadge(mw.Level, 11, new Thickness(8, 0, 0, 4), _store.GetLevelCount(mw.Level)));
+                sp.Children.Add(wordRow);
 
                 var meta = new StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal, Margin = new Thickness(0, 2, 0, 12) };
                 if (!string.IsNullOrWhiteSpace(mw.ReadingTh))

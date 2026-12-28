@@ -80,6 +80,7 @@ public partial class MainPopup : Window
         ReadingThText.FontSize = Math.Round(18 * scale);
         PhoneticText.FontSize = Math.Round(16 * scale);
         PosText.FontSize = Math.Round(16 * scale);
+        LevelText.FontSize = Math.Round(11.5 * scale);
         MeaningLabel.FontSize = Math.Round(13 * scale);
         ExampleLabel.FontSize = Math.Round(13 * scale);
         MeaningText.FontSize = Math.Round(22 * scale);
@@ -120,8 +121,11 @@ public partial class MainPopup : Window
         {
             if (_store.VocabById.TryGetValue(id, out var item)) _todayWords.Add(item);
         }
-        if (_todayWords.Count == 0 && _store.VocabList.Count > 0)
-            _todayWords.Add(_store.VocabList[0]);
+        if (_todayWords.Count == 0)
+        {
+            var pool = _store.GetActiveVocabPool();
+            if (pool.Count > 0) _todayWords.Add(pool[0]);
+        }
 
         if (selectFirstUnread)
         {
@@ -207,8 +211,8 @@ public partial class MainPopup : Window
     private void UpdateSummaryTabTitle()
     {
         var st = _store.GetActiveState();
-        var s = _store.GetSettings();
-        TabSummaryText.Text = $"สรุปวันนี้ ({st.TodayReadIds.Count} / {s.WordsPerDay})";
+        int totalBatch = st.TodayWordIds.Count > 0 ? st.TodayWordIds.Count : _store.GetSettings().WordsPerDay;
+        TabSummaryText.Text = $"สรุปวันนี้ ({st.TodayReadIds.Count} / {totalBatch})";
     }
 
     public static void BuildInteractiveExample(
@@ -292,6 +296,8 @@ public partial class MainPopup : Window
         if (local is not null)
         {
             PopoverWordText.Text = _popoverWord;
+            DataStore.ApplyLevelBadge(PopoverLevelBadge, PopoverLevelText, local.Level,
+                _store.GetSettings().ShowLevelBadge, _store.GetLevelCount(local.Level));
             PopoverReadingText.Text = string.IsNullOrWhiteSpace(local.ReadingTh) ? "" : $"({local.ReadingTh})";
             PopoverMeaningText.Text = local.MeaningTh;
             WordPopoverOverlay.Visibility = Visibility.Visible;
@@ -300,6 +306,7 @@ public partial class MainPopup : Window
 
         string requestedWord = _popoverWord;
         PopoverWordText.Text = requestedWord;
+        PopoverLevelBadge.Visibility = Visibility.Collapsed;
         PopoverReadingText.Text = "";
         PopoverMeaningText.Text = "กำลังแปลคำศัพท์...";
         WordPopoverOverlay.Visibility = Visibility.Visible;
@@ -419,6 +426,8 @@ public partial class MainPopup : Window
         _isUpdatingUi = true;
         WordPopoverOverlay.Visibility = Visibility.Collapsed;
         WordText.Text = w.Word;
+        DataStore.ApplyLevelBadge(LevelBadge, LevelText, w.Level,
+            _store.GetSettings().ShowLevelBadge, _store.GetLevelCount(w.Level));
         ReadingThText.Text = w.ReadingTh;
         PhoneticText.Text = string.IsNullOrWhiteSpace(w.Phonetic) ? "" : $"  ({w.Phonetic})";
         PosText.Text = w.Pos;
@@ -509,13 +518,17 @@ public partial class MainPopup : Window
         var st = _store.GetActiveState();
         int totalBatch = st.TodayWordIds.Count;
         SummaryHeaderText.Text = $"คำศัพท์ที่อ่านแล้ววันนี้ ({st.TodayReadIds.Count} / {totalBatch} คำ)";
-        int totalVocab = _store.VocabList.Count;
-        int ignoredCount = st.IgnoredIds.Count;
-        int readOnlyCount = st.ReadIds.Count(id => !st.IgnoredIds.Contains(id));
+        var settings = _store.GetSettings();
+        var activePool = _store.GetActiveVocabPool(settings);
+        var activeIds = activePool.Select(v => v.Id).ToHashSet();
+        int totalVocab = activePool.Count;
+        int ignoredCount = st.IgnoredIds.Count(id => activeIds.Contains(id));
+        int readOnlyCount = st.ReadIds.Count(id => activeIds.Contains(id) && !st.IgnoredIds.Contains(id));
         int doneTotal = readOnlyCount + ignoredCount;
         double pct = totalVocab > 0 ? (double)doneTotal / totalVocab * 100.0 : 0;
+        string levelSummary = _store.FormatEnabledLevelsSummary(settings);
         TotalProgressText.Text = $"สะสม {doneTotal:N0} / {totalVocab:N0} คำ ({pct:0.0}%)";
-        TotalProgressBadge.ToolTip = $"ผ่านแล้ว {readOnlyCount:N0} คำ • ซ่อนถาวร {ignoredCount:N0} คำ (คลิกเพื่อดูสรุปละเอียด)";
+        TotalProgressBadge.ToolTip = $"ระดับที่เลือก: {levelSummary}\nผ่านแล้ว {readOnlyCount:N0} คำ • ซ่อนถาวร {ignoredCount:N0} คำ (คลิกเพื่อดูสรุปละเอียด)";
 
         var t = DataStore.CurrentTheme;
         if (DataStore.TestBatchCompleted(st))
@@ -597,14 +610,19 @@ public partial class MainPopup : Window
             };
 
             var sp = new StackPanel();
-            sp.Children.Add(new TextBlock
+            var titleRow = new WrapPanel { Orientation = System.Windows.Controls.Orientation.Horizontal };
+            titleRow.Children.Add(new TextBlock
             {
                 Text = $"{rw.Word}  ({rw.ReadingTh})",
                 Foreground = res?["ThemeTextBrush"] as MediaBrush ?? Hex("#F8FAFC"),
                 FontSize = _exEnFontSize,
                 FontWeight = FontWeights.Bold,
-                FontFamily = DataStore.GetStyleFontFamily(DataStore.CurrentUiStyle)
+                FontFamily = DataStore.GetStyleFontFamily(DataStore.CurrentUiStyle),
+                VerticalAlignment = VerticalAlignment.Center
             });
+            if (settings.ShowLevelBadge && !string.IsNullOrWhiteSpace(rw.Level))
+                titleRow.Children.Add(DataStore.CreateLevelBadge(rw.Level, 10.5, new Thickness(8, 0, 0, 0), _store.GetLevelCount(rw.Level)));
+            sp.Children.Add(titleRow);
             sp.Children.Add(new TextBlock
             {
                 Text = rw.MeaningTh,
@@ -768,35 +786,68 @@ public partial class MainPopup : Window
     private void TotalProgressBadge_Click(object sender, RoutedEventArgs e)
     {
         var st = _store.GetActiveState();
-        int totalVocab = _store.VocabList.Count;
-        int ignoredCount = st.IgnoredIds.Count;
-        int readOnlyCount = st.ReadIds.Count(id => !st.IgnoredIds.Contains(id));
+        var settings = _store.GetSettings();
+        var enabledLevels = VocabLevels.Normalize(settings.EnabledLevels);
+        var activePool = _store.GetActiveVocabPool(settings);
+        var activeIds = activePool.Select(v => v.Id).ToHashSet();
+
+        int totalVocab = activePool.Count;
+        int ignoredCount = st.IgnoredIds.Count(id => activeIds.Contains(id));
+        int readOnlyCount = st.ReadIds.Count(id => activeIds.Contains(id) && !st.IgnoredIds.Contains(id));
         int doneTotal = readOnlyCount + ignoredCount;
         int remaining = Math.Max(0, totalVocab - doneTotal);
         double pct = totalVocab > 0 ? (double)doneTotal / totalVocab * 100.0 : 0;
+        int everMissedInActive = st.EverMissedIds.Count(id => activeIds.Contains(id));
+        int missedCurrentInActive = st.QuizMissedIds.Count(id => activeIds.Contains(id));
 
         var t = DataStore.CurrentTheme;
         bool isLight = t.IsLight;
         double ratio = totalVocab > 0 ? (double)doneTotal / totalVocab : 0;
+        string poolLabel = enabledLevels.Count == VocabLevels.All.Length
+            ? "สะสมรวมทั้งหมด (ทุกระดับ)"
+            : $"สะสมรวม ({string.Join(", ", enabledLevels)})";
+
         var hero = new AppModal.StatHero(
-            "สะสมรวมทั้งหมด",
+            poolLabel,
             $"{doneTotal:N0} / {totalVocab:N0} คำ",
             $"{pct:0.0}%",
             ratio,
             $"(คงเหลือ {remaining:N0} คำ)",
             isLight ? "#C2410C" : "#FB923C");
 
-        var rows = new AppModal.StatRow[]
+        var rows = new List<AppModal.StatRow>
         {
             new("ผ่านแบบทดสอบแล้ว", $"{readOnlyCount:N0} คำ", t.SuccessBg, t.SuccessFg),
             new("ซ่อนถาวร (คำที่รู้แล้ว)", $"{ignoredCount:N0} คำ", isLight ? "#DBEAFE" : "#1E3A8A", isLight ? "#1D4ED8" : "#93C5FD"),
-            new("ตอบผิดสะสมทั้งหมด", $"{st.EverMissedIds.Count:N0} คำ", t.DangerBg, t.DangerFg, DividerBefore: true),
-            new("ตอบผิดในชุดปัจจุบัน", $"{st.QuizMissedIds.Count:N0} คำ",
-                st.QuizMissedIds.Count > 0 ? t.WarnBg : t.BtnBg,
-                st.QuizMissedIds.Count > 0 ? t.WarnFg : t.Muted),
+            new("ตอบผิดสะสมทั้งหมด", $"{everMissedInActive:N0} คำ", t.DangerBg, t.DangerFg, DividerBefore: true),
+            new("ตอบผิดในชุดปัจจุบัน", $"{missedCurrentInActive:N0} คำ",
+                missedCurrentInActive > 0 ? t.WarnBg : t.BtnBg,
+                missedCurrentInActive > 0 ? t.WarnFg : t.Muted),
         };
 
-        AppModal.ShowStats(this, "สรุปสถิติคำศัพท์สะสม", rows, hero);
+        var doneSet = new HashSet<int>(st.ReadIds.Concat(st.IgnoredIds));
+        bool firstLevelRow = true;
+        foreach (var levelId in enabledLevels)
+        {
+            var spec = VocabLevels.Get(levelId);
+            if (spec is null) continue;
+            var levelWords = activePool.Where(v => v.Level == levelId).ToList();
+            int levelDone = levelWords.Count(v => doneSet.Contains(v.Id));
+            rows.Add(new AppModal.StatRow(
+                $"{spec.Label} • {spec.TitleTh.Split(' ')[0]}",
+                $"{levelDone:N0} / {levelWords.Count:N0} คำ",
+                isLight ? spec.LightBg : spec.DarkBg,
+                isLight ? spec.LightFg : spec.DarkFg,
+                DividerBefore: firstLevelRow,
+                BadgeToolTip: DataStore.BuildLevelToolTip(spec, levelWords.Count, t)));
+            firstLevelRow = false;
+        }
+
+        string? footerNote = enabledLevels.Count < VocabLevels.All.Length
+            ? $"หมายเหตุ: คิดเฉพาะระดับที่เปิดใช้งาน ({totalVocab:N0} จาก {_store.VocabList.Count:N0} คำทั้งหมด)"
+            : null;
+
+        AppModal.ShowStats(this, "สรุปสถิติคำศัพท์สะสม", rows, hero, footerNote: footerNote);
     }
 
     private void StartQuizBtn_Click(object sender, RoutedEventArgs e)

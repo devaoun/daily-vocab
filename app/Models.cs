@@ -9,6 +9,7 @@ namespace DailyVocab;
 public sealed class VocabItem
 {
     [JsonPropertyName("id")] public int Id { get; set; }
+    [JsonPropertyName("level")] public string Level { get; set; } = "";
     [JsonPropertyName("word")] public string Word { get; set; } = "";
     [JsonPropertyName("reading_th")] public string ReadingTh { get; set; } = "";
     [JsonPropertyName("phonetic")] public string Phonetic { get; set; } = "";
@@ -17,6 +18,61 @@ public sealed class VocabItem
     [JsonPropertyName("example")] public string Example { get; set; } = "";
     [JsonPropertyName("example_th")] public string ExampleTh { get; set; } = "";
     [JsonPropertyName("extra_examples")] public List<ExtraExample> ExtraExamples { get; set; } = [];
+}
+
+public sealed record VocabLevelSpec(
+    string Id,
+    string Label,
+    string TitleTh,
+    string TooltipDesc,
+    string Samples,
+    string DarkBg, string DarkFg,
+    string LightBg, string LightFg);
+
+public static class VocabLevels
+{
+    public static readonly VocabLevelSpec[] All =
+    [
+        new("CORE", "CORE", "คำใช้บ่อย (Core Everyday)",
+            "ชุดคำศัพท์และสำนวนที่ฝรั่งใช้คุยกันจริงในชีวิตประจำวันและการทำงาน",
+            "appreciate, figure out, make sense, convenient, clarify, postpone",
+            "#312E81", "#C7D2FE", "#E0E7FF", "#3730A3"),
+        new("A1", "A1", "เริ่มต้น (Beginner)",
+            "คำศัพท์พื้นฐานที่สุดในชีวิตประจำวัน สิ่งของรอบตัว สี ตัวเลข ครอบครัว และการทักทายง่ายๆ",
+            "apple, cat, dog, morning, traffic, prepare",
+            "#0C4A6E", "#7DD3FC", "#E0F2FE", "#0369A1"),
+        new("A2", "A2", "พื้นฐาน (Elementary)",
+            "คำศัพท์ใช้สื่อสารเรื่องทั่วไปใกล้ตัว กิจวัตรประจำวัน การเดินทาง และการอธิบายเรื่องสั้นๆ",
+            "ability, abroad, accept, accident, achieve, lecture",
+            "#134E4A", "#5EEAD4", "#CCFBF1", "#0F766E"),
+        new("B1", "B1", "กลาง (Intermediate)",
+            "คำศัพท์สำหรับแสดงความคิดเห็น เล่าประสบการณ์ จัดการงานทั่วไป และอ่านบทความที่ไม่ซับซ้อน",
+            "absolutely, academic, access, accommodation, legal, leisure",
+            "#1E3A8A", "#93C5FD", "#DBEAFE", "#1D4ED8"),
+        new("B2", "B2", "กลางสูง (Upper-Intermediate)",
+            "คำศัพท์สำหรับการทำงาน ประชุม อธิบายเหตุผลเชิงลึก และเข้าใจสื่อหรือบทสนทนาที่ซับซ้อนขึ้น",
+            "abandon, absorb, accent, acceptable, interpret, interrupt",
+            "#7C2D12", "#FDBA74", "#FFEDD5", "#C2410C"),
+        new("C1", "C1", "สูง (Advanced)",
+            "คำศัพท์ระดับทางการ วิชาการ และคำที่มีความหมายละเอียด ใช้สื่อสารอย่างคล่องแคล่วและแม่นยำ",
+            "abolish, absence, absurd, combat, commence, doctrine",
+            "#881337", "#FDA4AF", "#FFE4E6", "#BE123C")
+    ];
+
+    public static readonly string[] DefaultIds = All.Select(l => l.Id).ToArray();
+
+    public static VocabLevelSpec? Get(string? id) =>
+        string.IsNullOrWhiteSpace(id)
+            ? null
+            : All.FirstOrDefault(l => l.Id.Equals(id.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    public static List<string> Normalize(IEnumerable<string>? ids)
+    {
+        if (ids is null) return [.. DefaultIds];
+        var set = new HashSet<string>(ids, StringComparer.OrdinalIgnoreCase);
+        var ordered = All.Where(l => set.Contains(l.Id)).Select(l => l.Id).ToList();
+        return ordered.Count > 0 ? ordered : [.. DefaultIds];
+    }
 }
 
 public sealed record ExtraExample(
@@ -185,6 +241,8 @@ public sealed class AppSettings
     [JsonPropertyName("remind_until_quiz_done")] public bool RemindUntilQuizDone { get; set; } = true;
     [JsonPropertyName("theme_id")] public string ThemeId { get; set; } = "sticky_note";
     [JsonPropertyName("ui_style")] public string UiStyle { get; set; } = "notebook";
+    [JsonPropertyName("enabled_levels")] public List<string> EnabledLevels { get; set; } = [.. VocabLevels.DefaultIds];
+    [JsonPropertyName("show_level_badge")] public bool ShowLevelBadge { get; set; } = true;
 }
 
 public sealed class AppState
@@ -232,6 +290,7 @@ public sealed class DataStore
     public List<VocabItem> VocabList { get; }
     public Dictionary<int, VocabItem> VocabById { get; }
     public Dictionary<string, VocabItem> VocabByWord { get; }
+    public Dictionary<string, int> LevelCounts { get; }
     private readonly Dictionary<int, string> _transCache;
     private readonly Dictionary<int, List<ExtraExample>> _extraCache;
     private readonly Dictionary<string, string> _wordCache;
@@ -256,11 +315,19 @@ public sealed class DataStore
         VocabList = JsonSerializer.Deserialize<List<VocabItem>>(rawVocab) ?? [];
         VocabById = new Dictionary<int, VocabItem>(VocabList.Count);
         VocabByWord = new Dictionary<string, VocabItem>(VocabList.Count, StringComparer.OrdinalIgnoreCase);
+        LevelCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        foreach (var lvl in VocabLevels.All) LevelCounts[lvl.Id] = 0;
         foreach (var item in VocabList)
         {
             VocabById[item.Id] = item;
             var key = item.Word.Trim();
             if (!VocabByWord.ContainsKey(key)) VocabByWord[key] = item;
+            var spec = VocabLevels.Get(item.Level);
+            if (spec is not null)
+            {
+                item.Level = spec.Id;
+                LevelCounts[spec.Id]++;
+            }
         }
 
         _wordCache = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -338,6 +405,8 @@ public sealed class DataStore
                         s.ThemeId = ThemePresets.Get(loaded.ThemeId).Id;
                     if (loaded.UiStyle is "modern" or "book" or "notebook" or "flashcard" or "newspaper" or "minimal" or "terminal")
                         s.UiStyle = loaded.UiStyle;
+                    s.EnabledLevels = VocabLevels.Normalize(loaded.EnabledLevels);
+                    s.ShowLevelBadge = loaded.ShowLevelBadge;
                 }
             }
             catch { }
@@ -349,12 +418,14 @@ public sealed class DataStore
         _cachedSettings = s;
         CurrentFontScale = s.FontScale;
         CurrentUiStyle = s.UiStyle;
+        CurrentShowLevelBadge = s.ShowLevelBadge;
         return s;
     }
 
     public static ThemeSpec CurrentTheme { get; private set; } = ThemePresets.Get("sticky_note");
     public static string CurrentFontScale { get; private set; } = "Large";
     public static string CurrentUiStyle { get; private set; } = "notebook";
+    public static bool CurrentShowLevelBadge { get; private set; } = true;
 
     public static double GetFontScaleFactor(string? fontScale) =>
         fontScale switch { "Normal" => 0.85, "ExtraLarge" => 1.2, _ => 1.0 };
@@ -380,11 +451,158 @@ public sealed class DataStore
 
     public void SaveSettings(AppSettings s)
     {
+        s.EnabledLevels = VocabLevels.Normalize(s.EnabledLevels);
         _cachedSettings = s;
         CurrentFontScale = s.FontScale;
         CurrentUiStyle = s.UiStyle;
+        CurrentShowLevelBadge = s.ShowLevelBadge;
         File.WriteAllText(SettingsPath, JsonSerializer.Serialize(s, JsonOpts), Utf8NoBom);
         ApplyThemeToResources(s.ThemeId, s.UiStyle);
+    }
+
+    public int GetLevelCount(string levelId) =>
+        LevelCounts.TryGetValue(levelId, out int c) ? c : 0;
+
+    public List<VocabItem> GetActiveVocabPool(AppSettings? settings = null)
+    {
+        var s = settings ?? GetSettings();
+        var enabled = new HashSet<string>(VocabLevels.Normalize(s.EnabledLevels), StringComparer.OrdinalIgnoreCase);
+        var pool = VocabList.Where(v => enabled.Contains(v.Level)).ToList();
+        return pool.Count > 0 ? pool : VocabList;
+    }
+
+    public HashSet<int> GetActiveVocabIdSet(AppSettings? settings = null)
+    {
+        var pool = GetActiveVocabPool(settings);
+        return pool.Select(v => v.Id).ToHashSet();
+    }
+
+    public string FormatEnabledLevelsSummary(AppSettings? settings = null)
+    {
+        var s = settings ?? GetSettings();
+        var levels = VocabLevels.Normalize(s.EnabledLevels);
+        return levels.Count == VocabLevels.All.Length ? "ทุกระดับ" : string.Join(", ", levels);
+    }
+
+    public static System.Windows.Controls.ToolTip BuildLevelToolTip(VocabLevelSpec spec, int? wordCount = null, ThemeSpec? themeOverride = null)
+    {
+        var t = themeOverride ?? CurrentTheme;
+        var font = GetStyleFontFamily(CurrentUiStyle);
+        var fg = MakeBrush(t.IsLight ? spec.LightFg : spec.DarkFg);
+        var bg = MakeBrush(t.IsLight ? spec.LightBg : spec.DarkBg);
+
+        var sp = new System.Windows.Controls.StackPanel { MaxWidth = 280 };
+        var head = new System.Windows.Controls.StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal, Margin = new System.Windows.Thickness(0, 0, 0, 4) };
+        var pill = new System.Windows.Controls.Border
+        {
+            Background = bg,
+            CornerRadius = new System.Windows.CornerRadius(4),
+            Padding = new System.Windows.Thickness(6, 1, 6, 1),
+            Margin = new System.Windows.Thickness(0, 0, 7, 0),
+            VerticalAlignment = System.Windows.VerticalAlignment.Center,
+            Child = new System.Windows.Controls.TextBlock
+            {
+                Text = spec.Label,
+                Foreground = fg,
+                FontSize = 11,
+                FontWeight = System.Windows.FontWeights.Bold,
+                FontFamily = font
+            }
+        };
+        head.Children.Add(pill);
+        head.Children.Add(new System.Windows.Controls.TextBlock
+        {
+            Text = spec.TitleTh,
+            Foreground = MakeBrush(t.Text),
+            FontSize = 12.5,
+            FontWeight = System.Windows.FontWeights.Bold,
+            FontFamily = font,
+            VerticalAlignment = System.Windows.VerticalAlignment.Center
+        });
+        sp.Children.Add(head);
+
+        sp.Children.Add(new System.Windows.Controls.TextBlock
+        {
+            Text = spec.TooltipDesc,
+            Foreground = MakeBrush(t.Muted),
+            FontSize = 11.5,
+            FontFamily = font,
+            TextWrapping = System.Windows.TextWrapping.Wrap,
+            LineHeight = 17
+        });
+
+        if (wordCount.HasValue)
+        {
+            sp.Children.Add(new System.Windows.Controls.TextBlock
+            {
+                Text = $"จำนวนในคลัง: {wordCount.Value:N0} คำ",
+                Foreground = MakeBrush(t.Accent),
+                FontSize = 11,
+                FontWeight = System.Windows.FontWeights.SemiBold,
+                FontFamily = font,
+                Margin = new System.Windows.Thickness(0, 5, 0, 0)
+            });
+        }
+
+        return new System.Windows.Controls.ToolTip
+        {
+            Background = MakeBrush(t.Card),
+            BorderBrush = MakeBrush(t.Border),
+            BorderThickness = new System.Windows.Thickness(1.2),
+            Padding = new System.Windows.Thickness(11, 8, 11, 8),
+            HasDropShadow = true,
+            Content = sp
+        };
+    }
+
+    public static void ApplyLevelBadge(
+        System.Windows.Controls.Border badge,
+        System.Windows.Controls.TextBlock text,
+        string? level,
+        bool show = true,
+        int? wordCount = null,
+        ThemeSpec? themeOverride = null)
+    {
+        var spec = VocabLevels.Get(level);
+        if (!show || spec is null)
+        {
+            badge.Visibility = System.Windows.Visibility.Collapsed;
+            badge.ToolTip = null;
+            return;
+        }
+        var t = themeOverride ?? CurrentTheme;
+        badge.Visibility = System.Windows.Visibility.Visible;
+        badge.Background = MakeBrush(t.IsLight ? spec.LightBg : spec.DarkBg);
+        badge.Cursor = System.Windows.Input.Cursors.Help;
+        badge.ToolTip = BuildLevelToolTip(spec, wordCount, t);
+        text.Text = spec.Label;
+        text.Foreground = MakeBrush(t.IsLight ? spec.LightFg : spec.DarkFg);
+        text.FontFamily = GetStyleFontFamily(CurrentUiStyle);
+    }
+
+    public static System.Windows.Controls.Border CreateLevelBadge(
+        string? level,
+        double fontSize = 10.5,
+        System.Windows.Thickness? margin = null,
+        int? wordCount = null,
+        ThemeSpec? themeOverride = null)
+    {
+        var tb = new System.Windows.Controls.TextBlock
+        {
+            FontSize = fontSize,
+            FontWeight = System.Windows.FontWeights.Bold,
+            VerticalAlignment = System.Windows.VerticalAlignment.Center
+        };
+        var border = new System.Windows.Controls.Border
+        {
+            CornerRadius = new System.Windows.CornerRadius(5),
+            Padding = new System.Windows.Thickness(7, 2, 7, 2),
+            Margin = margin ?? new System.Windows.Thickness(7, 0, 0, 0),
+            VerticalAlignment = System.Windows.VerticalAlignment.Center,
+            Child = tb
+        };
+        ApplyLevelBadge(border, tb, level, show: true, wordCount: wordCount, themeOverride: themeOverride);
+        return border;
     }
 
     public static bool IsLightHex(string hex)
@@ -726,21 +944,30 @@ public sealed class DataStore
 
     public List<int> GetNextWordIds(int count, IEnumerable<int> excludeIds, IEnumerable<int> readIds, IEnumerable<int>? ignoredIds = null)
     {
+        var activePool = GetActiveVocabPool();
         var exSet = new HashSet<int>(excludeIds);
         var rdSet = new HashSet<int>(readIds);
         var igSet = ignoredIds is not null ? new HashSet<int>(ignoredIds) : [];
-        var pool = new List<int>(VocabList.Count);
+        var pool = new List<int>(activePool.Count);
 
-        foreach (var v in VocabList)
+        foreach (var v in activePool)
         {
             if (!exSet.Contains(v.Id) && !rdSet.Contains(v.Id) && !igSet.Contains(v.Id))
                 pool.Add(v.Id);
         }
         if (pool.Count < count)
         {
-            foreach (var v in VocabList)
+            foreach (var v in activePool)
             {
                 if (!exSet.Contains(v.Id) && rdSet.Contains(v.Id) && !igSet.Contains(v.Id))
+                    pool.Add(v.Id);
+            }
+        }
+        if (pool.Count < count)
+        {
+            foreach (var v in activePool)
+            {
+                if (!exSet.Contains(v.Id) && igSet.Contains(v.Id) && !pool.Contains(v.Id))
                     pool.Add(v.Id);
             }
         }
@@ -763,7 +990,9 @@ public sealed class DataStore
             return _cachedState;
 
         var settings = GetSettings();
-        int targetCount = Math.Max(1, settings.WordsPerDay);
+        var activePool = GetActiveVocabPool(settings);
+        var activeIds = activePool.Select(v => v.Id).ToHashSet();
+        int targetCount = Math.Min(Math.Max(1, settings.WordsPerDay), Math.Max(1, activePool.Count));
         AppState? state = _cachedState;
 
         if (state is null && File.Exists(StatePath))
@@ -782,7 +1011,7 @@ public sealed class DataStore
             var batch = GetNextWordIds(targetCount, [], []);
             state = new AppState
             {
-                CurrentWordId = batch[0],
+                CurrentWordId = batch.Count > 0 ? batch[0] : 0,
                 CurrentDate = today,
                 TodayWordIds = batch
             };
@@ -796,17 +1025,27 @@ public sealed class DataStore
         {
             if (state.IsRead)
             {
-                var fromReview = state.ReviewQueueIds.Where(id => !state.ReadIds.Contains(id) && !state.IgnoredIds.Contains(id)).Distinct().Take(targetCount).ToList();
+                var fromReview = state.ReviewQueueIds
+                    .Where(id => activeIds.Contains(id) && !state.ReadIds.Contains(id) && !state.IgnoredIds.Contains(id))
+                    .Distinct().Take(targetCount).ToList();
                 int needed = targetCount - fromReview.Count;
-                int unreadCount = VocabList.Count(v => !state.ReadIds.Contains(v.Id) && !state.IgnoredIds.Contains(v.Id) && !fromReview.Contains(v.Id));
-                if (unreadCount < needed) { state.ReadIds.Clear(); state.EverMissedIds.Clear(); state.TotalWrongAnswers = 0; }
+                int unreadCount = activePool.Count(v => !state.ReadIds.Contains(v.Id) && !state.IgnoredIds.Contains(v.Id) && !fromReview.Contains(v.Id));
+                if (unreadCount < needed)
+                {
+                    state.ReadIds.RemoveAll(id => activeIds.Contains(id));
+                    state.EverMissedIds.RemoveAll(id => activeIds.Contains(id));
+                    if (activeIds.Count == VocabList.Count) state.TotalWrongAnswers = 0;
+                }
                 var fresh = needed > 0 ? GetNextWordIds(needed, fromReview, state.ReadIds, state.IgnoredIds) : [];
                 state.TodayWordIds = [.. fromReview, .. fresh];
             }
             else
             {
-                var carry = state.TodayWordIds.Where(id => !state.TodayReadIds.Contains(id) && !state.ReadIds.Contains(id) && !state.IgnoredIds.Contains(id)).Distinct().ToList();
-                if (carry.Count == 0 && state.CurrentWordId > 0 && !state.ReadIds.Contains(state.CurrentWordId) && !state.IgnoredIds.Contains(state.CurrentWordId)) carry.Add(state.CurrentWordId);
+                var carry = state.TodayWordIds
+                    .Where(id => activeIds.Contains(id) && !state.TodayReadIds.Contains(id) && !state.ReadIds.Contains(id) && !state.IgnoredIds.Contains(id))
+                    .Distinct().ToList();
+                if (carry.Count == 0 && state.CurrentWordId > 0 && activeIds.Contains(state.CurrentWordId) && !state.ReadIds.Contains(state.CurrentWordId) && !state.IgnoredIds.Contains(state.CurrentWordId))
+                    carry.Add(state.CurrentWordId);
                 if (carry.Count > targetCount)
                     state.TodayWordIds = carry.Take(targetCount).ToList();
                 else if (carry.Count < targetCount)
@@ -821,17 +1060,19 @@ public sealed class DataStore
             state.QuizDoneDate = "";
             state.BatchQuizDone = false;
             state.CurrentDate = today;
-            state.CurrentWordId = state.TodayWordIds[0];
+            state.CurrentWordId = state.TodayWordIds.Count > 0 ? state.TodayWordIds[0] : 0;
             state.IsRead = false;
             dirty = true;
         }
 
         if (state.TodayWordIds.Count == 0)
         {
-            var seed = new List<int> { state.CurrentWordId };
-            state.TodayWordIds = targetCount > 1
-                ? [.. seed, .. GetNextWordIds(targetCount - 1, seed, state.ReadIds, state.IgnoredIds)]
-                : seed;
+            var seed = activeIds.Contains(state.CurrentWordId) ? new List<int> { state.CurrentWordId } : [];
+            state.TodayWordIds = seed.Count == 0
+                ? GetNextWordIds(targetCount, [], state.ReadIds, state.IgnoredIds)
+                : targetCount > 1
+                    ? [.. seed, .. GetNextWordIds(targetCount - 1, seed, state.ReadIds, state.IgnoredIds)]
+                    : seed;
             dirty = true;
         }
         else if (state.TodayWordIds.Count < targetCount)
@@ -966,13 +1207,22 @@ public sealed class DataStore
     {
         var today = DateTime.Now.ToString("yyyy-MM-dd");
         var settings = GetSettings();
-        int targetCount = Math.Max(1, settings.WordsPerDay);
+        var activePool = GetActiveVocabPool(settings);
+        var activeIds = activePool.Select(v => v.Id).ToHashSet();
+        int targetCount = Math.Min(Math.Max(1, settings.WordsPerDay), Math.Max(1, activePool.Count));
         var st = GetActiveState();
 
-        var fromReview = st.ReviewQueueIds.Where(id => !st.ReadIds.Contains(id) && !st.IgnoredIds.Contains(id)).Distinct().Take(targetCount).ToList();
+        var fromReview = st.ReviewQueueIds
+            .Where(id => activeIds.Contains(id) && !st.ReadIds.Contains(id) && !st.IgnoredIds.Contains(id))
+            .Distinct().Take(targetCount).ToList();
         int needed = targetCount - fromReview.Count;
-        int unreadCount = VocabList.Count(v => !st.ReadIds.Contains(v.Id) && !st.IgnoredIds.Contains(v.Id) && !fromReview.Contains(v.Id));
-        if (unreadCount < needed) { st.ReadIds.Clear(); st.EverMissedIds.Clear(); st.TotalWrongAnswers = 0; }
+        int unreadCount = activePool.Count(v => !st.ReadIds.Contains(v.Id) && !st.IgnoredIds.Contains(v.Id) && !fromReview.Contains(v.Id));
+        if (unreadCount < needed)
+        {
+            st.ReadIds.RemoveAll(id => activeIds.Contains(id));
+            st.EverMissedIds.RemoveAll(id => activeIds.Contains(id));
+            if (activeIds.Count == VocabList.Count) st.TotalWrongAnswers = 0;
+        }
         var fresh = needed > 0 ? GetNextWordIds(needed, fromReview, st.ReadIds, st.IgnoredIds) : [];
         var newBatch = new List<int>([.. fromReview, .. fresh]).Distinct().ToList();
 
@@ -984,7 +1234,7 @@ public sealed class DataStore
         st.PendingIgnoreIds = [];
         st.QuizDoneDate = "";
         st.BatchQuizDone = false;
-        st.CurrentWordId = newBatch[0];
+        st.CurrentWordId = newBatch.Count > 0 ? newBatch[0] : 0;
         st.IsRead = false;
         SaveState(st);
         return st;
@@ -993,7 +1243,8 @@ public sealed class DataStore
     public AppState ResetAllProgress()
     {
         var today = DateTime.Now.ToString("yyyy-MM-dd");
-        int targetCount = Math.Max(1, GetSettings().WordsPerDay);
+        var activePool = GetActiveVocabPool();
+        int targetCount = Math.Min(Math.Max(1, GetSettings().WordsPerDay), Math.Max(1, activePool.Count));
         var freshBatch = GetNextWordIds(targetCount, [], []);
         var st = new AppState
         {
@@ -1190,9 +1441,18 @@ public sealed class DataStore
 
     public List<VocabItem> GetDistractors(VocabItem correct, int count)
     {
+        var activePool = GetActiveVocabPool();
         var list = new List<VocabItem>(count);
         var used = new HashSet<string> { correct.MeaningTh };
         int attempts = 0;
+        while (list.Count < count && attempts < 120)
+        {
+            attempts++;
+            var cand = activePool[_rng.Next(activePool.Count)];
+            if (cand.Id != correct.Id && used.Add(cand.MeaningTh))
+                list.Add(cand);
+        }
+        attempts = 0;
         while (list.Count < count && attempts < 120)
         {
             attempts++;

@@ -27,6 +27,8 @@ public partial class ExamplesWindow : Window
         Topmost = topmost;
 
         WordTitleText.Text = word.Word;
+        DataStore.ApplyLevelBadge(LevelBadge, LevelText, word.Level,
+            _store.GetSettings().ShowLevelBadge, _store.GetLevelCount(word.Level));
         ReadingText.Text = string.IsNullOrWhiteSpace(word.ReadingTh) ? "" : word.ReadingTh;
         MeaningHeaderText.Text = word.MeaningTh;
 
@@ -173,6 +175,8 @@ public partial class ExamplesWindow : Window
         if (local is not null)
         {
             PopoverWordText.Text = _popoverWord;
+            DataStore.ApplyLevelBadge(PopoverLevelBadge, PopoverLevelText, local.Level,
+                _store.GetSettings().ShowLevelBadge, _store.GetLevelCount(local.Level));
             PopoverReadingText.Text = string.IsNullOrWhiteSpace(local.ReadingTh) ? "" : $"({local.ReadingTh})";
             PopoverMeaningText.Text = local.MeaningTh;
             WordPopoverOverlay.Visibility = Visibility.Visible;
@@ -181,6 +185,7 @@ public partial class ExamplesWindow : Window
 
         string requestedWord = _popoverWord;
         PopoverWordText.Text = requestedWord;
+        PopoverLevelBadge.Visibility = Visibility.Collapsed;
         PopoverReadingText.Text = "";
         PopoverMeaningText.Text = "กำลังแปลคำศัพท์...";
         WordPopoverOverlay.Visibility = Visibility.Visible;
